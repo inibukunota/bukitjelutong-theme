@@ -81,6 +81,7 @@
         <?php endwhile; wp_reset_postdata(); ?>
       </div>
     </section>
+  <?php endif; ?>
 
   <?php
   $now_offer = current_time('Y-m-d H:i:s');
