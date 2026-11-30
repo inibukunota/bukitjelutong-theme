@@ -44,7 +44,7 @@
         <a href="<?php echo esc_url(home_url('/event/')); ?>">View all events</a>
       </div>
 
-      <div class="entity-grid home-event-grid">
+      <div class="entity-grid home-business-rail">
         <?php while ($events->have_posts()): $events->the_post(); ?>
           <?php
           $event_start = get_post_meta(get_the_ID(), '_bjdc_event_start', true);
