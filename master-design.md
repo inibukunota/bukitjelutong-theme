@@ -502,3 +502,158 @@ Event cards
 - Numbered pagination remains compact and wraps when necessary on smaller screens.
 - Current page uses the accent colour; other controls use the standard surface and border styles.
 - Ellipsis controls are visually neutral and do not behave like links.
+
+
+# Project-specific Design Rules
+
+## 12. Content relationships
+
+The directory uses explicit relationships between Businesses, Events, and Offers.
+
+```text
+Business
+├── Events
+│   └── An Event may be related to multiple Businesses
+└── Offers
+    └── An Offer belongs to one Business
+```
+
+These relationships should be reflected consistently in both content management and front-end presentation.
+
+## 13. Business page related content
+
+A Business single page may include related Events and Offers after the main business information.
+
+```text
+H1  Business name
+
+    Business information
+
+H2  Upcoming events
+    Event cards
+
+H2  Current offers
+    Offer cards
+```
+
+Rules:
+
+- Only display the Events section when the Business has related Events.
+- Only display the Offers section when the Business has related Offers.
+- Use the Event card component for related Events.
+- Use the standard Offer card component for related Offers.
+- Provide a link to the full Event or Offer archive from each section where appropriate.
+
+## 14. Event card
+
+The Event card is a reusable content component used on the homepage and Business pages.
+
+### Responsive layout
+
+Desktop uses a horizontal layout with the image on the left and content on the right.
+
+Mobile changes to a vertical layout with the image above the content.
+
+```text
+Desktop
+┌───────────────┬─────────────────────────┐
+│               │ Event title             │
+│     Image     │ Date                    │
+│               │ Location                │
+│               │ Description             │
+└───────────────┴─────────────────────────┘
+
+Mobile
+┌─────────────────────────┐
+│          Image          │
+├─────────────────────────┤
+│ Event title             │
+│ Date                    │
+│ Location                │
+│ Description             │
+└─────────────────────────┘
+```
+
+Rules:
+
+- Keep the entire card visually cohesive and clickable where appropriate.
+- Use a consistent image ratio within the component.
+- Use `object-fit: cover` for card images.
+- Do not allow source-image dimensions to determine card proportions.
+- Preserve the same component structure across desktop and mobile; only the layout direction changes.
+
+## 15. Event single page
+
+The Event detail page uses one primary page heading followed by event information, content, and related businesses.
+
+```text
+H1  Event title
+
+    Featured image
+    Event date and time
+    Event location
+    Event description
+
+H2  Related businesses
+
+H3  Business name
+H3  Business name
+```
+
+Rules:
+
+- Use one `h1` for the Event title.
+- Event date, time, and location are supporting information, not headings.
+- Use `h2` for the Related businesses section.
+- Use `h3` for individual related Business names.
+- Do not create heading levels solely for visual sizing.
+
+## 16. Archive pages
+
+Archive pages use a page-introduction hierarchy followed by a responsive content listing.
+
+### Event archive
+
+```text
+Eyebrow
+What's happening around Bukit Jelutong
+
+H1
+Events
+
+H2
+Event title
+```
+
+The eyebrow provides contextual framing and is not a semantic heading.
+
+### Responsive listing
+
+- Desktop may use a multi-column card grid where content density allows.
+- Mobile should use a single-column layout when a multi-column grid becomes too compressed.
+- Cards should maintain consistent image proportions and internal spacing.
+- Pagination follows the result set and remains touch-friendly.
+
+The same responsive principle should be applied to Business and Offer archive pages unless a page-specific layout requires otherwise.
+
+## 17. Content routes
+
+The site's editorial content route is:
+
+`/stories/`
+
+The Blog navigation item should point to the configured WordPress posts page when one exists, with `/stories/` as the fallback route.
+
+Do not send the Blog navigation item to the homepage as a fallback.
+
+## 18. Image treatment
+
+Images used in cards should have predictable proportions so that varying source dimensions do not create uneven layouts.
+
+Rules:
+
+- Use `object-fit: cover` for card thumbnails.
+- Keep image ratios consistent within each component.
+- Avoid arbitrary image heights that cause cards to become visually inconsistent.
+- Use responsive ratios where necessary to improve the mobile composition.
+- Preserve the original image for full-size/detail views rather than forcing archive-card dimensions onto the source asset.
