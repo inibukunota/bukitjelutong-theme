@@ -44,7 +44,9 @@
         <a href="<?php echo esc_url(home_url('/event/')); ?>">View all events</a>
       </div>
 
-      <div class="home-event-rail">
+      <div class="home-event-carousel">
+        <button class="home-event-carousel__button home-event-carousel__button--prev" type="button" aria-label="Previous event">←</button>
+        <div class="home-event-rail">
         <?php while ($events->have_posts()): $events->the_post(); ?>
           <?php
           $event_start = get_post_meta(get_the_ID(), '_bjdc_event_start', true);
@@ -81,7 +83,32 @@
             </div>
           </article>
         <?php endwhile; wp_reset_postdata(); ?>
+        </div>
+        <button class="home-event-carousel__button home-event-carousel__button--next" type="button" aria-label="Next event">→</button>
       </div>
+      <script>
+        document.querySelectorAll('.home-event-carousel').forEach(function(carousel) {
+          const rail = carousel.querySelector('.home-event-rail');
+          const cards = rail.querySelectorAll('.home-event-card');
+          const prev = carousel.querySelector('.home-event-carousel__button--prev');
+          const next = carousel.querySelector('.home-event-carousel__button--next');
+          if (!rail || !cards.length) return;
+          const update = function() {
+            const max = rail.scrollWidth - rail.clientWidth - 1;
+            prev.disabled = rail.scrollLeft <= 1;
+            next.disabled = rail.scrollLeft >= max;
+          };
+          const move = function(direction) {
+            const gap = parseFloat(getComputedStyle(rail).gap) || 0;
+            rail.scrollBy({ left: direction * (cards[0].offsetWidth + gap), behavior: 'smooth' });
+          };
+          prev.addEventListener('click', function() { move(-1); });
+          next.addEventListener('click', function() { move(1); });
+          rail.addEventListener('scroll', update, { passive: true });
+          window.addEventListener('resize', update);
+          update();
+        });
+      </script>
     </section>
   <?php endif; ?>
 
