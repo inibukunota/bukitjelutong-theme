@@ -467,6 +467,33 @@ Use only when long unbreakable strings could overflow their container.
 - [ ] Create limited font override utilities.
 - [ ] Test keyboard navigation, zoom, screen-reader support, and mobile layouts.
 
+
+## Event archive page
+
+The Event archive page uses a simple page-introduction hierarchy followed by the event listing.
+
+### Heading hierarchy
+
+```text
+Eyebrow
+What's happening around Bukit Jelutong
+
+H1
+Events
+
+Event cards
+  H2 Event title
+```
+
+### Rules
+
+- Use “What's happening around Bukit Jelutong” as the eyebrow, not as a paragraph below the page title.
+- Keep “Events” as the single `h1`.
+- The eyebrow provides contextual framing; it is not a heading level.
+- Event cards use `h2` for event titles because each card represents a primary content item on the archive page.
+- Keep the heading hierarchy semantic and separate from visual styling.
+- On mobile, the event listing should remain easy to scan and use a single-column layout when the card grid becomes too compressed.
+
 ## Pagination
 
 - Pagination is centered horizontally within the content area.
