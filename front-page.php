@@ -20,7 +20,7 @@
   $events = new WP_Query([
       'post_type' => 'event',
       'post_status' => 'publish',
-      'posts_per_page' => 1,
+      'posts_per_page' => 3,
       'meta_key' => '_bjdc_event_start',
       'meta_query' => [[
           'key' => '_bjdc_event_start',
@@ -32,18 +32,6 @@
       'order' => 'ASC',
       'no_found_rows' => true,
   ]);
-
-  if (!$events->have_posts()) {
-      $events = new WP_Query([
-          'post_type' => 'event',
-          'post_status' => 'publish',
-          'posts_per_page' => 1,
-          'meta_key' => '_bjdc_event_start',
-          'orderby' => 'meta_value',
-          'order' => 'DESC',
-          'no_found_rows' => true,
-      ]);
-  }
   ?>
 
   <?php if ($events->have_posts()): ?>
@@ -51,44 +39,49 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">What’s happening</p>
-          <h2>Next event</h2>
+          <h2>Upcoming events</h2>
         </div>
         <a href="<?php echo esc_url(home_url('/event/')); ?>">View all events</a>
       </div>
 
-      <?php while ($events->have_posts()): $events->the_post(); ?>
-        <?php
-        $event_start = get_post_meta(get_the_ID(), '_bjdc_event_start', true);
-        $event_end = get_post_meta(get_the_ID(), '_bjdc_event_end', true);
-        $event_location = get_post_meta(get_the_ID(), '_bjdc_event_location', true);
-        ?>
-        <article class="home-event-card">
-          <?php if (has_post_thumbnail()): ?>
-            <a class="home-event-card__image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
-              <?php the_post_thumbnail('large'); ?>
-            </a>
-          <?php endif; ?>
-          <div class="home-event-card__body">
-            <p class="meta">
-              <?php
-              if ($event_start) {
-                  echo esc_html(wp_date(get_option('date_format') . ' · ' . get_option('time_format'), strtotime($event_start)));
-              }
-              if ($event_end) {
-                  echo esc_html(' – ' . wp_date(get_option('time_format'), strtotime($event_end)));
-              }
-              ?>
-            </p>
-            <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-            <?php if ($event_location): ?>
-              <p class="meta"><?php echo esc_html($event_location); ?></p>
+      <div class="home-event-rail">
+        <?php while ($events->have_posts()): $events->the_post(); ?>
+          <?php
+          $event_start = get_post_meta(get_the_ID(), '_bjdc_event_start', true);
+          $event_end = get_post_meta(get_the_ID(), '_bjdc_event_end', true);
+          $event_location = get_post_meta(get_the_ID(), '_bjdc_event_location', true);
+          ?>
+          <article class="home-event-card">
+            <?php if (has_post_thumbnail()): ?>
+              <a class="home-event-card__image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
+                <?php the_post_thumbnail('large'); ?>
+              </a>
+            <?php else: ?>
+              <a class="home-event-card__image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
+                <span class="home-event-card__image-placeholder" aria-hidden="true"></span>
+              </a>
             <?php endif; ?>
-            <?php if (get_the_excerpt()): ?>
-              <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 30)); ?></p>
-            <?php endif; ?>
-          </div>
-        </article>
-      <?php endwhile; wp_reset_postdata(); ?>
+            <div class="home-event-card__body">
+              <?php if ($event_start): ?>
+                <p class="meta">
+                  <?php
+                  $start_date = wp_date('d/M/Y', strtotime($event_start));
+                  $end_date = $event_end ? wp_date('d/M/Y', strtotime($event_end)) : '';
+                  echo esc_html($end_date && $end_date !== $start_date ? $start_date . ' – ' . $end_date : $start_date);
+                  ?>
+                </p>
+              <?php endif; ?>
+              <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+              <?php if ($event_location): ?>
+                <p class="meta"><?php echo esc_html($event_location); ?></p>
+              <?php endif; ?>
+              <?php if (get_the_excerpt()): ?>
+                <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 30)); ?></p>
+              <?php endif; ?>
+            </div>
+          </article>
+        <?php endwhile; wp_reset_postdata(); ?>
+      </div>
     </section>
   <?php endif; ?>
 
