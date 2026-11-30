@@ -240,7 +240,7 @@
           <p class="eyebrow">From the neighbourhood</p>
           <h2>Latest stories</h2>
         </div>
-        <a href="<?php echo esc_url(home_url('/')); ?>">View all stories</a>
+        <a href="<?php echo esc_url(home_url('/stories/')); ?>">View all stories</a>
       </div>
 
       <div class="story-grid home-story-rail">
