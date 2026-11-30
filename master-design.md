@@ -1,530 +1,406 @@
-# Design System Foundations
+# Bukit Jelutong Digital Community Design System
 
-A practical foundation for a GOV.UK-inspired design system. Use the structure and principles, but replace GOV.UK branding, typeface, and exact visual identity with your own accessible equivalents.
+This file is the source of truth for the visual and structural design of the Bukit Jelutong Digital Community WordPress theme.
 
-## 1. Page template
+The design system is intentionally lean. Prefer reusable components, semantic HTML, design tokens and simple CSS over page-specific styling, visual effects or framework abstractions.
 
-The page template is the shared shell for every page. It separates global layout from page-specific content.
+## 1. Design principles
 
-### Structure
+- Keep the interface clean, readable and community-focused.
+- Use one consistent visual system across the site.
+- Prefer reusable components over one-off page styles.
+- Use semantic HTML and preserve heading hierarchy.
+- Design mobile-first.
+- Use CSS tokens instead of arbitrary values.
+- Avoid gradients, shadows, excessive decoration and large empty spaces.
+- Do not use !important unless there is a documented accessibility or browser-specific reason.
+- Do not introduce a CSS framework or page-builder dependency.
+- Keep CSS easy for future AI-assisted editing: clear component names, predictable tokens and minimal duplication.
+- When a new page needs a pattern already used elsewhere, reuse the existing component rather than creating a near-duplicate.
 
-```text
-<html>
-  <head>
-    Metadata
-    Page title
-    Language
-    Favicon and theme icons
-    CSS / assets
-  </head>
+## 2. Site shell
 
-  <body>
-    Skip link
-    Header
-      Logo / product name
-      Primary navigation
-      Service status or phase banner
-    Main
-      Breadcrumbs or back link
-      Page content
-    Footer
-      Support links
-      Legal links
-      Copyright
-  </body>
-</html>
-```
+Every page uses the shared WordPress theme shell:
 
-### Required elements
+Header
+  Site name
+  Tagline
+  Primary navigation
 
-- **Skip link:** lets keyboard users jump directly to the main content.
-- **Header:** contains the product name and primary navigation.
-- **Main content:** all unique page content belongs inside a `<main>` element.
-- **Footer:** contains support, legal, privacy, accessibility, and copyright links.
-- **Metadata:** page title, description, language, favicon, and social sharing metadata.
+Main
+  Page-specific content
 
-### Design rules
+Footer
+  Community information
+  Navigation / supporting links
+  Copyright
 
-- Use one consistent shell across all pages.
-- Put page-specific content inside `<main>`.
-- Keep global navigation and footer links consistent.
-- Make the skip link visible when focused.
-- Use semantic HTML landmarks: `header`, `nav`, `main`, and `footer`.
-- Allow pages to override optional areas such as breadcrumbs, banners, navigation, and footer links.
+Required accessibility elements:
 
-### Example component API
+- Skip link to the main content.
+- Semantic header, nav, main and footer.
+- Visible keyboard focus states.
+- One H1 per page.
+- Touch targets should generally be at least 44px high.
 
-```jsx
-<PageLayout
-  title="Apply for a licence"
-  description="Apply for a licence online."
-  serviceName="Licensing Service"
-  navigation={navigation}
-  breadcrumbs={breadcrumbs}
->
-  <Page content goes here />
-</PageLayout>
-```
+The header is intentionally simple. Do not introduce a large hero-style navigation or complex mobile menu unless the information architecture requires it.
 
-## 2. Layout
+## 3. Layout
 
-The layout system is mobile-first and grid-based. It creates readable, predictable page structures across screen sizes.
+### Core widths
 
-### Core principles
-
-- Design for small screens first.
-- Use a maximum content width, typically around 1020px.
-- Keep main reading content in a narrow, readable column.
-- Design for screen sizes, not individual devices.
-- Use grids to arrange content, not fixed pixel-based layouts.
-
-### Recommended layouts
-
-| Layout | Use |
-|---|---|
-| Two-thirds | Default main content column |
-| Two-thirds plus one-third | Main content with sidebar |
-| Full width | Tables, maps, dashboards, or wide content |
-| Half plus half | Two equal content areas |
-| One-third plus two-thirds | Narrow supporting column beside main content |
-| One-quarter plus three-quarters | Compact filter or sidebar beside main content |
-
-### Page structure
-
-```text
-Width container
-  Back link / breadcrumbs / status banner
-
-  Main wrapper
-    Grid row
-      Content column(s)
-```
-
-### Grid system
-
-Use a row that contains one or more columns:
-
-```text
-Row
-  Column two-thirds
-  Column one-third
-```
-
-Available widths:
-
-- Full
-- One-half
-- One-third
-- Two-thirds
-- One-quarter
-- Three-quarters
-
-### Responsive variants
-
-Support breakpoint-specific classes:
-
-```text
-column-one-half
-column-two-thirds-from-desktop
-```
-
-Example: a column can be 50% on tablet and 66.66% on desktop.
-
-### Implementation
-
-Create these primitives:
-
-- `Container`
-- `Main`
-- `Grid`
-- `Column`
-- `Stack`
-- `Inline`
-- `Sidebar`
-
-## 3. Spacing
-
-Use a limited spacing scale instead of arbitrary pixel values. GOV.UK uses a responsive scale that increases on larger screens, plus a static scale for fixed spacing.
-
-### Spacing scale
-
-| Token | Small screen | Large screen | Static |
-|---|---:|---:|---:|
-| `space-0` | 0 | 0 | 0 |
-| `space-1` | 5px | 5px | 5px |
-| `space-2` | 10px | 10px | 10px |
-| `space-3` | 15px | 15px | 15px |
-| `space-4` | 15px | 20px | 20px |
-| `space-5` | 15px | 25px | 25px |
-| `space-6` | 20px | 30px | 30px |
-| `space-7` | 25px | 40px | 40px |
-| `space-8` | 30px | 50px | 50px |
-| `space-9` | 40px | 60px | 60px |
-
-### Usage
-
-- Use responsive spacing by default.
-- Use static spacing only when spacing must remain fixed at every screen size.
-- Use spacing tokens for margins, padding, gaps, and component spacing.
-- Do not introduce arbitrary values such as `13px` or `27px`.
-
-### Example tokens
-
-```text
-space-1: 5px
-space-2: 10px
-space-3: 15px
-space-4: 15px / 20px
-space-5: 15px / 25px
-space-6: 20px / 30px
-space-7: 25px / 40px
-space-8: 30px / 50px
-space-9: 40px / 60px
-```
-
-## 4. Section break
-
-A section break visually or semantically separates major groups of content.
-
-### Types
-
-| Type | Purpose |
-|---|---|
-| Invisible | Adds spacing only |
-| Visible | Adds spacing and a horizontal rule |
-
-### Usage
-
-Use section breaks between major content groups, such as:
-
-- Form sections
-- Page sections
-- Content categories
-- Related content groups
-
-Do not use them between every paragraph or small UI element.
-
-### Example
-
-```html
-<hr class="section-break section-break--visible section-break--xl">
-```
-
-### Component API
-
-```text
-SectionBreak
-  spacing: default | medium | large | xl
-  visible: boolean
-```
-
-## 5. Typeface
-
-GOV.UK uses GDS Transport, but it is only required for services hosted on `service.gov.uk`. For your own product, use an accessible, open alternative typeface.
-
-### Recommended alternatives
-
-- Inter
-- Public Sans
-- Source Sans 3
-- IBM Plex Sans
-- Noto Sans
-
-### Typography tokens
-
-```text
-font-family-base: "Inter", system-ui, sans-serif;
-font-family-heading: "Inter", system-ui, sans-serif;
-font-family-mono: "IBM Plex Mono", monospace;
-
-font-weight-regular: 400;
-font-weight-medium: 500;
-font-weight-bold: 700;
-```
-
-### Rules
-
-- Use one primary typeface across the product.
-- Choose a typeface with strong legibility and the language support you need.
-- Use relative units such as `rem` in production.
-- Do not copy GOV.UK’s typeface unless your service is part of the GOV.UK ecosystem.
-
-## 6. Type scale
-
-The type scale defines a fixed set of font sizes and line heights. It creates consistency and a predictable vertical rhythm.
-
-### Recommended scale
-
-| Token | Mobile | Desktop | Use |
-|---|---:|---:|---|
-| `display` | 53px / 55px | 80px / 80px | Exceptional display use only |
-| `heading-xl` | 32px / 35px | 48px / 50px | Page title |
-| `heading-large` | 27px / 30px | 36px / 40px | Major section heading |
-| `heading-medium` | 21px / 25px | 24px / 30px | Section heading |
-| `heading-small` | 19px / 25px | 19px / 25px | Minor heading |
-| `body-large` | 21px / 25px | 24px / 30px | Lead paragraph |
-| `body` | 19px / 25px | 19px / 25px | Default body text |
-| `body-small` | 16px / 20px | 16px / 20px | Supporting text |
-
-### Rules
-
-- Use 19px / 25px as the default body size.
-- Use 16px / 20px sparingly.
-- Use one lead paragraph per page at most.
-- Map every new text style to an existing scale point.
-- Use relative units in production.
-
-## 7. Headings
-
-Separate semantic heading levels from visual heading styles.
-
-### Semantic levels
-
-```html
-<h1>Page title</h1>
-<h2>Major section</h2>
-<h3>Subsection</h3>
-<h4>Minor heading</h4>
-```
-
-### Visual styles
-
-| Style | Typical use |
-|---|---|
-| `heading-xl` | Page title |
-| `heading-large` | Major section |
-| `heading-medium` | Subsection |
-| `heading-small` | Minor heading |
-
-### Captions
-
-A caption is a small contextual label above a heading:
-
-```text
-Step 2 of 4
-Check your details
-```
-
-### Rules
-
-- Use one `h1` per page.
-- Do not skip heading levels.
-- Use sentence case.
-- Keep headings concise and descriptive.
-- Do not choose a heading level based only on visual size.
-
-## 8. Paragraphs
-
-Use a small hierarchy for body text.
-
-| Style | Size | Use |
+| Token | Value | Purpose |
 |---|---:|---|
-| Body | 19px | Default paragraph text |
-| Lead paragraph | 24px on desktop | One introductory paragraph at the top of a page |
-| Small body | 16px | Supporting or secondary text |
+| --container | 1020px | Main site container |
+| --content-wide | 850px | Wider readable content / homepage hero |
+| --content-narrow | 760px | Reading width, headings and lead text |
+| --gutter | 15px | Horizontal page gutter |
 
-### Rules
+The main container is:
 
-- Use standard body text for most content.
-- Use a lead paragraph only once per page.
-- Use small text sparingly.
-- Keep paragraphs short and focused.
-- Ensure sufficient contrast and line height.
+width: min(calc(100% - (var(--gutter) * 2)), var(--container));
+margin-inline: auto;
 
-## 9. Links
+Do not create separate container widths for individual pages unless there is a strong content reason.
 
-Links should be clearly identifiable, accessible, and predictable.
+### Common layouts
 
-### Default behaviour
+Use CSS Grid for structured desktop layouts:
 
-- Use blue, underlined links for body content.
-- Keep the underline; it is an important affordance.
+- Three-column card grid
+- Four-column area / story grid
+- Two-column business detail layout
+- Two-column offer grid
+- One-column mobile layout
+
+Use Flexbox for:
+
+- Navigation
+- Inline controls
+- Section headings
+- Horizontal mobile rails
+
+## 4. Spacing
+
+The theme uses a small spacing scale.
+
+### Desktop tokens
+
+| Token | Value |
+|---|---:|
+| --space-1 | 5px |
+| --space-2 | 10px |
+| --space-3 | 15px |
+| --space-4 | 20px |
+| --space-5 | 30px |
+| --space-6 | 40px |
+| --space-7 | 50px |
+
+### Mobile tokens
+
+At 640px and below:
+
+| Token | Value |
+|---|---:|
+| --space-1 | 5px |
+| --space-2 | 10px |
+| --space-3 | 15px |
+| --space-4 | 15px |
+| --space-5 | 15px |
+| --space-6 | 20px |
+| --space-7 | 25px |
+
+Use tokens for margins, padding and gaps. Do not introduce arbitrary spacing values such as 13px or 27px.
+
+The scale is deliberately compact. Avoid adding extra vertical space simply to make a page feel more spacious.
+
+## 5. Colour
+
+Current colour tokens:
+
+| Token | Value | Purpose |
+|---|---|---|
+| --text | #1A1D1B | Primary text |
+| --muted | #666C68 | Supporting text |
+| --accent | #17614A | Actions, focus and emphasis |
+| --surface | #FFFFFF | Cards and primary surfaces |
+| --surface-muted | #F8F8F6 | Secondary surfaces |
+| --background | #F6F5F1 | Site background |
+| --border | #E7E5DE | Standard borders |
+| --input-border | #DAD7CD | Form controls |
+| --focus | #17614A | Keyboard focus |
+
+Rules:
+
+- Use the accent colour sparingly.
+- Use borders to separate content rather than shadows.
+- Keep cards white against the off-white site background.
+- Do not introduce new colours for individual page sections without a system-level reason.
+- Do not use gradients or decorative background effects.
+
+## 6. Typography
+
+The primary typeface is Inter with system fallbacks:
+
+font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+Default body text is 19px / 25px.
+
+### Desktop type scale
+
+| Element | Size / line height |
+|---|---|
+| H1 | 48px / 50px |
+| H2 | 36px / 40px |
+| H3 | 27px / 30px |
+| H4 | 24px / 30px |
+| H5 | 19px / 25px |
+| H6 | 16px / 20px |
+| Body | 19px / 25px |
+| Lead | 24px / 30px |
+| Supporting text | 16px / 20px |
+
+### Mobile type scale
+
+| Element | Size / line height |
+|---|---|
+| H1 | 32px / 35px |
+| H2 | 27px / 30px |
+| H3 | 21px / 25px |
+| H4 | 21px / 25px |
+| H5 | 19px / 25px |
+| H6 | 16px / 20px |
+| Body | 19px / 25px |
+| Lead | 21px / 25px |
+
+Use sentence case. Do not create a new font size when an existing heading or body style can do the job.
+
+## 7. Heading hierarchy
+
+Semantic heading levels are more important than visual appearance.
+
+General rule:
+
+H1  Page title
+H2  Major page section
+H3  Item or subsection within that section
+H4  Minor subsection when genuinely required
+
+Rules:
+
+- Use exactly one H1 on normal pages.
+- Do not skip heading levels for visual reasons.
+- Use CSS to change visual size if necessary.
+- Eyebrows are contextual labels, not heading levels.
+- Metadata such as dates, times and locations should not become headings.
+
+## 8. Links and actions
+
+The site uses a restrained link treatment. Navigation and card links do not need underlines when their surrounding context clearly identifies them as links.
+
+Rules:
+
 - Use descriptive link text.
-- Avoid “click here” or “read more” without context.
+- Keep navigation visually simple.
+- Avoid generic “click here”.
+- Use the accent colour for interactive emphasis where appropriate.
+- Buttons are reserved for actions such as search or form submission.
+- Minimum button height is 44px.
 
-### Variants
+## 9. Cards
 
-| Variant | Use |
-|---|---|
-| Default | Standard in-text links |
-| Inverse | Links on dark backgrounds |
-| No visited state | Links where visited state is not useful |
-| No underline | Navigation links where context makes the link obvious |
+The primary reusable content component is entity-card.
 
-### External links
+Base card:
 
-- Make the destination clear in the link text.
-- Avoid using an external-link icon.
-- Avoid opening links in a new tab unless necessary.
-- If opening in a new tab, include “opens in new tab” in the accessible text and use `rel="noreferrer noopener"`.
+Entity card
+  Image
+  Content
+    Metadata
+    Title
+    Supporting content
 
-## 10. Lists
+Current card treatment:
 
-Use lists to make related information easier to scan.
+- White surface
+- 1px border
+- 20px radius
+- No shadow
+- Image ratio of 3:2 for standard entity cards
+- object-fit: cover
+- Compact internal spacing
 
-### Types
+Use entity-card for Businesses, Events and Offers when their content structure is compatible.
 
-| Type | Use |
-|---|---|
-| Bulleted list | Unordered items |
-| Numbered list | Ordered steps or ranked items |
-| Spaced list | Long list items that need extra separation |
+Do not create separate visual card systems for every content type unless the content genuinely needs a different presentation.
 
-### Bulleted list
+## 10. Homepage
 
-```text
-You can buy:
-- Apples
-- Oranges
-- Pears
-```
+The homepage follows this order:
 
-Use a lead-in line ending with a colon. Start items in lowercase and do not add full stops.
+Hero
+  ↓
+Upcoming events
+  ↓
+Offers
+  ↓
+Discover local businesses
+  ↓
+Commercial areas
+  ↓
+Latest stories
 
-### Numbered list
+### Hero
 
-```text
-1. Delivery address.
-2. Payment.
-3. Confirmation.
-```
+The hero contains:
 
-Use full sentences and full stops for numbered steps.
+- Eyebrow
+- H1
+- Lead paragraph
+- Search form
 
-### Rules
+The hero is intentionally compact and does not use a full-screen image.
 
-- Use semantic `<ul>` and `<ol>` elements.
-- Use numbered lists only when sequence matters.
-- Use spaced lists when items wrap across multiple lines.
-- Keep list items concise and parallel.
+### Homepage sections
 
-## 11. Font override classes
+Every major section uses:
 
-Font override classes are utilities for exceptional cases. Do not use them as the main way to style content.
-
-### Alignment
-
-```text
-text-left
-text-right
-text-center
-```
-
-Use left alignment for body copy. Avoid justified text.
-
-### Font size
-
-```text
-text-16
-text-19
-text-24
-text-27
-text-36
-text-48
-text-80
-```
-
-Use these only when the type scale does not cover the need.
-
-### Font weight
-
-```text
-font-regular
-font-bold
-```
-
-Use bold sparingly for important emphasis.
-
-### Tabular numbers
-
-```text
-tabular-nums
-```
-
-Use for reference numbers, tables, counters, and changing numeric values.
-
-### Breaking long words
-
-```text
-break-words
-```
-
-Use only when long unbreakable strings could overflow their container.
-
-## Implementation checklist
-
-- [ ] Create a page template with skip link, header, main, and footer.
-- [ ] Define a maximum content width.
-- [ ] Create a responsive grid system.
-- [ ] Define spacing tokens from 0 to 9.
-- [ ] Create section-break component.
-- [ ] Select an accessible typeface.
-- [ ] Define a type scale with responsive values.
-- [ ] Create heading component with semantic level and visual size.
-- [ ] Create paragraph variants: body, lead, and small.
-- [ ] Create link variants.
-- [ ] Create list variants.
-- [ ] Create limited font override utilities.
-- [ ] Test keyboard navigation, zoom, screen-reader support, and mobile layouts.
-
-
-## Event archive page
-
-The Event archive page uses a simple page-introduction hierarchy followed by the event listing.
-
-### Heading hierarchy
-
-```text
 Eyebrow
-What's happening around Bukit Jelutong
+H2
+Optional action link
+Content
 
-H1
-Events
+The section heading uses section-heading.
 
-Event cards
-  H2 Event title
-```
+Major sections are separated with a top border and spacing through home-section.
 
-### Rules
+### Upcoming events
 
-- Use “What's happening around Bukit Jelutong” as the eyebrow, not as a paragraph below the page title.
-- Keep “Events” as the single `h1`.
-- The eyebrow provides contextual framing; it is not a heading level.
-- Event cards use `h2` for event titles because each card represents a primary content item on the archive page.
-- Keep the heading hierarchy semantic and separate from visual styling.
-- On mobile, the event listing should remain easy to scan and use a single-column layout when the card grid becomes too compressed.
+The homepage shows up to three future Events, ordered by the nearest event_start first.
 
-## Pagination
+The homepage event card uses the same entity-card and home-business-rail system as Offers.
 
-- Pagination is centered horizontally within the content area.
-- Use 30px top spacing (`--space-6`) between the results grid and pagination.
-- Pagination controls use a minimum 44px height for comfortable touch targets.
-- Numbered pagination remains compact and wraps when necessary on smaller screens.
-- Current page uses the accent colour; other controls use the standard surface and border styles.
-- Ellipsis controls are visually neutral and do not behave like links.
+Desktop:
 
+[ Event ] [ Event ] [ Event ]
 
-# Project-specific Design Rules
+Mobile:
 
-## 12. Content relationships
+[ Event ][ partial next ][ ...]
 
-The directory uses explicit relationships between Businesses, Events, and Offers.
+The mobile layout is horizontally scrollable.
 
-```text
-Business
-├── Events
-│   └── An Event may be related to multiple Businesses
-└── Offers
-    └── An Offer belongs to one Business
-```
+Only the event date and location are shown on the homepage. Users can open the Event page for full details.
 
-These relationships should be reflected consistently in both content management and front-end presentation.
+### Offers
 
-## 13. Business page related content
+Offers use the same visual system as homepage Events:
 
-A Business single page may include related Events and Offers after the main business information.
+- Three columns on desktop
+- Horizontal scrolling rail on mobile
+- entity-card
+- 3:2 image ratio
 
-```text
+The homepage may show active and ended offers. Status is displayed as metadata.
+
+### Discover local businesses
+
+The homepage shows six randomly selected Businesses.
+
+Desktop uses three columns. Mobile uses the same horizontal rail pattern.
+
+Business cards may show:
+
+- Up to two Business Categories
+- Business name
+- First Commercial Area
+
+### Commercial areas
+
+Commercial Areas are displayed as simple name cards.
+
+Current areas:
+
+- D'Bayu
+- D'Pangkin
+- D'Vida
+- Plaza Jelutong
+- Radia
+- Trivo
+- Idaman
+
+Area cards do not require featured images.
+
+Desktop uses four columns. Mobile uses a horizontal scroll rail.
+
+### Latest stories
+
+The homepage shows four latest WordPress posts.
+
+Desktop uses four columns. Mobile uses a horizontal scroll rail.
+
+Stories use the editorial route /stories/.
+
+## 11. Horizontal mobile rails
+
+Horizontal rails are a core responsive pattern for homepage content.
+
+Current reusable classes:
+
+- home-business-rail
+- home-story-rail
+- home-area-rail
+
+Behaviour:
+
+- Desktop: normal CSS Grid.
+- Mobile: horizontal Flexbox row.
+- Cards remain approximately 82vw wide on mobile.
+- Overflow is horizontal and scrollable.
+- Scroll snapping uses proximity.
+- Native momentum scrolling is enabled on supported mobile browsers.
+- Scrollbars are visually hidden.
+
+Do not create a new rail class for a section that can use an existing rail.
+
+Important implementation rule: homepage Events deliberately reuse home-business-rail. Do not create a separate Event rail implementation unless the component requirements genuinely differ.
+
+## 12. Business directory
+
+Business archive and taxonomy pages use the standard entity-grid and entity-card system.
+
+Desktop:
+
+[ Business ][ Business ][ Business ]
+
+Mobile:
+
+[ Business ]
+[ Business ]
+[ Business ]
+
+The directory uses a normal single-column mobile layout rather than a horizontal rail.
+
+Business categories and Commercial Areas should use the same visual language.
+
+## 13. Business category and Commercial Area pages
+
+Taxonomy pages share the same general structure:
+
+H1  Taxonomy name
+    Optional description
+
+    Business grid
+      Business cards
+
+Business Category pages should visually follow Commercial Area pages.
+
+Do not create a separate taxonomy design merely because the taxonomy name differs.
+
+## 14. Business single page
+
+A Business page uses:
+
 H1  Business name
 
     Business information
@@ -534,126 +410,290 @@ H2  Upcoming events
 
 H2  Current offers
     Offer cards
-```
 
-Rules:
+The Events and Offers sections are conditional. Do not show empty sections.
 
-- Only display the Events section when the Business has related Events.
-- Only display the Offers section when the Business has related Offers.
-- Use the Event card component for related Events.
-- Use the standard Offer card component for related Offers.
-- Provide a link to the full Event or Offer archive from each section where appropriate.
+### Business page layout
 
-## 14. Event card
+Desktop:
 
-The Event card is a reusable content component used on the homepage and Business pages.
+Main content                         Details panel
 
-### Responsive layout
+Mobile changes to a single-column layout and the details panel becomes normal flow content.
 
-Desktop uses a horizontal layout with the image on the left and content on the right.
+### Related Events
 
-Mobile changes to a vertical layout with the image above the content.
+Business Events use the dedicated business-event-card component.
 
-```text
-Desktop
-┌───────────────┬─────────────────────────┐
-│               │ Event title             │
-│     Image     │ Date                    │
-│               │ Location                │
-│               │ Description             │
-└───────────────┴─────────────────────────┘
+Desktop:
 
-Mobile
-┌─────────────────────────┐
-│          Image          │
-├─────────────────────────┤
-│ Event title             │
-│ Date                    │
-│ Location                │
-│ Description             │
-└─────────────────────────┘
-```
+[ Image ][ Event information ]
 
-Rules:
+Mobile:
 
-- Keep the entire card visually cohesive and clickable where appropriate.
-- Use a consistent image ratio within the component.
-- Use `object-fit: cover` for card images.
-- Do not allow source-image dimensions to determine card proportions.
-- Preserve the same component structure across desktop and mobile; only the layout direction changes.
+[ Image ]
+[ Event information ]
 
-## 15. Event single page
+The image uses a 16:10 desktop ratio and 16:9 mobile ratio.
 
-The Event detail page uses one primary page heading followed by event information, content, and related businesses.
+### Related Offers
 
-```text
-H1  Event title
+Business Offers use business-offer-grid.
 
-    Featured image
-    Event date and time
-    Event location
-    Event description
+Desktop uses two columns. Mobile uses one column.
 
-H2  Related businesses
+## 15. Event archive
 
-H3  Business name
-H3  Business name
-```
+The Event archive uses:
 
-Rules:
-
-- Use one `h1` for the Event title.
-- Event date, time, and location are supporting information, not headings.
-- Use `h2` for the Related businesses section.
-- Use `h3` for individual related Business names.
-- Do not create heading levels solely for visual sizing.
-
-## 16. Archive pages
-
-Archive pages use a page-introduction hierarchy followed by a responsive content listing.
-
-### Event archive
-
-```text
 Eyebrow
 What's happening around Bukit Jelutong
 
 H1
 Events
 
-H2
-Event title
-```
-
-The eyebrow provides contextual framing and is not a semantic heading.
-
-### Responsive listing
-
-- Desktop may use a multi-column card grid where content density allows.
-- Mobile should use a single-column layout when a multi-column grid becomes too compressed.
-- Cards should maintain consistent image proportions and internal spacing.
-- Pagination follows the result set and remains touch-friendly.
-
-The same responsive principle should be applied to Business and Offer archive pages unless a page-specific layout requires otherwise.
-
-## 17. Content routes
-
-The site's editorial content route is:
-
-`/stories/`
-
-The Blog navigation item should point to the configured WordPress posts page when one exists, with `/stories/` as the fallback route.
-
-Do not send the Blog navigation item to the homepage as a fallback.
-
-## 18. Image treatment
-
-Images used in cards should have predictable proportions so that varying source dimensions do not create uneven layouts.
+Event cards
+  H2 Event title
 
 Rules:
 
-- Use `object-fit: cover` for card thumbnails.
-- Keep image ratios consistent within each component.
-- Avoid arbitrary image heights that cause cards to become visually inconsistent.
-- Use responsive ratios where necessary to improve the mobile composition.
-- Preserve the original image for full-size/detail views rather than forcing archive-card dimensions onto the source asset.
+- The eyebrow is contextual text, not a heading.
+- “Events” is the single H1.
+- Event cards use H2 titles.
+- Event metadata is supporting text.
+- Archive pages use a responsive three-column grid on desktop and one column on mobile.
+- Pagination follows the result grid.
+
+## 16. Event single page
+
+The Event detail page uses:
+
+H1  Event title
+
+    Featured image
+    Date
+    Location
+    Event content
+
+H2  Related businesses
+
+H3  Business name
+H3  Business name
+
+Rules:
+
+- Use one H1.
+- Date, time and location are metadata, not headings.
+- Use H2 for Related businesses.
+- Use H3 for individual related Businesses.
+- The public Event page may show the date range and location without exposing the stored event time where the current presentation does not require it.
+
+## 17. Offer archive and single pages
+
+Offer archives use the standard entity card system.
+
+Archive structure:
+
+Eyebrow
+Local offers
+
+H1
+Offers
+
+Offer cards
+  H2 Offer title
+
+Offer cards may show:
+
+- Offer title
+- Related Business
+- Validity dates
+
+An Offer belongs to exactly one Business.
+
+## 18. Content relationships
+
+The directory data model is:
+
+Business
+├── Business Categories
+├── Commercial Area
+├── Events
+│   └── An Event may relate to multiple Businesses
+└── Offers
+    └── An Offer belongs to one Business
+
+There is no direct Business-to-Business relationship.
+
+The visual design should reflect these relationships without introducing unnecessary navigation layers.
+
+## 19. Content routes
+
+Primary routes:
+
+| Content | Route |
+|---|---|
+| Businesses | /business/ |
+| Events | /event/ |
+| Offers | /offer/ |
+| Stories | /stories/ |
+| Business Category | /business-category/{slug}/ |
+| Commercial Area | taxonomy archive |
+
+The Blog navigation item should use the configured WordPress posts page when available, with /stories/ as the fallback.
+
+Do not send Blog to the homepage.
+
+## 20. Images
+
+Images must have predictable proportions.
+
+Rules:
+
+- Use object-fit: cover for card thumbnails.
+- Use 3:2 for standard entity cards.
+- Use 16:9 or the component-specific ratio for featured/detail images.
+- Do not let source-image dimensions determine card height.
+- Keep image treatment consistent within the same component.
+- Use a neutral placeholder when no featured image exists.
+- Do not add decorative image effects.
+
+## 21. Forms and filters
+
+Forms use the same tokens as the rest of the system.
+
+Controls:
+
+- Minimum height around 48px.
+- Clear border.
+- Rounded corners using the input/control radius.
+- 16px supporting/control text.
+- Visible keyboard focus.
+
+Directory filters use a simple grid on desktop and a single-column layout on mobile.
+
+Do not introduce complex filter interfaces unless the number of filters justifies them.
+
+## 22. Responsive strategy
+
+Primary breakpoints currently used:
+
+- 640px for typography and spacing changes.
+- 760px for mobile layout transformations.
+
+The exact device width is less important than the content fit.
+
+At mobile widths:
+
+- Navigation wraps into multiple lines.
+- Hero spacing becomes smaller.
+- Search controls stack vertically.
+- Homepage card grids become horizontal rails where appropriate.
+- Archive grids become one column.
+- Business detail layouts become one column.
+- Sticky side panels become normal flow content.
+
+Do not add breakpoints for individual devices.
+
+## 23. CSS architecture
+
+The CSS should remain organised around reusable primitives.
+
+Core primitives:
+
+container
+button
+eyebrow
+section-heading
+entity-grid
+entity-card
+entity-card__image
+entity-card__body
+meta
+area-card
+pagination
+empty-state
+
+Page/component-specific patterns:
+
+home-*
+business-*
+directory-*
+filter-*
+
+Rules:
+
+- Keep shared styles in shared selectors.
+- Avoid duplicate declarations.
+- Avoid selectors that depend on deep markup nesting.
+- Avoid page-specific overrides when a reusable component can be improved instead.
+- Keep responsive rules close to the component system.
+- If a component is reused in multiple places, its responsive behaviour belongs in the shared component styles.
+- Do not use !important to resolve normal cascade problems.
+
+## 24. Vibe-coder maintenance rules
+
+Before adding code:
+
+1. Check whether an existing component already solves the problem.
+2. Check whether an existing design token covers the spacing, colour or size.
+3. Reuse the existing markup pattern where possible.
+4. Add a new class only when the component has genuinely different behaviour.
+5. Keep desktop and mobile behaviour in the same component definition.
+6. Avoid creating a second version of an existing card, grid or horizontal rail.
+7. Test the affected page at desktop and mobile widths.
+8. Check heading hierarchy and semantic HTML after layout changes.
+9. Keep the CSS readable and maintainable rather than aggressively minifying it.
+
+The goal is not the smallest possible CSS file. The goal is a small, predictable system that remains easy to modify safely.
+
+## 25. Current component map
+
+| Component | Desktop | Mobile |
+|---|---|---|
+| Entity grid | 3 columns | 1 column |
+| Homepage business/event/offer rail | 3 columns | Horizontal scroll |
+| Homepage story rail | 4 columns | Horizontal scroll |
+| Commercial area cards | 4 columns | Horizontal scroll |
+| Business related events | Image + content | Image above content |
+| Business related offers | 2 columns | 1 column |
+| Business detail | 2 columns | 1 column |
+| Archive pagination | Centered | Wrapped |
+| Search form | Inline | Stacked |
+
+## 26. What not to introduce
+
+Avoid:
+
+- CSS frameworks
+- Page builders
+- Component libraries for simple UI
+- Gradients
+- Drop shadows
+- Excessive rounded containers
+- Arbitrary spacing values
+- Duplicate card systems
+- Duplicate mobile scroll implementations
+- !important
+- Large decorative hero sections
+- Unnecessary animation
+- JavaScript for layout that CSS can handle
+
+The site should feel like a lightweight local community guide, not a SaaS dashboard or marketing landing page.
+
+## 27. Implementation checklist
+
+Before considering a design change complete:
+
+- [ ] Reuse existing component styles where possible.
+- [ ] Use existing spacing and colour tokens.
+- [ ] Preserve one clear H1.
+- [ ] Check H2/H3 hierarchy.
+- [ ] Check keyboard focus.
+- [ ] Check mobile layout.
+- [ ] Check image ratios.
+- [ ] Check horizontal rails can actually scroll on mobile.
+- [ ] Check desktop grids do not become unnecessarily dense.
+- [ ] Remove duplicate CSS introduced during experimentation.
+- [ ] Avoid !important.
+- [ ] Confirm the change does not create a page-specific workaround for a shared component problem.
