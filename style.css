@@ -89,14 +89,10 @@ p { overflow-wrap: break-word; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-5); }
 
 .home-event-card, .business-event-card { display: grid; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
-.home-event-carousel { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); }
-.home-event-carousel__button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); border-radius: 50%; color: var(--text); background: var(--surface); cursor: pointer; }
-.home-event-carousel__button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-.home-event-carousel__button:disabled { opacity: .35; cursor: default; }
-.home-event-rail { display: flex; gap: var(--space-5); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: var(--space-1); }
-.home-event-rail::-webkit-scrollbar { display: none; }
-.home-event-rail .home-event-card { flex: 0 0 min(78%, 780px); grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); scroll-snap-align: start; }
-.home-event-card { }
+.home-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-event-grid .entity-card__body { padding: var(--space-3); }
+.home-event-grid .entity-card h3 { margin-bottom: var(--space-2); }
+.home-event-grid .entity-card p:last-child { margin-bottom: 0; }
 .business-event-card { grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); }
 .home-event-card__image, .business-event-card__image { display: block; min-width: 0; }
 .home-event-card__image img, .home-event-card__image-placeholder { width: 100%; height: 100%; min-height: 280px; aspect-ratio: 16 / 10; object-fit: cover; }
@@ -207,10 +203,7 @@ p { overflow-wrap: break-word; }
   .home-search__row { flex-direction: column; }
   .home-search .button { width: 100%; }
   .section-heading { align-items: flex-start; flex-direction: column; }
-  .home-event-carousel { display: block; }
-  .home-event-carousel__button { display: none; }
-  .home-event-rail { gap: var(--space-4); }
-  .home-event-rail .home-event-card { flex-basis: 88%; grid-template-columns: 1fr; }
+  .home-event-grid { grid-template-columns: 1fr; }
   .home-event-card, .business-event-card { grid-template-columns: 1fr; }
   .home-event-card__image img, .home-event-card__image-placeholder, .business-event-card__image img, .business-event-card__image-placeholder { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
   .home-event-card__body, .business-event-card__body { padding: var(--space-3); }
