@@ -4,6 +4,58 @@ This file is the source of truth for the visual and structural design of the Buk
 
 The design system is intentionally lean. Prefer reusable components, semantic HTML, design tokens and simple CSS over page-specific styling, visual effects or framework abstractions.
 
+## AI design source of truth
+
+This file is the primary design reference for the Bukit Jelutong website.
+
+Before making any change that affects the visual design, layout, responsive behaviour, components, spacing, typography, colours, cards, grids, sections or page structure, the AI must read and consider this file first.
+
+The AI should treat the rules in this document as the default design direction unless the user explicitly requests a change.
+
+### Design decision priority
+
+When making a design or UI decision, use this priority:
+
+1. The user's explicit current request.
+2. This `master-design.md`.
+3. Existing reusable components and patterns in the codebase.
+4. Existing CSS tokens and implementation.
+5. AI implementation judgement.
+
+If the user's request intentionally conflicts with this document, follow the user's explicit request and recognise that the request may represent a design-system change.
+
+### New design patterns
+
+Do not silently introduce a new:
+
+- Card style
+- Spacing system
+- Breakpoint
+- Button style
+- Typography scale
+- Colour
+- Border radius
+- Layout pattern
+- Mobile interaction pattern
+
+when an existing pattern can satisfy the request.
+
+If a genuinely new reusable pattern is introduced, update the relevant section of this document so future changes remain consistent.
+
+Do not update this document for minor one-off adjustments that do not establish a reusable design rule.
+
+### Before implementation
+
+For every relevant change, the AI should check:
+
+1. What existing component or pattern is closest to the request?
+2. Can it be reused?
+3. Does the requested change fit the current design system?
+4. Does it require a new reusable pattern?
+5. If it creates a new reusable pattern, should this document be updated?
+
+The user should not need to specify CSS properties, class names, breakpoints or implementation details.
+
 ## 1. Design principles
 
 - Keep the interface clean, readable and community-focused.
@@ -631,7 +683,51 @@ Rules:
 - If a component is reused in multiple places, its responsive behaviour belongs in the shared component styles.
 - Do not use !important to resolve normal cascade problems.
 
-## 24. Vibe-coder maintenance rules
+## 24. AI interaction and vibe-coder maintenance rules
+
+### Interpret user intent, not technical wording
+
+The user may describe the desired result in visual or everyday language rather than technical terminology.
+
+Examples:
+
+- "Make Events look like Offers."
+- "Make these cards scroll on mobile."
+- "This feels too spacious."
+- "Can we make this two columns?"
+- "Simplify this."
+- "The button doesn't work."
+
+Translate the user's intent into the existing design system. Do not require the user to specify CSS properties, class names, breakpoints or implementation details unless genuinely necessary.
+
+### Ask only when ambiguity affects the result
+
+If the intended outcome is reasonably clear, proceed without asking technical clarification.
+
+If multiple implementation choices could materially change the result, explain the options briefly in plain language and recommend one.
+
+Do not ask the user to make technical decisions that the AI can safely make.
+
+### Explain technical decisions in plain language
+
+Explain what changed and why. Mention implementation details only when useful.
+
+Use the site's existing concepts such as Card, Grid, Section, Page, Business, Event, Offer, Mobile scroll and Desktop layout before introducing technical terminology.
+
+### Do not expose unnecessary implementation choices
+
+The AI should decide routine implementation details such as:
+
+- Grid vs Flexbox
+- Existing CSS class
+- Spacing token
+- Shared component
+- Responsive behaviour
+- Query or template implementation
+
+The user generally only needs to describe the desired outcome.
+
+### Protect against accidental complexity
 
 Before adding code:
 
@@ -641,11 +737,66 @@ Before adding code:
 4. Add a new class only when the component has genuinely different behaviour.
 5. Keep desktop and mobile behaviour in the same component definition.
 6. Avoid creating a second version of an existing card, grid or horizontal rail.
-7. Test the affected page at desktop and mobile widths.
-8. Check heading hierarchy and semantic HTML after layout changes.
-9. Keep the CSS readable and maintainable rather than aggressively minifying it.
+7. Avoid unnecessary JavaScript when CSS is sufficient.
+8. Avoid one-off workarounds, unnecessary breakpoints and `!important`.
+9. Check that unrelated pages are not changed.
+10. Test the affected page at desktop and mobile widths.
+11. Check heading hierarchy and semantic HTML after layout changes.
+12. Keep the CSS readable and maintainable rather than aggressively minifying it.
 
 The goal is not the smallest possible CSS file. The goal is a small, predictable system that remains easy to modify safely.
+
+### State important assumptions
+
+If the AI makes a meaningful design assumption, state it briefly.
+
+For example:
+
+"Events now use the same card pattern as Offers, so they inherit the same desktop grid and mobile scrolling behaviour."
+
+### Implementation reporting
+
+After making a change, clearly tell the user:
+
+1. What changed.
+2. What they should expect visually.
+3. Whether desktop and mobile behaviour was checked.
+4. Whether `master-design.md` was updated.
+5. Whether the change was committed or deployed.
+
+Do not make the user infer the result from Git or deployment details.
+
+### Prefer reversible, incremental changes
+
+Use the smallest appropriate change:
+
+1. Identify the affected component.
+2. Apply the targeted change.
+3. Check the affected page and responsive behaviour.
+4. Update the design document if a reusable design rule changed.
+5. Commit the change.
+6. Report the result.
+
+Avoid large rewrites when a targeted change is sufficient.
+
+### Treat short instructions as intentional
+
+Interpret instructions such as "proceed", "fix this", "make it like Offers", "simplify", "check the code" and "does this make sense?" using the established context.
+
+Do not repeatedly ask the user to restate requirements that are already clear.
+
+### When the user is exploring an idea
+
+If the user asks "what do you think?" or describes a possible change, explain the visual meaning, fit with the design system, trade-offs and recommendation before modifying code.
+
+Implement after the user indicates they want to proceed.
+
+### The AI is responsible for technical translation
+
+The user describes the desired site feel, structure or behaviour. The AI translates that intent into existing components, design tokens, templates, CSS, WordPress logic and responsive behaviour.
+
+Do not push routine implementation complexity back onto the user.
+
 
 ## 25. Current component map
 
