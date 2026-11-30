@@ -44,26 +44,22 @@
         <a href="<?php echo esc_url(home_url('/event/')); ?>">View all events</a>
       </div>
 
-      <div class="home-event-carousel">
-        <button class="home-event-carousel__button home-event-carousel__button--prev" type="button" aria-label="Previous event">←</button>
-        <div class="home-event-rail">
+      <div class="entity-grid home-event-grid">
         <?php while ($events->have_posts()): $events->the_post(); ?>
           <?php
           $event_start = get_post_meta(get_the_ID(), '_bjdc_event_start', true);
           $event_end = get_post_meta(get_the_ID(), '_bjdc_event_end', true);
           $event_location = get_post_meta(get_the_ID(), '_bjdc_event_location', true);
           ?>
-          <article class="home-event-card">
-            <?php if (has_post_thumbnail()): ?>
-              <a class="home-event-card__image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
-                <?php the_post_thumbnail('large'); ?>
-              </a>
-            <?php else: ?>
-              <a class="home-event-card__image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
-                <span class="home-event-card__image-placeholder" aria-hidden="true"></span>
-              </a>
-            <?php endif; ?>
-            <div class="home-event-card__body">
+          <article class="entity-card">
+            <a class="entity-card__image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
+              <?php if (has_post_thumbnail()): ?>
+                <?php the_post_thumbnail('medium_large'); ?>
+              <?php else: ?>
+                <span class="entity-card__image-placeholder" aria-hidden="true"></span>
+              <?php endif; ?>
+            </a>
+            <div class="entity-card__body">
               <?php if ($event_start): ?>
                 <p class="meta">
                   <?php
@@ -83,34 +79,8 @@
             </div>
           </article>
         <?php endwhile; wp_reset_postdata(); ?>
-        </div>
-        <button class="home-event-carousel__button home-event-carousel__button--next" type="button" aria-label="Next event">→</button>
       </div>
-      <script>
-        document.querySelectorAll('.home-event-carousel').forEach(function(carousel) {
-          const rail = carousel.querySelector('.home-event-rail');
-          const cards = rail.querySelectorAll('.home-event-card');
-          const prev = carousel.querySelector('.home-event-carousel__button--prev');
-          const next = carousel.querySelector('.home-event-carousel__button--next');
-          if (!rail || !cards.length) return;
-          const update = function() {
-            const max = rail.scrollWidth - rail.clientWidth - 1;
-            prev.disabled = rail.scrollLeft <= 1;
-            next.disabled = rail.scrollLeft >= max;
-          };
-          const move = function(direction) {
-            const gap = parseFloat(getComputedStyle(rail).gap) || 0;
-            rail.scrollBy({ left: direction * (cards[0].offsetWidth + gap), behavior: 'smooth' });
-          };
-          prev.addEventListener('click', function() { move(-1); });
-          next.addEventListener('click', function() { move(1); });
-          rail.addEventListener('scroll', update, { passive: true });
-          window.addEventListener('resize', update);
-          update();
-        });
-      </script>
     </section>
-  <?php endif; ?>
 
   <?php
   $now_offer = current_time('Y-m-d H:i:s');
