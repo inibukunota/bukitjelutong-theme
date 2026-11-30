@@ -71,11 +71,17 @@ button, input, select { font: inherit; }
 .footer-bottom p { margin: 0; }
 
 .eyebrow { margin: 0 0 var(--space-2); color: var(--muted); font-size: 16px; line-height: 20px; font-weight: 700; }
-h1, h2, h3, h4 { color: var(--text); overflow-wrap: break-word; }
+h1, h2, h3, h4, h5, h6 { margin: 0; color: var(--text); line-height: 1; overflow-wrap: break-word; }
+h1 { font-size: 3rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.3125rem; }
+h4 { font-size: 1.125rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.875rem; }
 p { overflow-wrap: break-word; }
-.home-hero h1 { max-width: 780px; margin: 0 0 var(--space-4); font-size: clamp(32px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; }
+.home-hero h1 { max-width: 780px; margin: 0 0 var(--space-4); font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; }
 .lead { max-width: 760px; margin: 0; font-size: 21px; line-height: 25px; }
-.section-heading h2, .section-heading > a { flex: 0 0 auto; font-size: 16px; font-weight: 700; }
+.section-heading h2, .section-heading > a { flex: 0 0 auto; font-size: 1rem; font-weight: 700; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 5px 10px; border: 0; border-radius: var(--radius-control); color: #fff; background: var(--accent); font-weight: 700; line-height: 1.2; cursor: pointer; text-decoration: none; }
 .button:hover { color: #fff; text-decoration: none; }
@@ -103,7 +109,7 @@ p { overflow-wrap: break-word; }
 .entity-card__image, .story-item__image { display: block; overflow: hidden; aspect-ratio: 3 / 2; }
 .entity-card__image img, .entity-card__image-placeholder, .story-item__image img, .story-item__image-placeholder { width: 100%; height: 100%; object-fit: cover; }
 .entity-card__body { padding: 10px; }
-.entity-card h2, .entity-card h3, .story-item h2, .story-item h3, .meta { margin: 0 0 var(--space-2); color: var(--muted); font-size: 16px; line-height: 20px; }
+.entity-card h2, .entity-card h3, .story-item h2, .story-item h3, .meta { margin: 0 0 var(--space-2); color: var(--muted); font-size: 1rem; line-height: 1; }
 .entity-card .meta:last-child { margin-top: 5px; margin-bottom: 0; }
 .story-item__image { margin-bottom: var(--space-3); }
 .story-item p:last-child { margin: 7.5px 0 0; color: var(--muted); font-size: 16px; line-height: 20px; }
@@ -149,11 +155,11 @@ p { overflow-wrap: break-word; }
 .business-featured-image img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .content-section { margin-top: 25px; padding-top: 15px; border-top: 1px solid var(--border); }
 .content-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.content-section h2, .details-panel h2 { margin: 0 0 var(--space-4); font-size: 27px; line-height: 30px; }
+.content-section h2, .details-panel h2 { margin: 0 0 var(--space-4); }
+.details-panel h2 { font-size: 1.3125rem; }
 .entry-content { max-width: 760px; }
 .entry-content p { margin: 0 0 var(--space-4); }
 .details-panel { position: sticky; top: 20px; padding: 12.5px; border: 1px solid var(--border); border-radius: var(--radius-input); background: var(--surface-muted); }
-.details-panel h2 { font-size: 21px; line-height: 25px; }
 .detail-row { padding: 7.5px 0; border-top: 1px solid var(--border); }
 .detail-row dt { font-size: 16px; font-weight: 700; }
 .detail-row dd { margin: 2.5px 0 0; }
@@ -162,7 +168,7 @@ p { overflow-wrap: break-word; }
 
 .list-stack { border-top: 1px solid var(--border); }
 .list-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
-.list-item h3 { margin: 0; font-size: 21px; line-height: 25px; }
+.list-item h3 { margin: 0; }
 
 .business-event-list { display: grid; gap: var(--space-4); }
 .business-event-card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
@@ -170,7 +176,7 @@ p { overflow-wrap: break-word; }
 .business-event-card__image img, .business-event-card__image-placeholder { width: 100%; height: 100%; min-height: 220px; aspect-ratio: 16 / 10; object-fit: cover; }
 .business-event-card__image-placeholder { background: var(--surface-muted); }
 .business-event-card__body { padding: 20px; }
-.business-event-card__body h3 { margin: 0; font-size: 27px; line-height: 30px; }
+.business-event-card__body h3 { margin: 0; font-size: 1.6875rem; }
 .business-event-card__body p:last-child { margin-bottom: 0; }
 .business-offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -208,7 +214,7 @@ p { overflow-wrap: break-word; }
 }
 
 @media (max-width: 480px) {
-  .home-hero h1 { font-size: 32px; line-height: 35px; }
+  .home-hero h1 { font-size: 2rem; }
   .lead { font-size: 19px; line-height: 25px; }
 }
 
