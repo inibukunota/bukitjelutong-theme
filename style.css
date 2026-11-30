@@ -181,6 +181,15 @@ p { overflow-wrap: break-word; }
 .business-offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 @media (max-width: 640px) {
+  :root {
+    --space-4: 15px;
+    --space-5: 15px;
+    --space-6: 20px;
+    --space-7: 25px;
+    --space-8: 30px;
+    --space-9: 40px;
+  }
+
   h1 { font-size: 2rem; line-height: 2.1875rem; }
   h2 { font-size: 1.6875rem; line-height: 1.875rem; }
   h3 { font-size: 1.3125rem; line-height: 1.5625rem; }
