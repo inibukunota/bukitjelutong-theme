@@ -84,14 +84,26 @@
   <?php endif; ?>
 
   <?php
-  $now_offer = current_time('Y-m-d H:i:s');
   $offers = new WP_Query([
       'post_type' => 'offer',
       'post_status' => 'publish',
-      'posts_per_page' => -1,
-      'orderby' => 'title',
-      'order' => 'ASC',
+      'posts_per_page' => 6,
+      'orderby' => 'date',
+      'order' => 'DESC',
       'no_found_rows' => true,
+      'meta_query' => [
+          'relation' => 'OR',
+          [
+              'key' => '_bjdc_offer_end',
+              'compare' => 'NOT EXISTS',
+          ],
+          [
+              'key' => '_bjdc_offer_end',
+              'value' => $now,
+              'compare' => '>=',
+              'type' => 'DATETIME',
+          ],
+      ],
   ]);
   ?>
 
@@ -109,8 +121,6 @@
         <?php while ($offers->have_posts()): $offers->the_post(); ?>
           <?php
           $offer_business = function_exists('bjdc_get_offer_business') ? bjdc_get_offer_business(get_the_ID()) : null;
-          $offer_end = get_post_meta(get_the_ID(), '_bjdc_offer_end', true);
-          $offer_is_active = !$offer_end || $offer_end >= $now_offer;
           ?>
           <article class="entity-card">
             <a class="entity-card__image" href="<?php the_permalink(); ?>">
@@ -122,7 +132,7 @@
             </a>
             <div class="entity-card__body">
               <p class="meta">
-                <?php echo esc_html($offer_is_active ? 'Active' : 'Ended'); ?>
+                Active
                 <?php if ($offer_business): ?>
                   · <?php echo esc_html(get_the_title($offer_business)); ?>
                 <?php endif; ?>
