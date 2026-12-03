@@ -47,13 +47,10 @@ function bjdc_stories_template($template) {
 }
 add_filter('template_include', 'bjdc_stories_template');
 
-function bjdc_flush_rewrites_once() {
-    if (get_option('bjdc_rewrite_version') !== '1') {
-        flush_rewrite_rules(false);
-        update_option('bjdc_rewrite_version', '1');
-    }
+function bjdc_flush_rewrites_on_theme_switch() {
+    flush_rewrite_rules();
 }
-add_action('init', 'bjdc_flush_rewrites_once', 99);
+add_action('after_switch_theme', 'bjdc_flush_rewrites_on_theme_switch');
 
 function bjdc_nav() {
     $blog_url = get_option('page_for_posts')
@@ -66,9 +63,12 @@ function bjdc_nav() {
         'Offers' => get_post_type_archive_link('offer') ?: home_url('/offer/'),
         'Blog' => $blog_url,
     ];
+
     echo '<nav class="site-nav" aria-label="Primary"><ul>';
+
     foreach ($links as $label => $url) {
         printf('<li><a href="%s">%s</a></li>', esc_url($url), esc_html($label));
     }
-    echo '</nav>';
+
+    echo '</ul></nav>';
 }
