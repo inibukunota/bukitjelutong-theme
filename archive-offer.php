@@ -15,7 +15,7 @@
 <p class="eyebrow">Offer</p>
 <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 <?php if($business): ?><p class="meta">From <a href="<?php echo esc_url(get_permalink($business)); ?>"><?php echo esc_html(get_the_title($business)); ?></a></p><?php endif; ?>
-<?php if($start || $end): ?><p class="meta"><?php echo esc_html($start ? date_i18n(get_option('date_format'), strtotime($start)) : ''); ?><?php if($start && $end): ?> to <?php endif; ?><?php echo esc_html($end ? date_i18n(get_option('date_format'), strtotime($end)) : ''); ?></p><?php endif; ?>
+<?php if($start || $end): ?><p class="meta"><?php echo esc_html($start ? date_i18n('d M Y', strtotime($start)) : ''); ?><?php if($start && $end): ?> to <?php endif; ?><?php echo esc_html($end ? date_i18n('d M Y', strtotime($end)) : ''); ?></p><?php endif; ?>
 </div>
 </article>
 <?php endwhile; ?>
