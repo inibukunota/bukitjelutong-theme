@@ -15,7 +15,7 @@
   </section>
 
   <?php
-  $now = current_time('Y-m-d H:i:s');
+  $now = current_time('Y-m-d');
 
   $events = new WP_Query([
       'post_type' => 'event',
@@ -26,7 +26,7 @@
           'key' => '_bjdc_event_start',
           'value' => $now,
           'compare' => '>=',
-          'type' => 'DATETIME',
+          'type' => 'DATE',
       ]],
       'orderby' => 'meta_value',
       'order' => 'ASC',
@@ -49,7 +49,6 @@
           <?php
           $event_start = get_post_meta(get_the_ID(), '_bjdc_event_start', true);
           $event_end = get_post_meta(get_the_ID(), '_bjdc_event_end', true);
-          $event_location = get_post_meta(get_the_ID(), '_bjdc_event_location', true);
           ?>
           <article class="entity-card">
             <a class="entity-card__image" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
@@ -63,19 +62,13 @@
               <?php if ($event_start): ?>
                 <p class="meta">
                   <?php
-                  $start_date = wp_date('d/M/Y', strtotime($event_start));
-                  $end_date = $event_end ? wp_date('d/M/Y', strtotime($event_end)) : '';
+                  $start_date = wp_date('d M Y', strtotime($event_start));
+                  $end_date = $event_end ? wp_date('d M Y', strtotime($event_end)) : '';
                   echo esc_html($end_date && $end_date !== $start_date ? $start_date . ' – ' . $end_date : $start_date);
                   ?>
                 </p>
               <?php endif; ?>
               <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-              <?php if ($event_location): ?>
-                <p class="meta"><?php echo esc_html($event_location); ?></p>
-              <?php endif; ?>
-              <?php if (get_the_excerpt()): ?>
-                <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 30)); ?></p>
-              <?php endif; ?>
             </div>
           </article>
         <?php endwhile; wp_reset_postdata(); ?>
