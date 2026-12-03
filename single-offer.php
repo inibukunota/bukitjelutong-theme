@@ -10,8 +10,8 @@ $offer_end = get_post_meta(get_the_ID(), '_bjdc_offer_end', true);
 $business = bjdc_get_offer_business(get_the_ID());
 
 if ($offer_start) {
-    $start_date = wp_date('j M Y', strtotime($offer_start));
-    $end_date = $offer_end ? wp_date('j M Y', strtotime($offer_end)) : '';
+    $start_date = wp_date('d M Y', strtotime($offer_start));
+    $end_date = $offer_end ? wp_date('d M Y', strtotime($offer_end)) : '';
 
     echo '<p><strong>' . esc_html($end_date ? 'Valid:' : 'Valid from:') . '</strong> ' . esc_html($end_date ? $start_date . ' – ' . $end_date : $start_date) . '</p>';
 }
