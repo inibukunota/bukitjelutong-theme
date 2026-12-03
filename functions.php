@@ -132,6 +132,11 @@ function bjdc_robots($robots) {
         $robots['follow'] = true;
     }
 
+    if (is_post_type_archive('business') && (isset($_GET['business_category']) || isset($_GET['commercial_area']))) {
+        $robots['noindex'] = true;
+        $robots['follow'] = true;
+    }
+
     if (is_tax() && !is_paged()) {
         $term = get_queried_object();
 
