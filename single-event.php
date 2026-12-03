@@ -17,11 +17,6 @@ if ($event_start) {
 
     echo '<p><strong>' . esc_html($end_date && $end_date !== $start_date ? 'Dates' : 'Date') . ':</strong> ' . esc_html($end_date && $end_date !== $start_date ? $start_date . ' – ' . $end_date : $start_date) . '</p>';
 
-    $start_time = wp_date('g:i A', $start_timestamp);
-    $end_time = $end_timestamp ? wp_date('g:i A', $end_timestamp) : '';
-    if ($start_time !== '12:00 AM' || ($end_time && $end_time !== '12:00 AM')) {
-        echo '<p><strong>Time:</strong> ' . esc_html($end_time && $end_time !== $start_time ? $start_time . ' – ' . $end_time : $start_time) . '</p>';
-    }
 }
 if ($event_location) {
     echo '<p><strong>Location:</strong> ' . esc_html($event_location) . '</p>';
