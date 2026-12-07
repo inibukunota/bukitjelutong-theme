@@ -391,7 +391,9 @@ The homepage shows four latest WordPress posts.
 
 Desktop uses four columns. Mobile uses a horizontal scroll rail.
 
-Stories use the editorial route /stories/.
+Stories use the editorial route `/stories/`.
+
+The public-facing editorial section is called **Stories**, not Blog. The homepage action should read “View all stories” and link to `/stories/`.
 
 ## 11. Horizontal mobile rails
 
@@ -579,7 +581,15 @@ There is no direct Business-to-Business relationship.
 
 The visual design should reflect these relationships without introducing unnecessary navigation layers.
 
-## 19. Content routes
+## 19. Editorial content and routes
+
+The site's editorial/content section is called **Stories**. Use “Stories” in navigation, footer and other user-facing UI.
+
+The canonical article archive is `/stories/`.
+
+The Stories archive uses the existing `story-item` visual language and standard 3:2 story images. It displays three columns on desktop and one column on mobile, with pagination following the results.
+
+The legacy `/blog/` route is not a content destination and should 301 redirect to `/stories/`.
 
 Primary routes:
 
@@ -592,9 +602,9 @@ Primary routes:
 | Business Category | /business-category/{slug}/ |
 | Commercial Area | taxonomy archive |
 
-The Blog navigation item should use the configured WordPress posts page when available, with /stories/ as the fallback.
+Use “Stories” for the editorial navigation item and point it to `/stories/`.
 
-Do not send Blog to the homepage.
+Do not use “Blog” as the public-facing label or destination.
 
 ## 20. Images
 
