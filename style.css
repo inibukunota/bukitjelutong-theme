@@ -86,7 +86,11 @@ p { overflow-wrap: break-word; }
 .home-search__row { display: flex; gap: var(--space-2); }
 .home-search input { min-width: 0; min-height: 50px; flex: 1; padding: var(--space-1) var(--space-2); border: 2px solid var(--input-border); border-radius: var(--radius-input); color: var(--text); background: var(--surface); }
 
-.home-hero { max-width: var(--content-wide); padding: var(--space-6) 0 var(--space-5); }
+.home-hero,
+.page-header {
+  max-width: var(--content-wide);
+  padding: var(--space-6) 0 var(--space-5);
+}
 .home-section { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--border); }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-5); }
 
