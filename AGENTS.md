@@ -6,6 +6,14 @@ Before making any change that affects the visual design, layout, responsive beha
 
 Treat `master-design.md` as the primary design reference for the website.
 
+## Content and URL architecture
+
+The site's editorial/content section is called **Stories**. Use “Stories” in navigation, footer and other user-facing UI.
+
+The canonical article archive URL is `/stories/`.
+
+Do not introduce or use `/blog/` as a content destination. The legacy `/blog/` route should redirect to `/stories/`.
+
 Do not introduce a new visual pattern when an existing pattern can satisfy the request.
 
 ## Implementation workflow
