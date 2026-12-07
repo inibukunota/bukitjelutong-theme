@@ -41,11 +41,25 @@ add_filter('query_vars', 'bjdc_query_vars');
 
 function bjdc_stories_template($template) {
     if (get_query_var('bjdc_stories')) {
-        return get_template_directory() . '/index.php';
+        return get_template_directory() . '/stories.php';
     }
     return $template;
 }
 add_filter('template_include', 'bjdc_stories_template');
+
+function bjdc_redirect_blog_to_stories() {
+    if (is_admin() || wp_doing_ajax()) {
+        return;
+    }
+
+    $request_path = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+
+    if ($request_path === 'blog' || str_starts_with($request_path, 'blog/')) {
+        wp_safe_redirect(home_url('/stories/'), 301);
+        exit;
+    }
+}
+add_action('template_redirect', 'bjdc_redirect_blog_to_stories');
 
 function bjdc_flush_rewrites_on_theme_switch() {
     flush_rewrite_rules();
@@ -83,6 +97,10 @@ function bjdc_seo_description() {
 
     if (is_post_type_archive('offer')) {
         return 'Discover deals and promotions from businesses in Bukit Jelutong.';
+    }
+
+    if (get_query_var('bjdc_stories')) {
+        return 'Read local stories, useful guides and community updates from Bukit Jelutong.';
     }
 
     if (is_tax()) {
@@ -160,7 +178,7 @@ function bjdc_nav() {
         'Businesses' => get_post_type_archive_link('business') ?: home_url('/business/'),
         'Events' => get_post_type_archive_link('event') ?: home_url('/event/'),
         'Offers' => get_post_type_archive_link('offer') ?: home_url('/offer/'),
-        'Blog' => $blog_url,
+        'Stories' => home_url('/stories/'),
     ];
 
     echo '<nav class="site-nav" aria-label="Primary"><ul>';
