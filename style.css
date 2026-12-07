@@ -104,6 +104,10 @@ p { overflow-wrap: break-word; }
 .entity-grid, .story-grid { display: grid; gap: var(--space-5); }
 .home-business-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home-story-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.story-archive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.story-archive .story-item h2 { margin: 0; font-size: 1.6875rem; line-height: 1.875rem; }
+.story-archive .story-item h2 a { color: var(--text); }
+.story-archive .story-item h2 a:hover { color: var(--accent); }
 .entity-card, .story-item { min-width: 0; }
 .entity-card { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
 .entity-card__image, .story-item__image { display: block; overflow: hidden; aspect-ratio: 3 / 2; }
@@ -211,6 +215,7 @@ p { overflow-wrap: break-word; }
   .home-area-rail > .area-card { flex: 0 0 82vw; width: 82vw; min-width: 82vw; max-width: 82vw; scroll-snap-align: start; }
 
   .entity-grid { grid-template-columns: 1fr; }
+  .story-archive-grid { grid-template-columns: 1fr; }
   .business-offer-grid { grid-template-columns: 1fr; }
   .filter-search__row { grid-template-columns: 1fr; }
   .filter-search__row .button { width: 100%; }
