@@ -188,7 +188,8 @@ p { overflow-wrap: break-word; }
   :root { --gutter: 15px; }
   .site-header-inner { align-items: flex-start; flex-direction: column; padding-block: 10px; }
   .site-nav ul { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
-  .home-hero { padding: var(--space-5) 0 var(--space-4); }
+  .home-hero,
+  .page-header { padding: var(--space-5) 0 var(--space-4); }
   .home-search__row { flex-direction: column; }
   .home-search .button { width: 100%; }
   .section-heading { align-items: flex-start; flex-direction: column; }
