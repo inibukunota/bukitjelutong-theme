@@ -10,7 +10,7 @@
         <li><a href="<?php echo esc_url(home_url('/business/')); ?>">Businesses</a></li>
         <li><a href="<?php echo esc_url(home_url('/event/')); ?>">Events</a></li>
         <li><a href="<?php echo esc_url(home_url('/offer/')); ?>">Offers</a></li>
-        <li><a href="<?php echo esc_url(home_url('/')); ?>">Blog</a></li>
+        <li><a href="<?php echo esc_url(home_url('/stories/')); ?>">Stories</a></li>
       </ul>
     </nav>
   </div>
