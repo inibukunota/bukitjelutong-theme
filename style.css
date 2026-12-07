@@ -140,6 +140,15 @@ p { overflow-wrap: break-word; }
 .pagination .page-numbers.current { border-color: var(--accent); color: #fff; background: var(--accent); font-weight: 700; }
 .pagination .page-numbers.dots { min-width: auto; padding-inline: 5px; border-color: transparent; background: transparent; }
 .pagination .page-numbers.dots:hover { border-color: transparent; }
+.search-results-header { padding-bottom: var(--space-4); }
+.search-results-form { margin-top: var(--space-4); }
+.search-results-list { max-width: var(--content-wide); }
+.search-result-item { padding-block: var(--space-4); }
+.search-result-item:first-child { padding-top: 0; }
+.search-result-item h2 { margin: 0; font-size: 1.6875rem; line-height: 1.875rem; }
+.search-result-item h2 a:hover { color: var(--accent); }
+.search-result-item p:last-child { margin: var(--space-2) 0 0; color: var(--muted); }
+
 .empty-state { padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-input); background: var(--surface-muted); }
 
 .area-business-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
