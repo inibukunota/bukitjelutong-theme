@@ -8,6 +8,15 @@ function bjdc_setup() {
 }
 add_action('after_setup_theme', 'bjdc_setup');
 
+function bjdc_disable_emojis() {
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('wp_print_styles', 'print_emoji_styles');
+    remove_filter('the_content_feed', 'wp_staticize_emoji');
+    remove_filter('comment_text_rss', 'wp_staticize_emoji');
+    remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+}
+add_action('init', 'bjdc_disable_emojis');
+
 function bjdc_customize($wp_customize) {
     $wp_customize->add_setting('bjdc_tagline', [
         'default' => 'Bukit Jelutong local guide',
@@ -175,11 +184,40 @@ function bjdc_robots($robots) {
 
 add_filter('wp_robots', 'bjdc_robots');
 
-function bjdc_nav() {
-    $blog_url = get_option('page_for_posts')
-        ? get_permalink(get_option('page_for_posts'))
-        : home_url('/stories/');
+function bjdc_get_homepage_business_ids($count = 6) {
+    $count = max(1, (int) $count);
+    $cache_key = 'bjdc_home_business_ids';
+    $ids = get_transient($cache_key);
 
+    if (!is_array($ids)) {
+        $ids = get_posts([
+            'post_type' => 'business',
+            'post_status' => 'publish',
+            'fields' => 'ids',
+            'posts_per_page' => -1,
+            'no_found_rows' => true,
+        ]);
+
+        if ($ids) {
+            shuffle($ids);
+            $ids = array_slice($ids, 0, $count);
+        }
+
+        set_transient($cache_key, $ids, 30 * MINUTE_IN_SECONDS);
+    }
+
+    return array_slice($ids, 0, $count);
+}
+
+function bjdc_flush_homepage_business_cache($post_id) {
+    if (get_post_type($post_id) === 'business') {
+        delete_transient('bjdc_home_business_ids');
+    }
+}
+add_action('save_post_business', 'bjdc_flush_homepage_business_cache');
+add_action('deleted_post', 'bjdc_flush_homepage_business_cache');
+
+function bjdc_nav() {
     $links = [
         'Businesses' => get_post_type_archive_link('business') ?: home_url('/business/'),
         'Events' => get_post_type_archive_link('event') ?: home_url('/event/'),

@@ -101,6 +101,15 @@
   ?>
 
   <?php if ($offers->have_posts()): ?>
+    <?php
+    $offer_business_ids = array_values(array_unique(array_filter(array_map(
+        static fn($post) => absint(get_post_meta($post->ID, '_bjdc_offer_business', true)),
+        $offers->posts
+    ))));
+    if ($offer_business_ids) {
+        _prime_post_caches($offer_business_ids, false, false);
+    }
+    ?>
     <section class="home-section home-offers">
       <div class="section-heading">
         <div>
@@ -139,11 +148,17 @@
   <?php endif; ?>
 
   <?php
-  $businesses = new WP_Query([
+  $business_ids = bjdc_get_homepage_business_ids(6);
+  $businesses = new WP_Query($business_ids ? [
       'post_type' => 'business',
       'post_status' => 'publish',
-      'posts_per_page' => 6,
-      'orderby' => 'rand',
+      'post__in' => $business_ids,
+      'posts_per_page' => count($business_ids),
+      'orderby' => 'post__in',
+      'no_found_rows' => true,
+  ] : [
+      'post_type' => 'business',
+      'post__in' => [0],
       'no_found_rows' => true,
   ]);
   ?>

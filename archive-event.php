@@ -13,7 +13,7 @@
 <?php endif; ?>
 <div class="entity-card__body">
 <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-<?php if($start || $end): ?><p class="meta"><?php echo esc_html($start ? date_i18n('d M Y', strtotime($start)) : ''); ?><?php if($start && $end): ?> to <?php endif; ?><?php echo esc_html($end ? date_i18n('d M Y', strtotime($end)) : ''); ?></p><?php endif; ?>
+<?php if($start || $end): ?><p class="meta"><?php echo esc_html($start ? wp_date('d M Y', strtotime($start)) : ''); ?><?php if($start && $end): ?> to <?php endif; ?><?php echo esc_html($end ? wp_date('d M Y', strtotime($end)) : ''); ?></p><?php endif; ?>
 </div>
 </article>
 <?php endwhile; ?>

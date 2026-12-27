@@ -34,11 +34,11 @@
   <?php endif; ?>
 
 <?php else: ?>
-  <header class="single-header"><h1>Latest stories</h1></header>
-  <div class="grid">
+  <header class="page-header"><h1>Latest stories</h1></header>
+  <div class="entity-grid">
     <?php if(have_posts()):while(have_posts()):the_post(); ?>
-      <article class="card"><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><p class="meta"><?php echo esc_html(get_the_date()); ?></p><?php the_excerpt(); ?></article>
-    <?php endwhile;else:?><p>No results found.</p><?php endif; ?>
+      <article class="entity-card"><div class="entity-card__body"><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><p class="meta"><?php echo esc_html(get_the_date()); ?></p><?php the_excerpt(); ?></div></article>
+    <?php endwhile;else:?><p class="empty-state">No results found.</p><?php endif; ?>
   </div>
 <?php endif; ?>
 </div>

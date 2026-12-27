@@ -4,6 +4,7 @@
 <meta charset="<?php bloginfo('charset'); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-2296271147296221">
+<?php if (!is_user_logged_in()): ?>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3P47C0BHEE"></script>
 <script>
@@ -13,6 +14,7 @@
 
   gtag('config', 'G-3P47C0BHEE');
 </script>
+<?php endif; ?>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

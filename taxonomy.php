@@ -1,9 +1,9 @@
 <?php get_header(); ?>
 
 <div class="container">
-  <header class="archive-header">
+  <header class="page-header">
     <h1><?php single_term_title(); ?></h1>
-    <?php the_archive_description('<div class="term-description">', '</div>'); ?>
+    <?php the_archive_description('<div class="lead">', '</div>'); ?>
   </header>
 
   <?php if (have_posts()): ?>
@@ -26,7 +26,7 @@
 
     <?php the_posts_pagination(['mid_size' => 1, 'prev_text' => 'Previous', 'next_text' => 'Next']); ?>
   <?php else: ?>
-    <p>No businesses found.</p>
+    <p class="empty-state">No businesses found.</p>
   <?php endif; ?>
 </div>
 

@@ -1,1 +1,25 @@
-<?php get_header(); ?><div class="container"><?php while(have_posts()):the_post(); ?><article class="entry-content"><header class="single-header"><p class="meta"><?php echo esc_html(get_the_date()); ?></p><h1><?php the_title(); ?></h1></header><?php the_content(); ?><?php $businesses=function_exists('bjdc_get_related_businesses')?bjdc_get_related_businesses(get_the_ID()):[];if($businesses): ?><section class="related"><h2>Related Businesses</h2><div class="grid"><?php foreach($businesses as $business): ?><article class="card"><h3><a href="<?php echo esc_url(get_permalink($business)); ?>"><?php echo esc_html($business->post_title); ?></a></h3></article><?php endforeach; ?></div></section><?php endif; ?></article><?php endwhile; ?></div><?php get_footer(); ?>
+<?php get_header(); ?>
+
+<div class="container">
+  <?php while (have_posts()): the_post(); ?>
+    <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+      <header class="page-header">
+        <p class="eyebrow">Stories</p>
+        <h1><?php the_title(); ?></h1>
+        <p class="meta"><?php echo esc_html(get_the_date()); ?></p>
+      </header>
+
+      <?php if (has_post_thumbnail()): ?>
+        <figure class="business-featured-image">
+          <?php the_post_thumbnail('large'); ?>
+        </figure>
+      <?php endif; ?>
+
+      <div class="entry-content">
+        <?php the_content(); ?>
+      </div>
+    </article>
+  <?php endwhile; ?>
+</div>
+
+<?php get_footer(); ?>

@@ -12,7 +12,7 @@ get_header();
     <p class="lead">Know something happening around Bukit Jelutong? Share it with the community. Your contribution can help neighbours discover, learn and stay connected.</p>
   </header>
 
-  <main class="contribute-content">
+  <div class="contribute-content">
     <section class="content-section">
       <h2>Business</h2>
       <p><strong>Add a Business</strong><br>Know a business in Bukit Jelutong that isn't listed yet? Let us know and help others discover it.</p>
@@ -40,7 +40,7 @@ get_header();
       <p>Have something to contribute? Send us the details and we'll take a look.</p>
       <p><strong>Email:</strong> <a href="mailto:<?php echo esc_attr(get_option('admin_email')); ?>"><?php echo esc_html(get_option('admin_email')); ?></a></p>
     </section>
-  </main>
+  </div>
 </div>
 
 <?php get_footer(); ?>

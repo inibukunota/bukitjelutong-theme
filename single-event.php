@@ -24,11 +24,11 @@ if ($event_location) {
 ?>
 <div class="entry-content"><?php the_content(); ?></div>
 <?php $bs = bjdc_get_related_businesses(get_the_ID()); if ($bs): ?>
-<section>
+<section class="content-section">
 <h2>Related businesses</h2>
-<div class="card-grid">
+<div class="entity-grid">
 <?php foreach ($bs as $id): ?>
-<article class="card"><h3><a href="<?php echo esc_url(get_permalink($id)); ?>"><?php echo esc_html(get_the_title($id)); ?></a></h3></article>
+<article class="entity-card"><div class="entity-card__body"><h3><a href="<?php echo esc_url(get_permalink($id)); ?>"><?php echo esc_html(get_the_title($id)); ?></a></h3></div></article>
 <?php endforeach; ?>
 </div>
 </section>
