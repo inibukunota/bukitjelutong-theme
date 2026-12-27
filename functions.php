@@ -72,6 +72,12 @@ function bjdc_seo_description() {
     }
 
     if (is_singular()) {
+        $seo_description = get_post_meta(get_queried_object_id(), '_bjdc_seo_description', true);
+
+        if ($seo_description) {
+            return $seo_description;
+        }
+
         $description = get_the_excerpt();
 
         if (!$description) {
