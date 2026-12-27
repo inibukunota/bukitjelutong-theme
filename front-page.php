@@ -6,9 +6,10 @@
     <h1>Find what you need in Bukit Jelutong.</h1>
     <p class="lead">Discover local businesses, see what’s happening and read useful stories from the neighbourhood.</p>
     <form class="home-search" action="<?php echo esc_url(home_url('/')); ?>" method="get">
-      <label for="home-search-input">Search Bukit Jelutong</label>
-      <div class="home-search__row">
-        <input id="home-search-input" type="search" name="s" placeholder="Businesses, events or stories">
+      <label class="screen-reader-text" for="home-search-input">Search Bukit Jelutong</label>
+      <div class="home-search__shell">
+        <svg class="home-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="home-search-input" type="search" name="s" placeholder="Search businesses, events, offers or stories">
         <button class="button" type="submit">Search</button>
       </div>
     </form>
@@ -76,7 +77,7 @@
             </a>
             <div class="entity-card__body">
               <?php if ($event_start): ?>
-                <p class="meta">
+                <p class="pill pill--date">
                   <?php
                   $start_date = wp_date('d M Y', strtotime($event_start));
                   $end_date = $event_end ? wp_date('d M Y', strtotime($event_end)) : '';
@@ -149,13 +150,13 @@
               <?php endif; ?>
             </a>
             <div class="entity-card__body">
-              <p class="meta">
-                Active
-                <?php if ($offer_business): ?>
-                  · <?php echo esc_html(get_the_title($offer_business)); ?>
-                <?php endif; ?>
-              </p>
+              <div class="pill-row">
+                <span class="pill pill--active"><span class="pill-dot" aria-hidden="true"></span>Active</span>
+              </div>
               <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+              <?php if ($offer_business): ?>
+                <p class="meta"><?php echo esc_html(get_the_title($offer_business)); ?></p>
+              <?php endif; ?>
             </div>
           </article>
         <?php endwhile; wp_reset_postdata(); ?>
@@ -241,7 +242,10 @@
       <div class="area-card-grid home-area-rail">
         <?php foreach ($areas as $term): ?>
           <a class="area-card" href="<?php echo esc_url(get_term_link($term)); ?>">
-            <span class="area-card__name"><?php echo esc_html($term->name); ?></span>
+            <span class="area-card__info">
+              <span class="area-card__name"><?php echo esc_html($term->name); ?></span>
+              <span class="area-card__count"><?php echo esc_html(sprintf(_n('%d place', '%d places', $term->count, 'bjdc'), $term->count)); ?></span>
+            </span>
             <span class="area-card__arrow" aria-hidden="true">›</span>
           </a>
         <?php endforeach; ?>
@@ -278,9 +282,11 @@
                 <span class="story-item__image-placeholder" aria-hidden="true"></span>
               <?php endif; ?>
             </a>
-            <p class="meta"><?php echo esc_html(get_the_date()); ?></p>
-            <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-            <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 24)); ?></p>
+            <div class="story-item__body">
+              <p class="meta"><?php echo esc_html(get_the_date()); ?></p>
+              <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+              <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 24)); ?></p>
+            </div>
           </article>
         <?php endwhile; wp_reset_postdata(); ?>
       </div>

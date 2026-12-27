@@ -279,12 +279,14 @@ Current card treatment:
 
 - White surface (`#ffffff`)
 - Borderless with subtle elevation (`0 2px 10px rgba(0, 0, 0, 0.08)`)
-- 20px continuous radius (`--radius-card`) for entity cards; 10px (`--radius-input`) for area cards and panels
-- Image ratio of 3:2 for standard entity cards
-- object-fit: cover
+- 20px continuous radius (`--radius-card`) for entity and story cards; 14px for area cards; 10px (`--radius-input`) for panels
+- Card titles at `18px / 1.3` bold (`700`) vs metadata at `13px / 1.35` medium (`500`)
+- Event dates use soft blue pills (`pill--date`); Offer status uses soft green/amber pills with dot indicators (`pill--active` / `pill--ending`)
+- Image ratio of 3:2 for standard entity and story cards (`object-fit: cover`)
+- Always render the 3:2 placeholder slot on cards without featured images so grid rows align evenly
 - Compact internal spacing (`--space-3`)
 
-Use entity-card for Businesses, Events and Offers when their content structure is compatible.
+Use entity-card for Businesses, Events and Offers, and the matching white card container (`story-item` with `story-item__body`) for Stories.
 
 Do not create separate visual card systems for every content type unless the content genuinely needs a different presentation.
 
@@ -311,12 +313,12 @@ The hero contains:
 - Eyebrow
 - H1
 - Lead paragraph
-- Search form
+- Unified elevated search bar (`home-search__shell`) with search icon
 - Horizontal scrollable Commercial Area quick-filter pills (`hero-area-pills`)
 
 The hero is intentionally compact and does not use a full-screen image.
 
-On mobile (`760px` and below), a fixed translucent bottom tab bar (`hig-tabbar`) provides quick access to Home, Directory, Events, Offers and Stories.
+On mobile (`760px` and below), the top navigation list is hidden to keep the sticky header compact (`56px`), and the fixed translucent bottom tab bar (`hig-tabbar`) provides quick access to Home, Directory, Events, Offers and Stories.
 
 ### Homepage sections
 

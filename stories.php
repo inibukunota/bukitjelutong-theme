@@ -29,9 +29,11 @@
               <span class="story-item__image-placeholder" aria-hidden="true"></span>
             <?php endif; ?>
           </a>
-          <p class="meta"><?php echo esc_html(get_the_date()); ?></p>
-          <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-          <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 24)); ?></p>
+          <div class="story-item__body">
+            <p class="meta"><?php echo esc_html(get_the_date()); ?></p>
+            <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+            <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 24)); ?></p>
+          </div>
         </article>
       <?php endwhile; wp_reset_postdata(); ?>
     </div>

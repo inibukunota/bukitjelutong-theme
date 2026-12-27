@@ -67,9 +67,13 @@
           $areas_for_business = get_the_terms(get_the_ID(), 'commercial_area');
           ?>
           <article class="entity-card">
-            <?php if (has_post_thumbnail()): ?>
-              <a class="entity-card__image" href="<?php the_permalink(); ?>"><?php the_post_thumbnail('medium_large'); ?></a>
-            <?php endif; ?>
+            <a class="entity-card__image" href="<?php the_permalink(); ?>">
+              <?php if (has_post_thumbnail()): ?>
+                <?php the_post_thumbnail('medium_large'); ?>
+              <?php else: ?>
+                <span class="entity-card__image-placeholder" aria-hidden="true"></span>
+              <?php endif; ?>
+            </a>
             <div class="entity-card__body">
               <p class="eyebrow">Business</p>
               <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
