@@ -12,6 +12,22 @@
         <button class="button" type="submit">Search</button>
       </div>
     </form>
+    <?php
+    $hero_areas = get_terms([
+        'taxonomy' => 'commercial_area',
+        'hide_empty' => false,
+        'orderby' => 'name',
+        'order' => 'ASC',
+    ]);
+    if (!is_wp_error($hero_areas) && $hero_areas):
+    ?>
+      <nav class="hero-area-pills" aria-label="Filter by commercial area">
+        <a class="area-pill is-active" href="<?php echo esc_url(home_url('/business/')); ?>">All Areas</a>
+        <?php foreach ($hero_areas as $hero_area): ?>
+          <a class="area-pill" href="<?php echo esc_url(get_term_link($hero_area)); ?>"><?php echo esc_html($hero_area->name); ?></a>
+        <?php endforeach; ?>
+      </nav>
+    <?php endif; ?>
   </section>
 
   <?php
@@ -226,7 +242,7 @@
         <?php foreach ($areas as $term): ?>
           <a class="area-card" href="<?php echo esc_url(get_term_link($term)); ?>">
             <span class="area-card__name"><?php echo esc_html($term->name); ?></span>
-            <span class="area-card__arrow" aria-hidden="true">→</span>
+            <span class="area-card__arrow" aria-hidden="true">›</span>
           </a>
         <?php endforeach; ?>
       </div>

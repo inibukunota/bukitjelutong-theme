@@ -312,8 +312,11 @@ The hero contains:
 - H1
 - Lead paragraph
 - Search form
+- Horizontal scrollable Commercial Area quick-filter pills (`hero-area-pills`)
 
 The hero is intentionally compact and does not use a full-screen image.
+
+On mobile (`760px` and below), a fixed translucent bottom tab bar (`hig-tabbar`) provides quick access to Home, Directory, Events, Offers and Stories.
 
 ### Homepage sections
 
