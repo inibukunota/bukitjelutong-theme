@@ -168,49 +168,52 @@ The scale is deliberately compact. Avoid adding extra vertical space simply to m
 
 ## 5. Colour
 
-Current colour tokens:
+Current colour tokens (Apple HIG-inspired light palette):
 
 | Token | Value | Purpose |
 |---|---|---|
-| --text | #1A1D1B | Primary text |
-| --muted | #666C68 | Supporting text |
-| --accent | #17614A | Actions, focus and emphasis |
-| --surface | #FFFFFF | Cards and primary surfaces |
-| --surface-muted | #F8F8F6 | Secondary surfaces |
-| --background | #F6F5F1 | Site background |
-| --border | #E7E5DE | Standard borders |
-| --input-border | #DAD7CD | Form controls |
-| --focus | #17614A | Keyboard focus |
+| --text | #000000 | Primary text (Label) |
+| --muted | #8e8e93 | Supporting text (Secondary Label) |
+| --accent | #007aff | Actions, focus and emphasis (System Blue) |
+| --surface | #ffffff | Cards and primary surfaces |
+| --surface-muted | #f2f2f7 | Secondary / grouped surfaces |
+| --background | #f2f2f7 | Site grouped background |
+| --border | #c6c6c8 | Hairline separators |
+| --input-border | #c6c6c8 | Form controls |
+| --focus | #007aff | Keyboard focus |
+| --status-green | #34c759 | Active / success status |
+| --status-orange | #ff9500 | Ending soon / warning status |
+| --status-red | #ff3b30 | Destructive actions |
 
 Rules:
 
-- Use the accent colour sparingly.
-- Use borders to separate content rather than shadows.
-- Keep cards white against the off-white site background.
+- Use the accent colour sparingly for actions, links and emphasis.
+- Use white cards against the `#f2f2f7` grouped background with subtle elevation (`0 2px 10px rgba(0, 0, 0, 0.08)`).
+- Use `#c6c6c8` hairline borders for section dividers and form controls.
+- Use a translucent white material (`rgba(255, 255, 255, 0.84)` with backdrop blur) for the sticky header.
 - Do not introduce new colours for individual page sections without a system-level reason.
-- Do not use gradients or decorative background effects.
 
 ## 6. Typography
 
-The primary typeface is Inter with system fallbacks:
+The primary typeface remains Inter with system fallbacks:
 
 font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-Default body text is 19px / 25px.
+Default body text is 17px / 22px.
 
 ### Desktop type scale
 
 | Element | Size / line height |
 |---|---|
-| H1 | 48px / 50px |
-| H2 | 36px / 40px |
-| H3 | 27px / 30px |
-| H4 | 24px / 30px |
-| H5 | 19px / 25px |
-| H6 | 16px / 20px |
-| Body | 19px / 25px |
-| Lead | 24px / 30px |
-| Supporting text | 16px / 20px |
+| H1 | 40px / 44px |
+| H2 | 28px / 34px |
+| H3 | 22px / 28px |
+| H4 | 20px / 26px |
+| H5 | 17px / 22px |
+| H6 | 14px / 20px |
+| Body | 17px / 22px |
+| Lead | 20px / 26px |
+| Supporting text | 15px / 20px |
 
 ### Mobile type scale
 
@@ -222,7 +225,7 @@ Default body text is 19px / 25px.
 | H4 | 21px / 25px |
 | H5 | 19px / 25px |
 | H6 | 16px / 20px |
-| Body | 19px / 25px |
+| Body | 17px / 22px |
 | Lead | 21px / 25px |
 
 Use sentence case. Do not create a new font size when an existing heading or body style can do the job.
@@ -255,8 +258,8 @@ Rules:
 - Use descriptive link text.
 - Keep navigation visually simple.
 - Avoid generic “click here”.
-- Use the accent colour for interactive emphasis where appropriate.
-- Buttons are reserved for actions such as search or form submission.
+- Use the accent colour (`#007aff`) for interactive emphasis and action links where appropriate.
+- Buttons are reserved for actions such as search or form submission, using `8px` corner radius (`--radius-control`).
 - Minimum button height is 44px.
 
 ## 9. Cards
@@ -274,13 +277,12 @@ Entity card
 
 Current card treatment:
 
-- White surface
-- 1px border
-- 20px radius
-- No shadow
+- White surface (`#ffffff`)
+- Borderless with subtle elevation (`0 2px 10px rgba(0, 0, 0, 0.08)`)
+- 20px continuous radius (`--radius-card`) for entity cards; 10px (`--radius-input`) for area cards and panels
 - Image ratio of 3:2 for standard entity cards
 - object-fit: cover
-- Compact internal spacing
+- Compact internal spacing (`--space-3`)
 
 Use entity-card for Businesses, Events and Offers when their content structure is compatible.
 
