@@ -116,9 +116,11 @@
                       <?php
                       $offer_start = get_post_meta($o, '_bjdc_offer_start', true);
                       $offer_end = get_post_meta($o, '_bjdc_offer_end', true);
-                      $offer_active = !$offer_end || $offer_end >= current_time('Y-m-d');
+                      $offer_status = bjdc_offer_status($o);
                       ?>
-                      <p class="meta"><?php echo esc_html($offer_active ? 'Active' : 'Ended'); ?></p>
+                      <div class="pill-row">
+                        <span class="pill <?php echo esc_attr($offer_status['class']); ?>"><span class="pill-dot" aria-hidden="true"></span><?php echo esc_html($offer_status['label']); ?></span>
+                      </div>
                       <h3><a href="<?php echo esc_url(get_permalink($o)); ?>"><?php echo esc_html(get_the_title($o)); ?></a></h3>
                       <?php if ($offer_start || $offer_end): ?>
                         <p class="meta">

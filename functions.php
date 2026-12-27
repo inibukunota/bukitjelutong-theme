@@ -217,18 +217,53 @@ function bjdc_flush_homepage_business_cache($post_id) {
 add_action('save_post_business', 'bjdc_flush_homepage_business_cache');
 add_action('deleted_post', 'bjdc_flush_homepage_business_cache');
 
+function bjdc_offer_status($post_id) {
+    $offer_end = get_post_meta($post_id, '_bjdc_offer_end', true);
+    $today = current_time('Y-m-d');
+
+    if (!$offer_end) {
+        return ['label' => 'Active', 'class' => 'pill--active'];
+    }
+
+    $end_date = substr($offer_end, 0, 10);
+
+    if ($end_date < $today) {
+        return ['label' => 'Ended', 'class' => 'pill--ended'];
+    }
+
+    $soon_threshold = wp_date('Y-m-d', strtotime($today . ' +7 days'));
+    if ($end_date <= $soon_threshold) {
+        return ['label' => 'Ending soon', 'class' => 'pill--ending'];
+    }
+
+    return ['label' => 'Active', 'class' => 'pill--active'];
+}
+
 function bjdc_nav() {
     $links = [
-        'Businesses' => get_post_type_archive_link('business') ?: home_url('/business/'),
-        'Events' => get_post_type_archive_link('event') ?: home_url('/event/'),
-        'Offers' => get_post_type_archive_link('offer') ?: home_url('/offer/'),
-        'Stories' => home_url('/stories/'),
+        'Businesses' => [
+            'url' => get_post_type_archive_link('business') ?: home_url('/business/'),
+            'active' => is_post_type_archive('business') || is_singular('business') || is_tax('business_category') || is_tax('commercial_area'),
+        ],
+        'Events' => [
+            'url' => get_post_type_archive_link('event') ?: home_url('/event/'),
+            'active' => is_post_type_archive('event') || is_singular('event'),
+        ],
+        'Offers' => [
+            'url' => get_post_type_archive_link('offer') ?: home_url('/offer/'),
+            'active' => is_post_type_archive('offer') || is_singular('offer'),
+        ],
+        'Stories' => [
+            'url' => home_url('/stories/'),
+            'active' => (bool) get_query_var('bjdc_stories') || is_singular('post') || is_home(),
+        ],
     ];
 
     echo '<nav class="site-nav" aria-label="Primary"><ul>';
 
-    foreach ($links as $label => $url) {
-        printf('<li><a href="%s">%s</a></li>', esc_url($url), esc_html($label));
+    foreach ($links as $label => $item) {
+        $classes = $item['active'] ? ' class="is-active" aria-current="page"' : '';
+        printf('<li><a href="%s"%s>%s</a></li>', esc_url($item['url']), $classes, esc_html($label));
     }
 
     echo '</ul></nav>';

@@ -173,7 +173,7 @@ Current colour tokens (Apple HIG-inspired light palette):
 | Token | Value | Purpose |
 |---|---|---|
 | --text | #000000 | Primary text (Label) |
-| --muted | #8e8e93 | Supporting text (Secondary Label) |
+| --muted | #636366 | Supporting text (Secondary Label) |
 | --accent | #007aff | Actions, focus and emphasis (System Blue) |
 | --surface | #ffffff | Cards and primary surfaces |
 | --surface-muted | #f2f2f7 | Secondary / grouped surfaces |
@@ -281,7 +281,7 @@ Current card treatment:
 - Borderless with subtle elevation (`0 2px 10px rgba(0, 0, 0, 0.08)`)
 - 20px continuous radius (`--radius-card`) for entity and story cards; 14px for area cards; 10px (`--radius-input`) for panels
 - Card titles at `18px / 1.3` bold (`700`) vs metadata at `13px / 1.35` medium (`500`)
-- Event dates use soft blue pills (`pill--date`); Offer status uses soft green/amber pills with dot indicators (`pill--active` / `pill--ending`)
+- Event dates use soft blue pills (`pill--date`); Offer status uses soft green/amber/neutral pills with dot indicators (`pill--active` / `pill--ending` / `pill--ended`); search results use neutral content-type pills (`pill--type`)
 - Image ratio of 3:2 for standard entity and story cards (`object-fit: cover`)
 - Always render the 3:2 placeholder slot on cards without featured images so grid rows align evenly
 - Compact internal spacing (`--space-3`)

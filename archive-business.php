@@ -11,10 +11,7 @@
     <form class="directory-filters" method="get" action="<?php echo esc_url(get_post_type_archive_link('business')); ?>">
       <div class="filter-search">
         <label for="business-search">Search businesses</label>
-        <div class="filter-search__row">
-          <input id="business-search" name="s" type="search" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="Business name or keyword">
-          <button class="button" type="submit">Search</button>
-        </div>
+        <input id="business-search" name="s" type="search" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="Business name or keyword">
       </div>
 
       <?php
@@ -22,6 +19,7 @@
       $areas = get_terms(['taxonomy' => 'commercial_area', 'hide_empty' => true]);
       $selected_category = isset($_GET['business_category']) ? sanitize_text_field(wp_unslash($_GET['business_category'])) : '';
       $selected_area = isset($_GET['commercial_area']) ? sanitize_text_field(wp_unslash($_GET['commercial_area'])) : '';
+      $has_active_filters = get_search_query() !== '' || $selected_category !== '' || $selected_area !== '';
       ?>
 
       <div class="filter-grid">
@@ -52,14 +50,16 @@
 
       <div class="filter-actions">
         <button class="button" type="submit">Apply filters</button>
-        <a href="<?php echo esc_url(get_post_type_archive_link('business')); ?>">Clear</a>
+        <?php if ($has_active_filters): ?>
+          <a href="<?php echo esc_url(get_post_type_archive_link('business')); ?>">Clear</a>
+        <?php endif; ?>
       </div>
     </form>
   </section>
 
   <?php if (have_posts()): ?>
     <div class="directory-results">
-      <p class="results-count"><?php echo esc_html($wp_query->found_posts); ?> businesses</p>
+      <p class="results-count"><?php echo esc_html(sprintf(_n('%d business', '%d businesses', $wp_query->found_posts, 'bjdc'), $wp_query->found_posts)); ?></p>
       <div class="entity-grid">
         <?php while (have_posts()): the_post(); ?>
           <?php

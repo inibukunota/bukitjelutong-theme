@@ -6,9 +6,10 @@
     <p class="eyebrow">Search</p>
     <h1>Search results<?php if (get_search_query()): ?> for “<?php echo esc_html(get_search_query()); ?>”<?php endif; ?></h1>
     <form class="home-search search-results-form" role="search" method="get" action="<?php echo esc_url(home_url('/')); ?>">
-      <label for="search-results-input">Search Bukit Jelutong</label>
-      <div class="home-search__row">
-        <input id="search-results-input" type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="Search businesses, stories and more">
+      <label class="screen-reader-text" for="search-results-input">Search Bukit Jelutong</label>
+      <div class="home-search__shell">
+        <svg class="home-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-results-input" type="search" name="s" value="<?php echo esc_attr(get_search_query()); ?>" placeholder="Search businesses, events, offers or stories">
         <button class="button" type="submit">Search</button>
       </div>
     </form>
@@ -17,9 +18,25 @@
   <?php if (have_posts()): ?>
     <p class="results-count"><?php echo esc_html(sprintf(_n('%d result', '%d results', $wp_query->found_posts, 'bjdc'), $wp_query->found_posts)); ?></p>
     <div class="list-stack search-results-list">
+      <?php
+      $type_labels = [
+          'business' => 'Business',
+          'event' => 'Event',
+          'offer' => 'Offer',
+          'post' => 'Story',
+          'page' => 'Page',
+      ];
+      ?>
       <?php while (have_posts()): the_post(); ?>
+        <?php
+        $post_type = get_post_type();
+        $type_label = $type_labels[$post_type] ?? ucfirst($post_type);
+        ?>
         <article class="list-item search-result-item">
-          <p class="meta"><?php echo esc_html(get_the_date()); ?></p>
+          <div class="search-result-item__meta">
+            <span class="pill pill--type"><?php echo esc_html($type_label); ?></span>
+            <span class="meta"><?php echo esc_html(get_the_date()); ?></span>
+          </div>
           <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
           <?php if (get_the_excerpt()): ?><p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 30)); ?></p><?php endif; ?>
         </article>
