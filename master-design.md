@@ -134,37 +134,38 @@ Use Flexbox for:
 
 ## 4. Spacing
 
-The theme uses a small spacing scale.
+The theme uses a balanced **4px spacing scale** — comfortable to breathe without becoming sprawling or cramped.
 
 ### Desktop tokens
 
-| Token | Value |
-|---|---:|
-| --space-1 | 5px |
-| --space-2 | 10px |
-| --space-3 | 15px |
-| --space-4 | 20px |
-| --space-5 | 30px |
-| --space-6 | 40px |
-| --space-7 | 50px |
+| Token | Value | Primary use |
+|---|---:|---|
+| --space-1 | 4px | Micro gaps (icons, tight label stacking) |
+| --space-2 | 8px | Inline chips, pill rows, badge-to-title |
+| --space-3 | 12px | Small internal offsets, rail bar gap |
+| --space-4 | 16px | Standard card padding & grid/rail gaps |
+| --space-5 | 24px | Panel padding (details, filters, forms) & desktop gutter |
+| --space-6 | 32px | Major element gaps (hero prompt, footer spacing) |
+| --space-7 | 40px | Chapter & section band vertical padding |
 
-### Mobile tokens
-
-At 640px and below:
+### Mobile tokens (≤ 760px)
 
 | Token | Value |
 |---|---:|
-| --space-1 | 5px |
-| --space-2 | 10px |
-| --space-3 | 15px |
-| --space-4 | 15px |
-| --space-5 | 15px |
-| --space-6 | 20px |
-| --space-7 | 25px |
+| --space-1 | 4px |
+| --space-2 | 8px |
+| --space-3 | 12px |
+| --space-4 | 16px |
+| --space-5 | 20px |
+| --space-6 | 24px |
+| --space-7 | 28px |
 
-Use tokens for margins, padding and gaps. Do not introduce arbitrary spacing values such as 13px or 27px.
+Gutter is `24px` on desktop and `16px` on mobile (`≤ 760px`).
 
-The scale is deliberately compact. Avoid adding extra vertical space simply to make a page feel more spacious.
+Rules:
+- Use `--space-*` tokens for margins, padding and gaps instead of arbitrary values like `14px`, `15px`, `18px` or `22px`.
+- Cards consistently use `--space-4` (`16px`) padding; panels use `--space-5` (`24px` desktop / `20px` mobile).
+- Keep a single `--space-7` gap before the footer (`site-main` has no extra bottom padding).
 
 ## 5. Colour
 
