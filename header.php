@@ -27,7 +27,22 @@
       <span class="site-title__name"><?php bloginfo('name'); ?></span>
       <span class="site-title__tag"><?php echo esc_html(get_theme_mod('bjdc_tagline', 'Bukit Jelutong local guide')); ?></span>
     </a>
-    <?php bjdc_nav(); ?>
+    <div class="site-header__actions">
+      <?php bjdc_nav(); ?>
+      <button type="button" class="site-search-toggle" id="bjdc-search-toggle" aria-expanded="false" aria-controls="bjdc-search-drawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="site-search-toggle__label">Search</span>
+      </button>
+    </div>
+  </div>
+  <div class="site-search-drawer" id="bjdc-search-drawer" hidden>
+    <div class="container">
+      <form class="site-search-drawer__form" action="<?php echo esc_url(home_url('/')); ?>" method="get" role="search">
+        <label class="screen-reader-text" for="bjdc-drawer-search-input">Search Bukit Jelutong</label>
+        <input id="bjdc-drawer-search-input" type="search" name="s" placeholder="Search businesses, events, offers or stories">
+        <button class="button" type="submit">Search</button>
+      </form>
+    </div>
   </div>
 </header>
 <main id="main-content" class="site-main">

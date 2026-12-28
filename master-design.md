@@ -292,46 +292,54 @@ Do not create separate visual card systems for every content type unless the con
 
 ## 10. Homepage
 
-The homepage follows this order:
+The homepage follows a **Modern Neighbourhood Portal** chapter structure:
 
-Hero
+```text
+Hero (Your Guide to Bukit Jelutong + On the board today + What are you looking for?)
   ↓
-Upcoming events
+01 / What's Happening  (warm paper #faf9f6 · featured story + events & stories rail)
   ↓
-Offers
+02 / Local Offers      (grouped #f2f2f0 · horizontal rail of active/upcoming offers)
   ↓
-Discover local businesses
+03 / From the Community (noticeboard #f4efe4 · community notes or contribution invite)
   ↓
-Commercial areas
+04 / Discover Bukit Jelutong (white #ffffff · commercial area strip + business rail)
   ↓
-Latest stories
+05 / Useful Bukit Jelutong (grouped #f2f2f0 · evergreen guides & local reference rail)
+```
+
+### Header & navigation
+
+Primary navigation is intentionally simple:
+
+- Explore (`/stories/`)
+- Community (`/#community`)
+- Businesses (`/business/`)
+- Guides (`/#useful`)
+
+Search sits as a secondary toggle button in the header (`site-search-toggle`) opening an expandable search drawer (`site-search-drawer`). On mobile (`760px` and below), the bottom tab bar (`hig-tabbar`) mirrors Home, Explore, Community, Businesses and Guides.
+
+### Chapter separators
+
+Major homepage chapters use `.bj-chapter` with alternating flat surface bands and `.bj-chapter-head` separators containing:
+
+- Tabular chapter number (`01`–`05`) and uppercase label (`bj-chapter-id`)
+- H2 heading and concise subtitle
+- Right-aligned desktop rail controls (`bj-rail-controls`) and `View all →` action link
 
 ### Hero
 
-The hero contains:
+The hero uses a compact two-column editorial layout on desktop (single-column on mobile):
 
-- Eyebrow
-- H1
-- Lead paragraph
-- Unified elevated search bar (`home-search__shell`) with search icon
-- Horizontal scrollable Commercial Area quick-filter pills (`hero-area-pills`)
+- Kicker + H1 ("Your Guide to Bukit Jelutong") + concise lead copy
+- Compact *"On the board today"* list dynamically showing the latest story, event and active offer count
+- *"What are you looking for?"* category chip row mapping real `business_category` taxonomy slugs
 
-The hero is intentionally compact and does not use a full-screen image.
+### Horizontal content rails (`.bj-rail`)
 
-On mobile (`760px` and below), the top navigation list is hidden to keep the sticky header compact (`56px`), and the fixed translucent bottom tab bar (`hig-tabbar`) provides quick access to Home, Directory, Events, Offers and Stories.
+All five homepage chapters use `.bj-rail` for horizontal browsing on **both desktop and mobile** (with scroll-snap `x proximity`, peeking next card on the right edge, desktop prev/next buttons, drag-to-scroll and a live progress bar powered by `assets/portal.js`). Cards on the homepage use restrained editorial styling (`8px` radius, `1px` hairline borders, subtle alternating chapter backgrounds).
 
 ### Homepage sections
-
-Every major section uses:
-
-Eyebrow
-H2
-Optional action link
-Content
-
-The section heading uses section-heading.
-
-Major sections are separated with a top border and spacing through home-section.
 
 ### Upcoming events
 

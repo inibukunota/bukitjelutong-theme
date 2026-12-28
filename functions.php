@@ -32,8 +32,13 @@ add_action('customize_register', 'bjdc_customize');
 
 function bjdc_assets() {
     $style_path = get_stylesheet_directory() . '/style.css';
-    $style_version = file_exists($style_path) ? filemtime($style_path) : '0.4.7';
+    $style_version = file_exists($style_path) ? filemtime($style_path) : '0.5.0';
     wp_enqueue_style('bjdc-style', get_stylesheet_uri(), [], $style_version);
+
+    $script_path = get_stylesheet_directory() . '/assets/portal.js';
+    if (file_exists($script_path)) {
+        wp_enqueue_script('bjdc-portal', get_stylesheet_directory_uri() . '/assets/portal.js', [], filemtime($script_path), true);
+    }
 }
 add_action('wp_enqueue_scripts', 'bjdc_assets');
 
@@ -241,21 +246,21 @@ function bjdc_offer_status($post_id) {
 
 function bjdc_nav() {
     $links = [
+        'Explore' => [
+            'url' => home_url('/stories/'),
+            'active' => (bool) get_query_var('bjdc_stories') || is_singular('post') || is_home() || is_post_type_archive('event') || is_singular('event'),
+        ],
+        'Community' => [
+            'url' => home_url('/#community'),
+            'active' => is_page('contribute'),
+        ],
         'Businesses' => [
             'url' => get_post_type_archive_link('business') ?: home_url('/business/'),
             'active' => is_post_type_archive('business') || is_singular('business') || is_tax('business_category') || is_tax('commercial_area'),
         ],
-        'Events' => [
-            'url' => get_post_type_archive_link('event') ?: home_url('/event/'),
-            'active' => is_post_type_archive('event') || is_singular('event'),
-        ],
-        'Offers' => [
-            'url' => get_post_type_archive_link('offer') ?: home_url('/offer/'),
-            'active' => is_post_type_archive('offer') || is_singular('offer'),
-        ],
-        'Stories' => [
-            'url' => home_url('/stories/'),
-            'active' => (bool) get_query_var('bjdc_stories') || is_singular('post') || is_home(),
+        'Guides' => [
+            'url' => home_url('/#useful'),
+            'active' => false,
         ],
     ];
 
