@@ -168,29 +168,30 @@ The scale is deliberately compact. Avoid adding extra vertical space simply to m
 
 ## 5. Colour
 
-Current colour tokens (Apple HIG-inspired light palette):
+Current colour tokens (Modern Neighbourhood Portal palette):
 
 | Token | Value | Purpose |
 |---|---|---|
-| --text | #000000 | Primary text (Label) |
-| --muted | #636366 | Supporting text (Secondary Label) |
-| --accent | #007aff | Actions, focus and emphasis (System Blue) |
+| --text | #141416 | Primary text (Ink) |
+| --muted | #5a5a60 | Supporting text |
+| --accent | #0066d6 | Actions, links and emphasis |
 | --surface | #ffffff | Cards and primary surfaces |
-| --surface-muted | #f2f2f7 | Secondary / grouped surfaces |
-| --background | #f2f2f7 | Site grouped background |
-| --border | #c6c6c8 | Hairline separators |
-| --input-border | #c6c6c8 | Form controls |
-| --focus | #007aff | Keyboard focus |
-| --status-green | #34c759 | Active / success status |
-| --status-orange | #ff9500 | Ending soon / warning status |
-| --status-red | #ff3b30 | Destructive actions |
+| --surface-muted | #f2f2f0 | Secondary / grouped surfaces |
+| --background | #faf9f6 | Warm paper site ground |
+| --border | #d8d8d4 | Hairline separators |
+| --border-strong | #141416 | Section header & panel top rules |
+| --input-border | #d8d8d4 | Form controls |
+| --focus | #0066d6 | Keyboard focus |
+| --status-green | #1b6b33 | Active / success status |
+| --status-orange | #8c4d00 | Ending soon / warning status |
+| --status-red | #a8422d | Community notice / destructive accent |
 
 Rules:
 
 - Use the accent colour sparingly for actions, links and emphasis.
-- Use white cards against the `#f2f2f7` grouped background with subtle elevation (`0 2px 10px rgba(0, 0, 0, 0.08)`).
-- Use `#c6c6c8` hairline borders for section dividers and form controls.
-- Use a translucent white material (`rgba(255, 255, 255, 0.84)` with backdrop blur) for the sticky header.
+- Use flat white cards (`#ffffff`) with crisp `1px solid #d8d8d4` hairline borders instead of drop shadows.
+- Use `1.5px solid #141416` rules beneath page headers and section headings, and `2px solid #141416` top borders on details panels and filter tools.
+- Use the dark ink footer (`#141416`) consistently across all pages.
 - Do not introduce new colours for individual page sections without a system-level reason.
 
 ## 6. Typography
@@ -275,16 +276,16 @@ Entity card
     Title
     Supporting content
 
-Current card treatment:
+Current card treatment (site-wide):
 
 - White surface (`#ffffff`)
-- Borderless with subtle elevation (`0 2px 10px rgba(0, 0, 0, 0.08)`)
-- 20px continuous radius (`--radius-card`) for entity and story cards; 14px for area cards; 10px (`--radius-input`) for panels
-- Card titles at `18px / 1.3` bold (`700`) vs metadata at `13px / 1.35` medium (`500`)
-- Event dates use soft blue pills (`pill--date`); Offer status uses soft green/amber/neutral pills with dot indicators (`pill--active` / `pill--ending` / `pill--ended`); search results use neutral content-type pills (`pill--type`)
+- Crisp `1px solid #d8d8d4` hairline border (hover border `#141416`), no drop shadows
+- `8px` radius (`--radius-card`) for cards and panels; `6px` (`--radius-control`) for controls and buttons; `4px` for status pills
+- Card titles at `17px / 1.3` bold (`700`) vs metadata at `13px / 1.35` medium (`500`)
+- Event dates use soft blue badges (`pill--date`); Offer status uses soft green/amber/neutral badges with dot indicators (`pill--active` / `pill--ending` / `pill--ended`); search results use uppercase neutral content-type badges (`pill--type`)
 - Image ratio of 3:2 for standard entity and story cards (`object-fit: cover`)
-- Always render the 3:2 placeholder slot on cards without featured images so grid rows align evenly
-- Compact internal spacing (`--space-3`)
+- Always render the 3:2 placeholder slot on cards without featured images using flat architectural tones (`#2c4156`, `#2a5446`, `#1f4d3a`)
+- Compact internal spacing (`15px`)
 
 Use entity-card for Businesses, Events and Offers, and the matching white card container (`story-item` with `story-item__body`) for Stories.
 

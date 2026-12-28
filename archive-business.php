@@ -75,11 +75,10 @@
               <?php endif; ?>
             </a>
             <div class="entity-card__body">
-              <p class="eyebrow">Business</p>
-              <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
               <?php if ($cats && !is_wp_error($cats)): ?>
                 <p class="meta"><?php echo esc_html(implode(' · ', wp_list_pluck($cats, 'name'))); ?></p>
               <?php endif; ?>
+              <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
               <?php if ($areas_for_business && !is_wp_error($areas_for_business)): ?>
                 <p class="meta"><?php echo esc_html(implode(' · ', wp_list_pluck($areas_for_business, 'name'))); ?></p>
               <?php endif; ?>

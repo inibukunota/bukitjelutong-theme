@@ -15,20 +15,15 @@ get_header();
 ?>
 
 <div class="container">
-  <section class="home-hero">
-    <p class="eyebrow">Bukit Jelutong Digital Community</p>
-    <h1>Bukit Jelutong Digital Community is happening.</h1>
-    <p class="lead">Submit your business, get more exposure.</p>
-    <p>Listing your business is free. Email us the details below and we'll add your business to the directory.</p>
-  </section>
+  <header class="page-header">
+    <p class="eyebrow">Local directory</p>
+    <h1>Submit a business in Bukit Jelutong</h1>
+    <p class="lead">Listing your business is free. Send us the details below and we&rsquo;ll add your place to the local directory.</p>
+  </header>
 
-  <section class="home-section">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">How to submit</p>
-        <h2>What to send us</h2>
-      </div>
-    </div>
+  <section class="submit-steps-panel">
+    <p class="eyebrow">How to submit</p>
+    <h2>What to send us</h2>
     <ol>
       <li>Your business name.</li>
       <li>A short description, about 150 words.</li>
