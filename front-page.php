@@ -5,16 +5,48 @@ get_header();
 
 $now = current_time('Y-m-d');
 
-// Dynamic category chips mapped to existing business_category slugs
+// Dynamic category chips mapped to existing business_category slugs with crisp inline icons
 $hero_category_map = [
-    'Eat & Drink' => 'food-beverage',
-    'Shopping' => 'retail',
-    'Services' => 'professional-services',
-    'Health & Wellness' => 'health-medical',
-    'Automotive' => 'automotive',
-    'Home & Living' => 'home-living',
-    'Education' => 'education',
-    'Things to Do' => 'entertainment',
+    [
+        'label' => 'Eat & Drink',
+        'slug' => 'food-beverage',
+        'icon' => '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>',
+    ],
+    [
+        'label' => 'Shopping',
+        'slug' => 'retail',
+        'icon' => '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    ],
+    [
+        'label' => 'Services',
+        'slug' => 'professional-services',
+        'icon' => '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    ],
+    [
+        'label' => 'Health',
+        'slug' => 'health-medical',
+        'icon' => '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    ],
+    [
+        'label' => 'Auto',
+        'slug' => 'automotive',
+        'icon' => '<path d="M5 17h14M6 17l1.5-5h9l1.5 5"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/>',
+    ],
+    [
+        'label' => 'Home',
+        'slug' => 'home-living',
+        'icon' => '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    ],
+    [
+        'label' => 'Education',
+        'slug' => 'education',
+        'icon' => '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+    ],
+    [
+        'label' => 'Things to Do',
+        'slug' => 'entertainment',
+        'icon' => '<circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8"/>',
+    ],
 ];
 
 // Upcoming events
@@ -85,7 +117,7 @@ $guides_posts = ($guides_term && !is_wp_error($guides_term)) ? new WP_Query([
     'no_found_rows' => true,
 ]) : null;
 
-// Build compact "On the board today" pulse items from real content
+// Compact "On the board today" pulse items from real content
 $pulse_items = [];
 if ($latest_stories->have_posts()) {
     $first_story = $latest_stories->posts[0];
@@ -93,6 +125,7 @@ if ($latest_stories->have_posts()) {
         'title' => get_the_title($first_story),
         'url' => get_permalink($first_story),
         'label' => 'Story',
+        'pill' => 'bj-pulse__badge--story',
     ];
 }
 if ($events->have_posts()) {
@@ -101,18 +134,20 @@ if ($events->have_posts()) {
         'title' => get_the_title($first_event),
         'url' => get_permalink($first_event),
         'label' => 'Event',
+        'pill' => 'bj-pulse__badge--event',
     ];
 }
 if ($offers->have_posts()) {
     $offer_count = count($offers->posts);
     $pulse_items[] = [
-        'title' => sprintf(_n('%d active local offer', '%d active local offers', $offer_count, 'bjdc'), $offer_count),
+        'title' => sprintf(_n('%d active offer', '%d active offers', $offer_count, 'bjdc'), $offer_count),
         'url' => home_url('/offer/'),
         'label' => 'Offers',
+        'pill' => 'bj-pulse__badge--offer',
     ];
 }
 
-// Build combined "01 / What's Happening" rail items (featured story + upcoming events + recent stories)
+// Combined "01 / What's Happening" rail items (featured story + upcoming events + recent stories)
 $happening_items = [];
 if ($latest_stories->have_posts()) {
     foreach ($latest_stories->posts as $idx => $story_post) {
@@ -167,19 +202,19 @@ $businesses = new WP_Query($business_ids ? [
       <div>
         <p class="bj-hero__kicker">
           <span class="bj-hero__kicker-dot" aria-hidden="true"></span>
-          Neighbourhood Portal &middot; Shah Alam U8
+          Bukit Jelutong &middot; Shah Alam U8
         </p>
         <h1>Your Guide to Bukit Jelutong</h1>
-        <p class="bj-hero__lead">A calm, useful noticeboard for residents and visitors &mdash; what&rsquo;s happening around the neighbourhood, local offers, community updates and places worth knowing.</p>
+        <p class="bj-hero__lead">Local updates, offers, community and places around U8.</p>
       </div>
       <?php if ($pulse_items): ?>
         <aside class="bj-pulse" aria-label="On the board today">
-          <p class="bj-pulse__label">On the board today</p>
+          <p class="bj-pulse__label">On the board</p>
           <ul class="bj-pulse__list">
             <?php foreach ($pulse_items as $pulse): ?>
               <li class="bj-pulse__item">
+                <span class="bj-pulse__badge <?php echo esc_attr($pulse['pill']); ?>"><?php echo esc_html($pulse['label']); ?></span>
                 <a href="<?php echo esc_url($pulse['url']); ?>"><?php echo esc_html($pulse['title']); ?></a>
-                <span class="bj-pulse__meta"><?php echo esc_html($pulse['label']); ?></span>
               </li>
             <?php endforeach; ?>
           </ul>
@@ -188,18 +223,20 @@ $businesses = new WP_Query($business_ids ? [
     </div>
 
     <div class="bj-explore-prompt">
-      <p class="bj-explore-prompt__title">What are you looking for?</p>
       <nav class="bj-cat-row" aria-label="Explore local categories">
-        <?php foreach ($hero_category_map as $label => $slug):
-          $term = get_term_by('slug', $slug, 'business_category');
+        <?php foreach ($hero_category_map as $cat):
+          $term = get_term_by('slug', $cat['slug'], 'business_category');
           $url = ($term && !is_wp_error($term))
               ? get_term_link($term)
-              : add_query_arg('business_category', $slug, home_url('/business/'));
+              : add_query_arg('business_category', $cat['slug'], home_url('/business/'));
           if (is_wp_error($url)) {
               $url = home_url('/business/');
           }
         ?>
-          <a class="bj-cat-chip" href="<?php echo esc_url($url); ?>"><?php echo esc_html($label); ?></a>
+          <a class="bj-cat-chip" href="<?php echo esc_url($url); ?>">
+            <svg class="bj-cat-chip__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?php echo $cat['icon']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></svg>
+            <span><?php echo esc_html($cat['label']); ?></span>
+          </a>
         <?php endforeach; ?>
         <a class="bj-cat-chip bj-cat-chip--more" href="<?php echo esc_url(home_url('/business/')); ?>">More &rarr;</a>
       </nav>
@@ -212,21 +249,20 @@ $businesses = new WP_Query($business_ids ? [
   <section class="bj-chapter bj-chapter--paper" id="whats-happening">
     <div class="container">
       <div class="bj-chapter-head">
-        <div>
+        <div class="bj-chapter-title-wrap">
           <div class="bj-chapter-id">
             <span class="bj-chapter-num">01</span>
             <span class="bj-chapter-slash">/</span>
             <span class="bj-chapter-label">What&rsquo;s Happening</span>
           </div>
-          <h2>Stories, updates &amp; local events</h2>
-          <p class="bj-chapter-sub">A quick read on what is changing, opening or coming up around Bukit Jelutong.</p>
+          <h2>Stories &amp; events</h2>
         </div>
         <div class="bj-chapter-actions">
           <div class="bj-rail-controls" data-rail-controls="rail-happening">
             <button type="button" class="bj-rail-btn" data-dir="-1" aria-label="Scroll left">&lsaquo;</button>
             <button type="button" class="bj-rail-btn" data-dir="1" aria-label="Scroll right">&rsaquo;</button>
           </div>
-          <a href="<?php echo esc_url(home_url('/stories/')); ?>" class="bj-view-all">View all stories &rarr;</a>
+          <a href="<?php echo esc_url(home_url('/stories/')); ?>" class="bj-view-all">View all &rarr;</a>
         </div>
       </div>
 
@@ -240,7 +276,9 @@ $businesses = new WP_Query($business_ids ? [
             $permalink = get_permalink($post_id);
             $title = get_the_title($post_id);
             $has_thumb = has_post_thumbnail($post_id);
-            $excerpt = has_excerpt($post_id) ? get_the_excerpt($post_id) : wp_trim_words(wp_strip_all_tags($post_obj->post_content), 22);
+            $excerpt = $is_featured
+                ? (has_excerpt($post_id) ? get_the_excerpt($post_id) : wp_trim_words(wp_strip_all_tags($post_obj->post_content), 14))
+                : '';
             $event_start = $is_event ? get_post_meta($post_id, '_bjdc_event_start', true) : '';
             $event_end = $is_event ? get_post_meta($post_id, '_bjdc_event_end', true) : '';
           ?>
@@ -250,19 +288,19 @@ $businesses = new WP_Query($business_ids ? [
                   <?php echo get_the_post_thumbnail($post_id, $is_featured ? 'large' : 'medium_large'); ?>
                 <?php else: ?>
                   <span class="bj-card__placeholder<?php echo $is_event ? ' bj-card__placeholder--event' : ' bj-card__placeholder--story'; ?>" aria-hidden="true">
-                    <span class="bj-card__placeholder-tag"><?php echo esc_html($is_event ? 'Event' : ($is_featured ? 'Featured Story' : 'Story')); ?></span>
+                    <span class="bj-card__placeholder-tag"><?php echo esc_html($is_event ? 'Event' : 'Story'); ?></span>
                   </span>
                 <?php endif; ?>
               </a>
               <div class="bj-card__body">
                 <div class="bj-card__meta-row">
                   <?php if ($is_event && $event_start):
-                    $start_date = wp_date('d M Y', strtotime($event_start));
-                    $end_date = $event_end ? wp_date('d M Y', strtotime($event_end)) : '';
+                    $start_date = wp_date('d M', strtotime($event_start));
+                    $end_date = $event_end ? wp_date('d M', strtotime($event_end)) : '';
                   ?>
                     <span class="pill pill--date"><?php echo esc_html($end_date && $end_date !== $start_date ? $start_date . ' – ' . $end_date : $start_date); ?></span>
                   <?php else: ?>
-                    <span class="bj-meta-label"><?php echo esc_html($is_featured ? 'Featured Story' : 'Story'); ?></span>
+                    <span class="bj-meta-label"><?php echo esc_html($is_featured ? 'Featured' : 'Story'); ?></span>
                     <span><?php echo esc_html(get_the_date('d M Y', $post_id)); ?></span>
                   <?php endif; ?>
                 </div>
@@ -270,16 +308,11 @@ $businesses = new WP_Query($business_ids ? [
                 <?php if ($excerpt): ?>
                   <p><?php echo esc_html($excerpt); ?></p>
                 <?php endif; ?>
-                <div class="bj-card__foot">
-                  <a href="<?php echo esc_url($permalink); ?>"><?php echo esc_html($is_event ? 'Event details' : 'Read story'); ?></a>
-                  <span aria-hidden="true">&rarr;</span>
-                </div>
               </div>
             </article>
           <?php endforeach; ?>
         </div>
-        <div class="bj-rail-hint">
-          <span>Scroll horizontally to explore &rarr;</span>
+        <div class="bj-rail-bar">
           <div class="bj-rail-track"><div class="bj-rail-thumb" data-thumb-for="rail-happening"></div></div>
         </div>
       </div>
@@ -300,21 +333,20 @@ $businesses = new WP_Query($business_ids ? [
   <section class="bj-chapter bj-chapter--grouped" id="local-offers">
     <div class="container">
       <div class="bj-chapter-head">
-        <div>
+        <div class="bj-chapter-title-wrap">
           <div class="bj-chapter-id">
             <span class="bj-chapter-num">02</span>
             <span class="bj-chapter-slash">/</span>
             <span class="bj-chapter-label">Local Offers</span>
           </div>
-          <h2>Deals from nearby businesses</h2>
-          <p class="bj-chapter-sub">Useful promotions happening locally across Bukit Jelutong.</p>
+          <h2>Deals nearby</h2>
         </div>
         <div class="bj-chapter-actions">
           <div class="bj-rail-controls" data-rail-controls="rail-offers">
             <button type="button" class="bj-rail-btn" data-dir="-1" aria-label="Scroll left">&lsaquo;</button>
             <button type="button" class="bj-rail-btn" data-dir="1" aria-label="Scroll right">&rsaquo;</button>
           </div>
-          <a href="<?php echo esc_url(home_url('/offer/')); ?>" class="bj-view-all">View all offers &rarr;</a>
+          <a href="<?php echo esc_url(home_url('/offer/')); ?>" class="bj-view-all">View all &rarr;</a>
         </div>
       </div>
 
@@ -339,7 +371,7 @@ $businesses = new WP_Query($business_ids ? [
                 <div class="bj-card__meta-row">
                   <span class="pill <?php echo esc_attr($status['class']); ?>"><span class="pill-dot" aria-hidden="true"></span><?php echo esc_html($status['label']); ?></span>
                   <?php if ($offer_end): ?>
-                    <span>Until <?php echo esc_html(wp_date('d M Y', strtotime($offer_end))); ?></span>
+                    <span>Ends <?php echo esc_html(wp_date('d M', strtotime($offer_end))); ?></span>
                   <?php endif; ?>
                 </div>
                 <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
@@ -350,8 +382,7 @@ $businesses = new WP_Query($business_ids ? [
             </article>
           <?php endwhile; wp_reset_postdata(); ?>
         </div>
-        <div class="bj-rail-hint">
-          <span>Promotions from local Bukit Jelutong businesses</span>
+        <div class="bj-rail-bar">
           <div class="bj-rail-track"><div class="bj-rail-thumb" data-thumb-for="rail-offers"></div></div>
         </div>
       </div>
@@ -363,14 +394,13 @@ $businesses = new WP_Query($business_ids ? [
 <section class="bj-chapter bj-chapter--notice" id="community">
   <div class="container">
     <div class="bj-chapter-head">
-      <div>
+      <div class="bj-chapter-title-wrap">
         <div class="bj-chapter-id">
           <span class="bj-chapter-num">03</span>
           <span class="bj-chapter-slash">/</span>
           <span class="bj-chapter-label">From the Community</span>
         </div>
-        <h2>The neighbourhood noticeboard</h2>
-        <p class="bj-chapter-sub">Resident opinions, notices, local concerns and everyday recommendations from Bukit Jelutong.</p>
+        <h2>Noticeboard</h2>
       </div>
       <div class="bj-chapter-actions">
         <?php if ($community_posts && $community_posts->have_posts()): ?>
@@ -379,7 +409,7 @@ $businesses = new WP_Query($business_ids ? [
             <button type="button" class="bj-rail-btn" data-dir="1" aria-label="Scroll right">&rsaquo;</button>
           </div>
         <?php endif; ?>
-        <a href="<?php echo esc_url(home_url('/contribute/')); ?>" class="bj-view-all bj-view-all--notice">Contribute &rarr;</a>
+        <a href="<?php echo esc_url(home_url('/contribute/')); ?>" class="bj-view-all bj-view-all--notice">Post a note &rarr;</a>
       </div>
     </div>
 
@@ -394,47 +424,46 @@ $businesses = new WP_Query($business_ids ? [
             $note_idx++;
           ?>
             <article class="bj-note-card <?php echo esc_attr($accent); ?>">
-              <div class="bj-note-card__type">Community Note</div>
+              <div class="bj-note-card__type">Community</div>
               <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-              <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 22)); ?></p>
+              <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 12)); ?></p>
               <div class="bj-note-card__footer">
                 <span><?php echo esc_html(get_the_author()); ?></span>
-                <span><?php echo esc_html(get_the_date('d M Y')); ?></span>
+                <span><?php echo esc_html(get_the_date('d M')); ?></span>
               </div>
             </article>
           <?php endwhile; wp_reset_postdata(); ?>
         </div>
-        <div class="bj-rail-hint">
-          <span>Scroll horizontally for more community notes</span>
+        <div class="bj-rail-bar">
           <div class="bj-rail-track"><div class="bj-rail-thumb" data-thumb-for="rail-community"></div></div>
         </div>
       </div>
     <?php else: ?>
       <div class="bj-notice-invite">
-        <article class="bj-note-card bj-note-card--rust">
-          <div class="bj-note-card__type">Share a Notice</div>
-          <h3>Have a local update, concern or recommendation?</h3>
-          <p>Residents can submit community notices, observations or ideas to appear on the Bukit Jelutong noticeboard.</p>
-          <div class="bj-note-card__footer">
-            <a href="<?php echo esc_url(home_url('/contribute/')); ?>">Submit a note &rarr;</a>
+        <a href="<?php echo esc_url(home_url('/contribute/')); ?>" class="bj-note-tile bj-note-card--rust">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <div>
+            <span class="bj-note-card__type">Noticeboard</span>
+            <h3>Share an update or concern</h3>
           </div>
-        </article>
-        <article class="bj-note-card bj-note-card--sage">
-          <div class="bj-note-card__type">Local Businesses</div>
-          <h3>Know a place worth adding to the directory?</h3>
-          <p>Help neighbours discover new cafés, workshops, clinics and services across every commercial area in Bukit Jelutong.</p>
-          <div class="bj-note-card__footer">
-            <a href="<?php echo esc_url(home_url('/submit-business/')); ?>">Suggest a business &rarr;</a>
+          <span class="bj-note-tile__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="<?php echo esc_url(home_url('/submit-business/')); ?>" class="bj-note-tile bj-note-card--sage">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+          <div>
+            <span class="bj-note-card__type">Directory</span>
+            <h3>Suggest a local business</h3>
           </div>
-        </article>
-        <article class="bj-note-card bj-note-card--slate">
-          <div class="bj-note-card__type">Editorial</div>
-          <h3>Read the latest stories from around Bukit Jelutong</h3>
-          <p>Browse neighbourhood updates, guides and local stories published on BJDC.</p>
-          <div class="bj-note-card__footer">
-            <a href="<?php echo esc_url(home_url('/stories/')); ?>">Browse Stories &rarr;</a>
+          <span class="bj-note-tile__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="<?php echo esc_url(home_url('/stories/')); ?>" class="bj-note-tile bj-note-card--slate">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <div>
+            <span class="bj-note-card__type">Editorial</span>
+            <h3>Browse neighbourhood Stories</h3>
           </div>
-        </article>
+          <span class="bj-note-tile__arrow" aria-hidden="true">&rarr;</span>
+        </a>
       </div>
     <?php endif; ?>
   </div>
@@ -445,14 +474,13 @@ $businesses = new WP_Query($business_ids ? [
   <section class="bj-chapter bj-chapter--white" id="discover">
     <div class="container">
       <div class="bj-chapter-head">
-        <div>
+        <div class="bj-chapter-title-wrap">
           <div class="bj-chapter-id">
             <span class="bj-chapter-num">04</span>
             <span class="bj-chapter-slash">/</span>
-            <span class="bj-chapter-label">Discover Bukit Jelutong</span>
+            <span class="bj-chapter-label">Discover</span>
           </div>
-          <h2>Places &amp; local services</h2>
-          <p class="bj-chapter-sub">Explore by commercial area or browse a curated slice of the local directory.</p>
+          <h2>Places &amp; services</h2>
         </div>
         <div class="bj-chapter-actions">
           <?php if ($businesses->have_posts()): ?>
@@ -461,7 +489,7 @@ $businesses = new WP_Query($business_ids ? [
               <button type="button" class="bj-rail-btn" data-dir="1" aria-label="Scroll right">&rsaquo;</button>
             </div>
           <?php endif; ?>
-          <a href="<?php echo esc_url(home_url('/business/')); ?>" class="bj-view-all">Full directory &rarr;</a>
+          <a href="<?php echo esc_url(home_url('/business/')); ?>" class="bj-view-all">Directory &rarr;</a>
         </div>
       </div>
 
@@ -480,7 +508,7 @@ $businesses = new WP_Query($business_ids ? [
             <?php while ($businesses->have_posts()): $businesses->the_post();
               $cat_terms = get_the_terms(get_the_ID(), 'business_category');
               $area_terms = get_the_terms(get_the_ID(), 'commercial_area');
-              $cat_label = ($cat_terms && !is_wp_error($cat_terms)) ? implode(' · ', wp_list_pluck(array_slice($cat_terms, 0, 2), 'name')) : 'Local Business';
+              $cat_label = ($cat_terms && !is_wp_error($cat_terms)) ? $cat_terms[0]->name : 'Business';
               $area_label = ($area_terms && !is_wp_error($area_terms)) ? $area_terms[0]->name : '';
             ?>
               <article class="bj-card">
@@ -494,18 +522,19 @@ $businesses = new WP_Query($business_ids ? [
                   <?php endif; ?>
                 </a>
                 <div class="bj-card__body">
-                  <div class="bj-card__meta-row"><span><?php echo esc_html($cat_label); ?></span></div>
                   <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-                  <div class="bj-card__foot">
-                    <span><?php echo esc_html($area_label ?: 'Bukit Jelutong'); ?></span>
-                    <span aria-hidden="true">&rarr;</span>
+                  <div class="bj-card__meta-row">
+                    <span><?php echo esc_html($cat_label); ?></span>
+                    <?php if ($area_label): ?>
+                      <span aria-hidden="true">&middot;</span>
+                      <span><?php echo esc_html($area_label); ?></span>
+                    <?php endif; ?>
                   </div>
                 </div>
               </article>
             <?php endwhile; wp_reset_postdata(); ?>
           </div>
-          <div class="bj-rail-hint">
-            <span>Randomly refreshed selection from the BJDC directory</span>
+          <div class="bj-rail-bar">
             <div class="bj-rail-track"><div class="bj-rail-thumb" data-thumb-for="rail-businesses"></div></div>
           </div>
         </div>
@@ -518,73 +547,72 @@ $businesses = new WP_Query($business_ids ? [
 <section class="bj-chapter bj-chapter--grouped bj-chapter--last" id="useful">
   <div class="container">
     <div class="bj-chapter-head">
-      <div>
+      <div class="bj-chapter-title-wrap">
         <div class="bj-chapter-id">
           <span class="bj-chapter-num">05</span>
           <span class="bj-chapter-slash">/</span>
-          <span class="bj-chapter-label">Useful Bukit Jelutong</span>
+          <span class="bj-chapter-label">Useful BJ</span>
         </div>
-        <h2>Evergreen guides &amp; local reference</h2>
-        <p class="bj-chapter-sub">Practical information you come back to &mdash; directory links, events, stories and neighbourhood essentials.</p>
+        <h2>Quick reference</h2>
       </div>
       <div class="bj-chapter-actions">
-        <div class="bj-rail-controls" data-rail-controls="rail-useful">
-          <button type="button" class="bj-rail-btn" data-dir="-1" aria-label="Scroll left">&lsaquo;</button>
-          <button type="button" class="bj-rail-btn" data-dir="1" aria-label="Scroll right">&rsaquo;</button>
-        </div>
         <a href="<?php echo esc_url(home_url('/stories/')); ?>" class="bj-view-all">All guides &rarr;</a>
       </div>
     </div>
 
-    <div class="bj-rail-wrap">
-      <div class="bj-rail" id="rail-useful" tabindex="0" aria-label="Useful Bukit Jelutong links and guides">
-        <?php if ($guides_posts && $guides_posts->have_posts()): ?>
+    <?php if ($guides_posts && $guides_posts->have_posts()): ?>
+      <div class="bj-rail-wrap">
+        <div class="bj-rail" id="rail-useful" tabindex="0" aria-label="Useful Bukit Jelutong guides">
           <?php while ($guides_posts->have_posts()): $guides_posts->the_post(); ?>
-            <a href="<?php the_permalink(); ?>" class="bj-guide-card">
-              <div class="bj-guide-card__cat">Local Guide</div>
+            <a href="<?php the_permalink(); ?>" class="bj-guide-tile">
+              <span class="bj-guide-tile__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </span>
+              <span class="bj-guide-tile__label">Guide</span>
               <h3><?php the_title(); ?></h3>
-              <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 18)); ?></p>
-              <div class="bj-guide-card__arrow">Open guide &rarr;</div>
             </a>
           <?php endwhile; wp_reset_postdata(); ?>
-        <?php else: ?>
-          <a href="<?php echo esc_url(home_url('/business/')); ?>" class="bj-guide-card">
-            <div class="bj-guide-card__cat">Directory</div>
-            <h3>Browse all local businesses</h3>
-            <p>Search and filter services, food, retail and clinics across every commercial area in Bukit Jelutong.</p>
-            <div class="bj-guide-card__arrow">Open directory &rarr;</div>
-          </a>
-          <a href="<?php echo esc_url(home_url('/event/')); ?>" class="bj-guide-card">
-            <div class="bj-guide-card__cat">Calendar</div>
-            <h3>Upcoming neighbourhood events</h3>
-            <p>Keep track of community gatherings, pop-ups, workshops and activities around U8.</p>
-            <div class="bj-guide-card__arrow">View events &rarr;</div>
-          </a>
-          <a href="<?php echo esc_url(home_url('/offer/')); ?>" class="bj-guide-card">
-            <div class="bj-guide-card__cat">Promotions</div>
-            <h3>Current local offers</h3>
-            <p>Useful promotions and deals shared by businesses operating in Bukit Jelutong.</p>
-            <div class="bj-guide-card__arrow">View offers &rarr;</div>
-          </a>
-          <a href="<?php echo esc_url(home_url('/stories/')); ?>" class="bj-guide-card">
-            <div class="bj-guide-card__cat">Editorial</div>
-            <h3>Stories &amp; local updates</h3>
-            <p>Read articles, features and updates from across the Bukit Jelutong neighbourhood.</p>
-            <div class="bj-guide-card__arrow">Read Stories &rarr;</div>
-          </a>
-          <a href="<?php echo esc_url(home_url('/contribute/')); ?>" class="bj-guide-card">
-            <div class="bj-guide-card__cat">Community</div>
-            <h3>Contribute to BJDC</h3>
-            <p>Share a story tip, event, offer or correction to help keep the local guide accurate.</p>
-            <div class="bj-guide-card__arrow">Get involved &rarr;</div>
-          </a>
-        <?php endif; ?>
+        </div>
       </div>
-      <div class="bj-rail-hint">
-        <span>Evergreen reference for residents &amp; newcomers</span>
-        <div class="bj-rail-track"><div class="bj-rail-thumb" data-thumb-for="rail-useful"></div></div>
+    <?php else: ?>
+      <div class="bj-guide-grid">
+        <a href="<?php echo esc_url(home_url('/business/')); ?>" class="bj-guide-tile">
+          <span class="bj-guide-tile__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+          </span>
+          <span class="bj-guide-tile__label">Directory</span>
+          <h3>Local businesses</h3>
+        </a>
+        <a href="<?php echo esc_url(home_url('/event/')); ?>" class="bj-guide-tile">
+          <span class="bj-guide-tile__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          <span class="bj-guide-tile__label">Calendar</span>
+          <h3>Events</h3>
+        </a>
+        <a href="<?php echo esc_url(home_url('/offer/')); ?>" class="bj-guide-tile">
+          <span class="bj-guide-tile__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+          </span>
+          <span class="bj-guide-tile__label">Deals</span>
+          <h3>Local offers</h3>
+        </a>
+        <a href="<?php echo esc_url(home_url('/stories/')); ?>" class="bj-guide-tile">
+          <span class="bj-guide-tile__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span class="bj-guide-tile__label">Editorial</span>
+          <h3>Stories</h3>
+        </a>
+        <a href="<?php echo esc_url(home_url('/contribute/')); ?>" class="bj-guide-tile">
+          <span class="bj-guide-tile__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </span>
+          <span class="bj-guide-tile__label">Community</span>
+          <h3>Contribute</h3>
+        </a>
       </div>
-    </div>
+    <?php endif; ?>
   </div>
 </section>
 

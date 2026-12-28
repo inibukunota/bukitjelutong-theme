@@ -2,7 +2,7 @@
 Theme URI: https://bukitjelutong.org/
 Author: Bukit Jelutong Digital Community
 Description: Lean custom theme for the Bukit Jelutong local community directory.
-Version: 0.5.1
+Version: 0.5.2
 Requires at least: 6.6
 Requires PHP: 8.1
 Text Domain: bjdc
@@ -1129,5 +1129,198 @@ p { overflow-wrap: break-word; }
   .bj-area-link,
   .bj-rail-thumb {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Visual Declutter Refinements (v0.5.2): Icons, Compact Tiles, Tighter Rails
+   ========================================================================== */
+
+.bj-pulse__item {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+}
+
+.bj-pulse__badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.bj-pulse__badge--story {
+  background: rgba(0, 102, 214, 0.1);
+  color: var(--bj-portal-accent);
+}
+
+.bj-pulse__badge--event {
+  background: #e6eef4;
+  color: #2c4156;
+}
+
+.bj-pulse__badge--offer {
+  background: #e6f4ea;
+  color: #1b6b33;
+}
+
+.bj-cat-chip {
+  gap: 7px;
+}
+
+.bj-cat-chip__icon {
+  flex: 0 0 auto;
+  color: var(--bj-ink-muted);
+  transition: color 150ms ease;
+}
+
+.bj-cat-chip:hover .bj-cat-chip__icon {
+  color: var(--bj-portal-accent);
+}
+
+.bj-rail-bar {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.bj-chapter-head {
+  align-items: center;
+}
+
+.bj-chapter-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Compact Noticeboard Icon Tiles (Section 03 fallback) */
+.bj-note-tile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--bj-notice-border);
+  border-top: 3px solid var(--bj-ink);
+  border-radius: 4px;
+  background: #fffdf8;
+  color: var(--bj-ink);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.bj-note-tile:hover {
+  border-color: var(--bj-ink);
+  transform: translateY(-2px);
+}
+
+.bj-note-tile svg {
+  flex: 0 0 auto;
+  color: var(--bj-ink);
+}
+
+.bj-note-tile h3 {
+  margin: 2px 0 0;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.bj-note-tile .bj-note-card__type {
+  margin: 0;
+  display: block;
+}
+
+.bj-note-tile__arrow {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--bj-ink-muted);
+}
+
+/* Compact Visual Quick-Reference Tiles (Section 05) */
+.bj-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bj-guide-tile {
+  flex: 0 0 210px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid var(--bj-line);
+  border-radius: var(--bj-portal-radius);
+  background: var(--surface);
+  color: var(--bj-ink);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.bj-guide-tile:hover {
+  border-color: var(--bj-ink);
+  transform: translateY(-2px);
+}
+
+.bj-guide-tile__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--bj-grouped);
+  color: var(--bj-portal-accent);
+}
+
+.bj-guide-tile__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bj-ink-muted);
+}
+
+.bj-guide-tile h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .bj-chapter-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .bj-guide-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    margin-right: calc(var(--gutter) * -1);
+    padding-right: 34px;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  .bj-guide-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bj-guide-tile {
+    flex: 0 0 46vw;
+    min-width: 152px;
+  }
+
+  .bj-rail-bar {
+    justify-content: flex-start;
   }
 }
