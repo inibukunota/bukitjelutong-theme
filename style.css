@@ -2,7 +2,7 @@
 Theme URI: https://bukitjelutong.org/
 Author: Bukit Jelutong Digital Community
 Description: Lean custom theme for the Bukit Jelutong local community directory.
-Version: 0.5.3
+Version: 0.5.4
 Requires at least: 6.6
 Requires PHP: 8.1
 Text Domain: bjdc
@@ -349,11 +349,7 @@ p { overflow-wrap: break-word; }
   --bj-portal-radius: 8px;
 }
 
-.home .site-main {
-  padding-bottom: 0;
-}
-
-.home .site-footer {
+.bjdc-portal-home .site-footer {
   margin-top: 0;
 }
 

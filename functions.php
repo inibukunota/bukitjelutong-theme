@@ -61,6 +61,14 @@ function bjdc_stories_template($template) {
 }
 add_filter('template_include', 'bjdc_stories_template');
 
+function bjdc_body_classes($classes) {
+    if (is_front_page() && !get_query_var('bjdc_stories')) {
+        $classes[] = 'bjdc-portal-home';
+    }
+    return $classes;
+}
+add_filter('body_class', 'bjdc_body_classes');
+
 function bjdc_redirect_blog_to_stories() {
     if (is_admin() || wp_doing_ajax()) {
         return;
