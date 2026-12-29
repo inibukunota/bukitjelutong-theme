@@ -305,21 +305,21 @@ function bjdc_offer_status($post_id) {
 
 function bjdc_nav() {
     $links = [
-        'Explore' => [
+        'Stories' => [
             'url' => home_url('/stories/'),
             'active' => (bool) get_query_var('bjdc_stories') || is_singular('post') || is_home() || is_post_type_archive('event') || is_singular('event'),
         ],
-        'Community' => [
-            'url' => home_url('/#community'),
-            'active' => is_page('contribute'),
+        'Offers' => [
+            'url' => get_post_type_archive_link('offer') ?: home_url('/offer/'),
+            'active' => is_post_type_archive('offer') || is_singular('offer'),
         ],
         'Businesses' => [
             'url' => get_post_type_archive_link('business') ?: home_url('/business/'),
             'active' => is_post_type_archive('business') || is_singular('business') || is_tax('business_category') || is_tax('commercial_area'),
         ],
-        'Guides' => [
-            'url' => home_url('/#useful'),
-            'active' => false,
+        'Contribute' => [
+            'url' => home_url('/contribute/'),
+            'active' => is_page('contribute') || is_page('submit-business'),
         ],
     ];
 

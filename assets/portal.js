@@ -19,7 +19,7 @@
 
   // Horizontal content rails: progress bar, prev/next buttons, desktop drag
   var rails = Array.prototype.slice.call(document.querySelectorAll('.bj-rail'));
-  if (!rails.length) return;
+  if (rails.length) {
 
   function updateRailUI(rail) {
     var maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
@@ -103,6 +103,7 @@
 
   window.addEventListener('resize', updateAllRails);
   updateAllRails();
+  }
 
   // Featured homepage carousel
   var heroTrack = document.getElementById('bj-hero-track');
