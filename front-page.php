@@ -5,36 +5,19 @@ get_header();
 
 $now = current_time('Y-m-d');
 
-// Upcoming events
-$events = new WP_Query([
-    'post_type'      => 'event',
-    'post_status'    => 'publish',
-    'posts_per_page' => 4,
-    'meta_key'       => '_bjdc_event_start',
-    'meta_query'     => [[
-        'key'     => '_bjdc_event_start',
-        'value'   => $now,
-        'compare' => '>=',
-        'type'    => 'DATE',
-    ]],
-    'orderby'        => 'meta_value',
-    'order'          => 'ASC',
-    'no_found_rows'  => true,
-]);
-
-// Latest stories (standard WP posts)
+// 1. Latest Stories (1 lead + 3 supporting)
 $latest_stories = new WP_Query([
     'post_type'      => 'post',
     'post_status'    => 'publish',
-    'posts_per_page' => 6,
+    'posts_per_page' => 4,
     'no_found_rows'  => true,
 ]);
 
-// Active / upcoming offers
+// 2. Latest Offers (up to 4 active/upcoming)
 $offers = new WP_Query([
     'post_type'      => 'offer',
     'post_status'    => 'publish',
-    'posts_per_page' => 6,
+    'posts_per_page' => 4,
     'orderby'        => 'date',
     'order'          => 'DESC',
     'no_found_rows'  => true,
@@ -53,348 +36,224 @@ $offers = new WP_Query([
     ],
 ]);
 
-// Combined feed items (stories + upcoming events)
-$happening_items = [];
-if ($latest_stories->have_posts()) {
-    foreach ($latest_stories->posts as $story_post) {
-        $happening_items[] = [
-            'post' => $story_post,
-            'kind' => 'story',
-        ];
-    }
-}
-if ($events->have_posts()) {
-    $insert_pos = min(1, count($happening_items));
-    foreach ($events->posts as $event_post) {
-        array_splice($happening_items, $insert_pos, 0, [[
-            'post' => $event_post,
-            'kind' => 'event',
-        ]]);
-        $insert_pos++;
-    }
-}
-
-$featured_items = array_slice($happening_items, 0, 3);
-$feed_items     = array_slice($happening_items, 0, 6);
-
-// Commercial areas (existing taxonomy)
+// 3. Business Hubs (cached directory + taxonomies)
 $areas = get_terms([
     'taxonomy'   => 'commercial_area',
-    'hide_empty' => false,
+    'hide_empty' => true,
     'orderby'    => 'count',
     'order'      => 'DESC',
 ]);
 
-// Discover businesses (reuses existing cached helper)
-$business_ids = function_exists('bjdc_get_homepage_business_ids') ? bjdc_get_homepage_business_ids(8) : [];
-$businesses = new WP_Query($business_ids ? [
-    'post_type'      => 'business',
-    'post_status'    => 'publish',
-    'post__in'       => $business_ids,
-    'posts_per_page' => count($business_ids),
-    'orderby'        => 'post__in',
-    'no_found_rows'  => true,
-] : [
-    'post_type'     => 'business',
-    'post__in'      => [0],
-    'no_found_rows' => true,
+$categories = get_terms([
+    'taxonomy'   => 'business_category',
+    'hide_empty' => true,
+    'orderby'    => 'count',
+    'order'      => 'DESC',
 ]);
+
+$hub_businesses = function_exists('bjdc_get_homepage_hub_businesses') ? bjdc_get_homepage_hub_businesses(30) : [];
 ?>
 
-<!-- PAGE HEAD -->
-<section class="bj-hero">
-  <div class="container">
-    <div class="bj-hero__head">
-      <h1>Your Guide to Bukit Jelutong</h1>
-      <p class="bj-hero__lead">Stories, events, offers and places in Shah Alam U8.</p>
-    </div>
-  </div>
-</section>
+<div class="bj-dash">
+  <div class="container bj-dash__wrap">
 
-<!-- FEATURED CAROUSEL -->
-<?php if ($featured_items): ?>
-  <section class="bj-chapter bj-chapter--paper bj-chapter--compact" id="featured">
-    <div class="container">
-      <div class="bj-carousel" role="region" aria-roledescription="carousel" aria-label="Featured highlights">
-        <div class="bj-carousel__viewport">
-          <div class="bj-carousel__track" id="bj-hero-track" tabindex="0" role="group" aria-label="Featured slides">
-            <?php
-            $total_featured = count($featured_items);
-            foreach ($featured_items as $idx => $item):
-              $post_obj  = $item['post'];
-              $is_event  = ($item['kind'] === 'event');
-              $post_id   = $post_obj->ID;
-              $permalink = get_permalink($post_id);
-              $title     = get_the_title($post_id);
-              $has_thumb = has_post_thumbnail($post_id);
-              $event_start = $is_event ? get_post_meta($post_id, '_bjdc_event_start', true) : '';
-              $badge = $is_event && $event_start
-                  ? 'Event · ' . wp_date('d M', strtotime($event_start))
-                  : ($is_event ? 'Event' : 'Story');
-            ?>
-              <article class="bj-carousel__slide<?php echo $is_event ? ' bj-carousel__slide--event' : ''; ?>"
-                       role="group"
-                       aria-roledescription="slide"
-                       aria-label="<?php echo esc_attr(($idx + 1) . ' of ' . $total_featured); ?>">
-                <a class="bj-carousel__link" href="<?php echo esc_url($permalink); ?>">
-                  <?php if ($has_thumb): ?>
-                    <?php echo get_the_post_thumbnail($post_id, 'large', ['class' => 'bj-carousel__img']); ?>
-                  <?php endif; ?>
-                  <div class="bj-carousel__scrim" aria-hidden="true"></div>
-                  <div class="bj-carousel__content">
-                    <span class="bj-carousel__badge"><?php echo esc_html($badge); ?></span>
-                    <h2><?php echo esc_html($title); ?></h2>
-                  </div>
-                </a>
-              </article>
-            <?php endforeach; ?>
+    <!-- 1. LATEST STORIES -->
+    <?php if ($latest_stories->have_posts()):
+      $story_posts  = $latest_stories->posts;
+      $lead_story   = $story_posts[0];
+      $other_stories = array_slice($story_posts, 1);
+      $lead_cats    = get_the_category($lead_story->ID);
+      $lead_cat     = $lead_cats ? $lead_cats[0]->name : 'Story';
+      $lead_excerpt = has_excerpt($lead_story->ID)
+          ? get_the_excerpt($lead_story->ID)
+          : wp_trim_words(wp_strip_all_tags($lead_story->post_content), 20);
+    ?>
+      <section class="bj-dash-section" aria-labelledby="h-stories">
+        <div class="bj-dash-head">
+          <div>
+            <h1 id="h-stories">Latest Stories</h1>
+            <p class="bj-dash-sub">What&rsquo;s new around Bukit Jelutong</p>
           </div>
-
-          <?php if ($total_featured > 1): ?>
-            <button type="button" class="bj-carousel__btn bj-carousel__btn--prev" data-carousel-dir="-1" aria-label="Previous highlight">&lsaquo;</button>
-            <button type="button" class="bj-carousel__btn bj-carousel__btn--next" data-carousel-dir="1" aria-label="Next highlight">&rsaquo;</button>
-          <?php endif; ?>
+          <a class="bj-dash-link" href="<?php echo esc_url(home_url('/stories/')); ?>">All stories &rarr;</a>
         </div>
 
-        <?php if ($total_featured > 1): ?>
-          <div class="bj-carousel__markers" id="bj-hero-markers" role="group" aria-label="Choose a highlight">
-            <?php foreach ($featured_items as $idx => $item): ?>
-              <button type="button"
-                      class="bj-carousel__marker"
-                      data-slide="<?php echo esc_attr($idx); ?>"
-                      aria-current="<?php echo $idx === 0 ? 'true' : 'false'; ?>"
-                      aria-label="<?php echo esc_attr('Highlight ' . ($idx + 1)); ?>"></button>
-            <?php endforeach; ?>
-          </div>
-          <p id="bj-hero-status" class="screen-reader-text" role="status" aria-live="polite"></p>
-        <?php endif; ?>
-      </div>
-    </div>
-  </section>
-<?php endif; ?>
-
-<!-- LATEST IN BUKIT JELUTONG -->
-<?php if ($feed_items): ?>
-  <section class="bj-chapter bj-chapter--paper" id="whats-happening">
-    <div class="container">
-      <div class="bj-chapter-head">
-        <h2>Latest in Bukit Jelutong</h2>
-        <a href="<?php echo esc_url(home_url('/stories/')); ?>" class="bj-view-all">View all &rarr;</a>
-      </div>
-
-      <div class="bj-feed-grid">
-        <?php foreach ($feed_items as $item):
-          $post_obj    = $item['post'];
-          $is_event    = ($item['kind'] === 'event');
-          $post_id     = $post_obj->ID;
-          $permalink   = get_permalink($post_id);
-          $title       = get_the_title($post_id);
-          $has_thumb   = has_post_thumbnail($post_id);
-          $event_start = $is_event ? get_post_meta($post_id, '_bjdc_event_start', true) : '';
-          $event_end   = $is_event ? get_post_meta($post_id, '_bjdc_event_end', true) : '';
-        ?>
-          <article class="bj-card bj-feed-card">
-            <a class="bj-card__media" href="<?php echo esc_url($permalink); ?>" aria-label="<?php echo esc_attr($title); ?>">
-              <?php if ($has_thumb): ?>
-                <?php echo get_the_post_thumbnail($post_id, 'medium_large'); ?>
-              <?php else: ?>
-                <span class="bj-card__placeholder<?php echo $is_event ? ' bj-card__placeholder--event' : ' bj-card__placeholder--story'; ?>" aria-hidden="true">
-                  <span class="bj-card__placeholder-tag"><?php echo esc_html($is_event ? 'Event' : 'Story'); ?></span>
-                </span>
+        <div class="bj-stories-bento">
+          <a class="bj-story-lead" href="<?php echo esc_url(get_permalink($lead_story->ID)); ?>">
+            <div class="bj-story-lead__media">
+              <?php if (has_post_thumbnail($lead_story->ID)): ?>
+                <?php echo get_the_post_thumbnail($lead_story->ID, 'large', ['loading' => 'eager', 'fetchpriority' => 'high']); ?>
               <?php endif; ?>
-            </a>
-            <div class="bj-card__body">
-              <div class="bj-card__meta-row">
-                <?php if ($is_event && $event_start):
-                  $start_date = wp_date('d M', strtotime($event_start));
-                  $end_date   = $event_end ? wp_date('d M', strtotime($event_end)) : '';
-                ?>
-                  <span class="pill pill--date"><?php echo esc_html($end_date && $end_date !== $start_date ? $start_date . ' – ' . $end_date : $start_date); ?></span>
-                <?php else: ?>
-                  <span class="bj-meta-label">Story</span>
-                  <span><?php echo esc_html(get_the_date('d M Y', $post_id)); ?></span>
+              <div class="bj-story-lead__scrim" aria-hidden="true"></div>
+              <div class="bj-story-lead__overlay">
+                <span class="bj-story-lead__tag"><?php echo esc_html($lead_cat . ' · ' . get_the_date('d M', $lead_story->ID)); ?></span>
+                <h2><?php echo esc_html(get_the_title($lead_story->ID)); ?></h2>
+              </div>
+            </div>
+            <div class="bj-story-lead__body">
+              <?php if ($lead_excerpt): ?>
+                <p><?php echo esc_html($lead_excerpt); ?></p>
+              <?php endif; ?>
+              <span class="bj-story-lead__cta">Read story &rarr;</span>
+            </div>
+          </a>
+
+          <?php if ($other_stories): ?>
+            <div class="bj-story-list">
+              <?php foreach ($other_stories as $idx => $sp):
+                $scats = get_the_category($sp->ID);
+                $scat  = $scats ? $scats[0]->name : 'Story';
+                $tone  = ['bj-tone--green', 'bj-tone--ochre', 'bj-tone--slate'][$idx % 3];
+              ?>
+                <a class="bj-story-row" href="<?php echo esc_url(get_permalink($sp->ID)); ?>">
+                  <div class="bj-story-row__thumb <?php echo esc_attr($tone); ?>">
+                    <?php if (has_post_thumbnail($sp->ID)): ?>
+                      <?php echo get_the_post_thumbnail($sp->ID, 'medium', ['loading' => 'lazy']); ?>
+                    <?php else: ?>
+                      <span><?php echo esc_html($scat); ?></span>
+                    <?php endif; ?>
+                  </div>
+                  <div class="bj-story-row__body">
+                    <span class="bj-story-row__meta"><?php echo esc_html($scat . ' · ' . get_the_date('d M', $sp->ID)); ?></span>
+                    <h3><?php echo esc_html(get_the_title($sp->ID)); ?></h3>
+                  </div>
+                </a>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+        </div>
+      </section>
+    <?php endif; ?>
+
+    <!-- 2. LATEST OFFERS -->
+    <?php if ($offers->have_posts()):
+      $offer_business_ids = array_values(array_unique(array_filter(array_map(
+          static fn($post) => absint(get_post_meta($post->ID, '_bjdc_offer_business', true)),
+          $offers->posts
+      ))));
+      if ($offer_business_ids) {
+          _prime_post_caches($offer_business_ids, false, false);
+      }
+    ?>
+      <section class="bj-dash-section" aria-labelledby="h-offers">
+        <div class="bj-dash-head">
+          <div>
+            <h2 id="h-offers">Latest Offers</h2>
+            <p class="bj-dash-sub">Neighbourhood deals from local shops in U8</p>
+          </div>
+          <a class="bj-dash-link" href="<?php echo esc_url(home_url('/offer/')); ?>">All offers &rarr;</a>
+        </div>
+
+        <div class="bj-offers-grid">
+          <?php while ($offers->have_posts()): $offers->the_post();
+            $offer_business = function_exists('bjdc_get_offer_business') ? bjdc_get_offer_business(get_the_ID()) : null;
+            $status         = function_exists('bjdc_offer_status') ? bjdc_offer_status(get_the_ID()) : ['label' => 'Active', 'class' => 'pill--active'];
+            $offer_end      = get_post_meta(get_the_ID(), '_bjdc_offer_end', true);
+            $is_ending      = ($status['class'] === 'pill--ending');
+            $area_label     = '';
+            if ($offer_business) {
+                $biz_areas = get_the_terms($offer_business->ID, 'commercial_area');
+                if ($biz_areas && !is_wp_error($biz_areas)) {
+                    $area_label = $biz_areas[0]->name;
+                }
+            }
+          ?>
+            <a class="bj-offer-card" href="<?php the_permalink(); ?>">
+              <div class="bj-offer-card__top<?php echo $is_ending ? ' is-ending' : ''; ?>">
+                <span class="bj-offer-card__status"><?php echo esc_html(strtoupper($status['label'])); ?></span>
+                <?php if ($offer_end): ?>
+                  <span class="bj-offer-card__date">Until <?php echo esc_html(wp_date('d M', strtotime($offer_end))); ?></span>
                 <?php endif; ?>
               </div>
-              <h3><a href="<?php echo esc_url($permalink); ?>"><?php echo esc_html($title); ?></a></h3>
+              <div class="bj-offer-card__body">
+                <h3><?php the_title(); ?></h3>
+                <?php if ($offer_business): ?>
+                  <p class="bj-offer-card__biz">
+                    <?php echo esc_html(get_the_title($offer_business)); ?>
+                    <?php if ($area_label): ?> &middot; <?php echo esc_html($area_label); ?><?php endif; ?>
+                  </p>
+                <?php endif; ?>
+                <span class="bj-offer-card__cta">See offer &rarr;</span>
+              </div>
+            </a>
+          <?php endwhile; wp_reset_postdata(); ?>
+        </div>
+      </section>
+    <?php endif; ?>
+
+    <!-- 3. BUSINESS HUBS -->
+    <section class="bj-hubs-panel" aria-labelledby="h-hubs">
+      <div class="bj-dash-head">
+        <div>
+          <h2 id="h-hubs">Business Hubs</h2>
+          <p class="bj-dash-sub" id="bj-hub-subtitle">Find shops, clinics, dining and daily services near you</p>
+        </div>
+        <span class="bj-hub-count" id="bj-hub-count">
+          <?php echo esc_html(sprintf(_n('%d place', '%d places', count($hub_businesses), 'bjdc'), count($hub_businesses))); ?>
+        </span>
+      </div>
+
+      <div class="bj-hub-search">
+        <label class="screen-reader-text" for="bj-hub-search-input">Search places in Bukit Jelutong</label>
+        <input id="bj-hub-search-input" type="search" placeholder="Search by shop name, clinic, food, or area..." autocomplete="off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+
+      <?php if (!is_wp_error($areas) && $areas): ?>
+        <div class="bj-hub-tabs" id="bj-hub-tabs" role="tablist" aria-label="Commercial areas">
+          <button type="button" class="bj-hub-tab is-active" data-hub="all" aria-selected="true">All of U8</button>
+          <?php foreach ($areas as $term): ?>
+            <button type="button"
+                    class="bj-hub-tab"
+                    data-hub="<?php echo esc_attr($term->slug); ?>"
+                    data-note="<?php echo esc_attr($term->name . ' — ' . sprintf(_n('%d listed place', '%d listed places', (int) $term->count, 'bjdc'), (int) $term->count)); ?>"
+                    aria-selected="false">
+              <?php echo esc_html($term->name); ?>
+            </button>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
+
+      <?php if (!is_wp_error($categories) && $categories): ?>
+        <div class="bj-hub-cats" id="bj-hub-cats" role="group" aria-label="Filter by category">
+          <button type="button" class="bj-hub-cat is-active" data-cat="all" aria-pressed="true">All Places</button>
+          <?php foreach (array_slice($categories, 0, 8) as $cat): ?>
+            <button type="button" class="bj-hub-cat" data-cat="<?php echo esc_attr($cat->slug); ?>" aria-pressed="false">
+              <?php echo esc_html($cat->name); ?>
+            </button>
+          <?php endforeach; ?>
+        </div>
+      <?php endif; ?>
+
+      <div class="bj-hub-grid" id="bj-hub-grid">
+        <?php foreach ($hub_businesses as $biz): ?>
+          <a class="bj-hub-card"
+             href="<?php echo esc_url($biz['url']); ?>"
+             data-hub="<?php echo esc_attr($biz['hub_slugs']); ?>"
+             data-cat="<?php echo esc_attr($biz['cat_slugs']); ?>"
+             data-search="<?php echo esc_attr(strtolower($biz['title'] . ' ' . $biz['cat_name'] . ' ' . $biz['hub_name'])); ?>">
+            <div class="bj-hub-card__top">
+              <span class="bj-hub-card__cat"><?php echo esc_html($biz['cat_name']); ?></span>
+              <?php if ($biz['hub_name']): ?>
+                <span class="bj-hub-card__area"><?php echo esc_html($biz['hub_name']); ?></span>
+              <?php endif; ?>
             </div>
-          </article>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-<?php endif; ?>
-
-<!-- BROWSE BY AREA -->
-<?php if (!is_wp_error($areas) && $areas):
-  $top_areas  = array_slice($areas, 0, 4);
-  $more_areas = array_slice($areas, 4);
-?>
-  <section class="bj-chapter bj-chapter--grouped" id="areas">
-    <div class="container">
-      <div class="bj-chapter-head">
-        <h2>Browse by area</h2>
-        <a href="<?php echo esc_url(home_url('/business/')); ?>" class="bj-view-all">All <?php echo esc_html(count($areas)); ?> areas &rarr;</a>
-      </div>
-
-      <div class="bj-area-grid">
-        <?php foreach ($top_areas as $term): ?>
-          <a class="bj-area-tile" href="<?php echo esc_url(get_term_link($term)); ?>">
-            <strong><?php echo esc_html($term->name); ?></strong>
-            <span><?php echo esc_html(sprintf(_n('%d place', '%d places', (int) $term->count, 'bjdc'), (int) $term->count)); ?> &rarr;</span>
+            <h3><?php echo esc_html($biz['title']); ?></h3>
+            <?php if ($biz['hours']): ?>
+              <p class="bj-hub-card__hours"><?php echo esc_html($biz['hours']); ?></p>
+            <?php endif; ?>
           </a>
         <?php endforeach; ?>
       </div>
 
-      <?php if ($more_areas): ?>
-        <p class="bj-area-more">
-          More:
-          <?php
-          $links = [];
-          foreach ($more_areas as $term) {
-              $links[] = '<a href="' . esc_url(get_term_link($term)) . '">' . esc_html($term->name) . '</a>';
-          }
-          echo implode(' &middot; ', $links); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-          ?>
-        </p>
-      <?php endif; ?>
-    </div>
-  </section>
-<?php endif; ?>
+      <p class="bj-hub-empty" id="bj-hub-empty" hidden>No places match that filter. Try another area or category.</p>
 
-<!-- LOCAL OFFERS -->
-<?php if ($offers->have_posts()):
-  $offer_business_ids = array_values(array_unique(array_filter(array_map(
-      static fn($post) => absint(get_post_meta($post->ID, '_bjdc_offer_business', true)),
-      $offers->posts
-  ))));
-  if ($offer_business_ids) {
-      _prime_post_caches($offer_business_ids, false, false);
-  }
-?>
-  <section class="bj-chapter bj-chapter--paper" id="local-offers">
-    <div class="container">
-      <div class="bj-chapter-head">
-        <h2>Local offers</h2>
-        <div class="bj-chapter-actions">
-          <div class="bj-rail-controls" data-rail-controls="rail-offers">
-            <button type="button" class="bj-rail-btn" data-dir="-1" aria-label="Scroll left">&lsaquo;</button>
-            <button type="button" class="bj-rail-btn" data-dir="1" aria-label="Scroll right">&rsaquo;</button>
-          </div>
-          <a href="<?php echo esc_url(home_url('/offer/')); ?>" class="bj-view-all">View all &rarr;</a>
-        </div>
+      <div class="bj-hub-foot">
+        <a class="bj-dash-link" href="<?php echo esc_url(home_url('/business/')); ?>">Browse full directory &rarr;</a>
+        <a class="bj-dash-link" href="<?php echo esc_url(home_url('/submit-business/')); ?>">List your business &rarr;</a>
       </div>
+    </section>
 
-      <div class="bj-rail-wrap">
-        <div class="bj-rail" id="rail-offers" tabindex="0" aria-label="Local offers in Bukit Jelutong">
-          <?php while ($offers->have_posts()): $offers->the_post();
-            $offer_business = function_exists('bjdc_get_offer_business') ? bjdc_get_offer_business(get_the_ID()) : null;
-            $status = function_exists('bjdc_offer_status') ? bjdc_offer_status(get_the_ID()) : ['label' => 'Active', 'class' => 'pill--active'];
-            $offer_end = get_post_meta(get_the_ID(), '_bjdc_offer_end', true);
-          ?>
-            <article class="bj-card">
-              <a class="bj-card__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
-                <?php if (has_post_thumbnail()): ?>
-                  <?php the_post_thumbnail('medium_large'); ?>
-                <?php else: ?>
-                  <span class="bj-card__placeholder bj-card__placeholder--offer" aria-hidden="true">
-                    <span class="bj-card__placeholder-tag">Offer</span>
-                  </span>
-                <?php endif; ?>
-              </a>
-              <div class="bj-card__body">
-                <div class="bj-card__meta-row">
-                  <span class="pill <?php echo esc_attr($status['class']); ?>"><span class="pill-dot" aria-hidden="true"></span><?php echo esc_html($status['label']); ?></span>
-                  <?php if ($offer_end): ?>
-                    <span>Ends <?php echo esc_html(wp_date('d M', strtotime($offer_end))); ?></span>
-                  <?php endif; ?>
-                </div>
-                <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-                <?php if ($offer_business): ?>
-                  <p class="bj-card__submeta"><?php echo esc_html(get_the_title($offer_business)); ?></p>
-                <?php endif; ?>
-              </div>
-            </article>
-          <?php endwhile; wp_reset_postdata(); ?>
-        </div>
-        <div class="bj-rail-bar">
-          <div class="bj-rail-track"><div class="bj-rail-thumb" data-thumb-for="rail-offers"></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-<?php endif; ?>
-
-<!-- LOCAL BUSINESSES -->
-<?php if ($businesses->have_posts()): ?>
-  <section class="bj-chapter bj-chapter--white" id="discover">
-    <div class="container">
-      <div class="bj-chapter-head">
-        <h2>Local businesses</h2>
-        <div class="bj-chapter-actions">
-          <div class="bj-rail-controls" data-rail-controls="rail-businesses">
-            <button type="button" class="bj-rail-btn" data-dir="-1" aria-label="Scroll left">&lsaquo;</button>
-            <button type="button" class="bj-rail-btn" data-dir="1" aria-label="Scroll right">&rsaquo;</button>
-          </div>
-          <a href="<?php echo esc_url(home_url('/business/')); ?>" class="bj-view-all">Browse all &rarr;</a>
-        </div>
-      </div>
-
-      <div class="bj-rail-wrap">
-        <div class="bj-rail" id="rail-businesses" tabindex="0" aria-label="Discover businesses in Bukit Jelutong">
-          <?php while ($businesses->have_posts()): $businesses->the_post();
-            $cat_terms = get_the_terms(get_the_ID(), 'business_category');
-            $area_terms = get_the_terms(get_the_ID(), 'commercial_area');
-            $cat_label = ($cat_terms && !is_wp_error($cat_terms)) ? $cat_terms[0]->name : 'Business';
-            $area_label = ($area_terms && !is_wp_error($area_terms)) ? $area_terms[0]->name : '';
-          ?>
-            <article class="bj-card">
-              <a class="bj-card__media" href="<?php the_permalink(); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
-                <?php if (has_post_thumbnail()): ?>
-                  <?php the_post_thumbnail('medium_large'); ?>
-                <?php else: ?>
-                  <span class="bj-card__placeholder bj-card__placeholder--biz" aria-hidden="true">
-                    <span class="bj-card__placeholder-tag"><?php echo esc_html($cat_label); ?></span>
-                  </span>
-                <?php endif; ?>
-              </a>
-              <div class="bj-card__body">
-                <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-                <div class="bj-card__meta-row">
-                  <span><?php echo esc_html($cat_label); ?></span>
-                  <?php if ($area_label): ?>
-                    <span aria-hidden="true">&middot;</span>
-                    <span><?php echo esc_html($area_label); ?></span>
-                  <?php endif; ?>
-                </div>
-              </div>
-            </article>
-          <?php endwhile; wp_reset_postdata(); ?>
-        </div>
-        <div class="bj-rail-bar">
-          <div class="bj-rail-track"><div class="bj-rail-thumb" data-thumb-for="rail-businesses"></div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-<?php endif; ?>
-
-<!-- COMMUNITY & SUBMIT -->
-<section class="bj-chapter bj-chapter--notice bj-chapter--last" id="community">
-  <div class="container">
-    <div class="bj-cta-grid">
-      <div class="bj-cta-card">
-        <h2>Community noticeboard</h2>
-        <p>Share a residents' notice or local event in U8.</p>
-        <a class="button bj-cta-btn--dark" href="<?php echo esc_url(home_url('/contribute/')); ?>">Post a note &rarr;</a>
-      </div>
-
-      <div class="bj-cta-card">
-        <h2>List your business</h2>
-        <p>Add your opening hours, location and offers.</p>
-        <a class="button" href="<?php echo esc_url(home_url('/submit-business/')); ?>">Submit a business &rarr;</a>
-      </div>
-    </div>
   </div>
-</section>
+</div>
 
 <?php get_footer(); ?>

@@ -163,5 +163,82 @@
       }, 90);
     }, { passive: true });
   }
+
+  // Business Hubs client-side filtering
+  var hubGrid = document.getElementById('bj-hub-grid');
+  if (hubGrid) {
+    var hubCards = Array.prototype.slice.call(hubGrid.querySelectorAll('.bj-hub-card'));
+    var hubTabs = Array.prototype.slice.call(document.querySelectorAll('#bj-hub-tabs .bj-hub-tab'));
+    var catBtns = Array.prototype.slice.call(document.querySelectorAll('#bj-hub-cats .bj-hub-cat'));
+    var hubSearch = document.getElementById('bj-hub-search-input');
+    var hubCount = document.getElementById('bj-hub-count');
+    var hubSubtitle = document.getElementById('bj-hub-subtitle');
+    var hubEmpty = document.getElementById('bj-hub-empty');
+    var defaultSubtitle = hubSubtitle ? hubSubtitle.textContent : '';
+
+    var activeHub = 'all';
+    var activeCat = 'all';
+    var searchTerm = '';
+
+    function filterHubs() {
+      var visible = 0;
+      hubCards.forEach(function (card) {
+        var hubs = (card.getAttribute('data-hub') || '').split(' ');
+        var cats = (card.getAttribute('data-cat') || '').split(' ');
+        var text = card.getAttribute('data-search') || '';
+
+        var matchHub = activeHub === 'all' || hubs.indexOf(activeHub) !== -1;
+        var matchCat = activeCat === 'all' || cats.indexOf(activeCat) !== -1;
+        var matchSearch = !searchTerm || text.indexOf(searchTerm) !== -1;
+
+        var show = matchHub && matchCat && matchSearch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+
+      if (hubCount) {
+        hubCount.textContent = visible + (visible === 1 ? ' place' : ' places');
+      }
+      if (hubEmpty) {
+        hubEmpty.hidden = visible > 0;
+      }
+    }
+
+    hubTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activeHub = tab.getAttribute('data-hub') || 'all';
+        hubTabs.forEach(function (t) {
+          var isSelected = t === tab;
+          t.classList.toggle('is-active', isSelected);
+          t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+        if (hubSubtitle) {
+          var note = tab.getAttribute('data-note');
+          hubSubtitle.textContent = (activeHub === 'all' || !note) ? defaultSubtitle : note;
+        }
+        filterHubs();
+      });
+    });
+
+    catBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeCat = btn.getAttribute('data-cat') || 'all';
+        catBtns.forEach(function (b) {
+          var isPressed = b === btn;
+          b.classList.toggle('is-active', isPressed);
+          b.setAttribute('aria-pressed', isPressed ? 'true' : 'false');
+        });
+        filterHubs();
+      });
+    });
+
+    if (hubSearch) {
+      hubSearch.addEventListener('input', function (e) {
+        searchTerm = (e.target.value || '').trim().toLowerCase();
+        filterHubs();
+      });
+    }
+  }
 })();
+
 

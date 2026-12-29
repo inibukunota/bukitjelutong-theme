@@ -294,22 +294,14 @@ Do not create separate visual card systems for every content type unless the con
 
 ## 10. Homepage
 
-The homepage follows a clean **Modern Neighbourhood Portal** structure without numbered chapter eyebrows:
+The homepage uses a warm, multi-age **Neighbourhood Dashboard** layout on `#faf8f5` with `#1f5c3e` forest-green accents and three focused sections:
 
 ```text
-Page Head (H1 "Your Guide to Bukit Jelutong" + concise lead)
+1. Latest Stories (.bj-stories-bento · 1 lead visual story + 3 supporting story rows)
   ↓
-Featured Carousel (.bj-carousel · up to 3 featured stories/events)
+2. Latest Offers (.bj-offers-grid · 4-col desktop / horizontal scroll-snap rail on mobile)
   ↓
-Latest in Bukit Jelutong (.bj-feed-grid · 3-col desktop → 1+3 mobile rhythm)
-  ↓
-Browse by area (.bj-area-grid · 4-col desktop / 2-col mobile commercial area tiles + links)
-  ↓
-Local offers (grouped/paper .bj-rail · horizontal rail of active/upcoming offers)
-  ↓
-Local businesses (white .bj-rail · horizontal rail of directory businesses)
-  ↓
-Community & Submit (.bj-cta-grid on #f4efe4 · Post a note & Submit a business CTAs)
+3. Business Hubs (.bj-hubs-panel · instant client-side search, commercial area tabs, category pills, and 3-col / 1-col directory cards)
 ```
 
 ### Header & navigation
@@ -323,24 +315,26 @@ Primary navigation is intentionally simple:
 
 Search sits as a secondary toggle button in the header (`site-search-toggle`) opening an expandable search drawer (`site-search-drawer`). On mobile (`760px` and below), the bottom tab bar (`hig-tabbar`) mirrors Home, Explore, Community, Businesses and Guides.
 
-### Featured carousel (`.bj-carousel`)
+### Latest Stories (`.bj-stories-bento`)
 
-Displays up to three recent stories or upcoming events in a full-width native scroll-snap track (`x mandatory`, `overscroll-behavior-x: contain`) with desktop prev/next buttons, slide markers, and a polite live status region powered by `assets/portal.js`.
+Displays the 4 most recent WordPress posts (`Stories`):
 
-### Latest in Bukit Jelutong (`.bj-feed-grid`)
+- Left column (desktop): Lead visual card (`16:10` image with dark gradient scrim, category/date pill, H2 title, excerpt, and `Read story →` action).
+- Right column (desktop): 3 compact horizontal story rows with `108×76` thumbnails.
+- Mobile (`≤ 760px`): Stacks into 1 column.
 
-Displays up to six combined stories and upcoming events:
+### Latest Offers (`.bj-offers-grid`)
 
-- Desktop: three-column `bj-card` grid (`3:2` thumbnails).
-- Mobile (`≤ 760px`): `1+3` rhythm — first card is a full-width `3:2` card, followed by compact horizontal thumbnail rows (`1fr 112px`).
+Displays up to 4 active or upcoming `offer` posts with status header bands (`#eef6f1` active / `#fef3e6` ending soon), offer title, business & commercial area, and validity date. Uses a 4-column grid on desktop, 2-column grid on tablet (`≤ 900px`), and a horizontal scroll-snap rail (`82vw` cards) on mobile (`≤ 760px`).
 
-### Browse by area (`.bj-area-grid`)
+### Business Hubs (`.bj-hubs-panel`)
 
-Displays the top four `commercial_area` terms as clean white tiles with place counts (`4` columns on desktop, `2` columns on mobile), with text links below for the remaining areas.
+Cached via transient (`bjdc_get_homepage_hub_businesses`, 30-minute TTL, flushed on business save/delete) and filtered instantaneously in `assets/portal.js` without AJAX round-trips:
 
-### Horizontal content rails (`.bj-rail`)
-
-Local offers and Local businesses use `.bj-rail` for horizontal browsing on both desktop and mobile (with scroll-snap `x proximity`, desktop prev/next buttons, drag-to-scroll and a live progress bar powered by `assets/portal.js`).
+- Search input (`48px` height, `16px` text).
+- Commercial Area tabs (`44px` touch height): `All of U8` + active `commercial_area` terms.
+- Business Category pills (`40px` touch height).
+- 3-column desktop / 2-column tablet / 1-column mobile cards showing Category, Commercial Area, Business Name, and Opening Hours (`_bjdc_opening_hours`).
 
 ### Homepage sections
 

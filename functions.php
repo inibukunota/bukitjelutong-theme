@@ -222,9 +222,60 @@ function bjdc_get_homepage_business_ids($count = 6) {
     return array_slice($ids, 0, $count);
 }
 
+function bjdc_get_homepage_hub_businesses($limit = 30) {
+    $limit = max(1, (int) $limit);
+    $cache_key = 'bjdc_home_hub_businesses';
+    $cached = get_transient($cache_key);
+
+    if (is_array($cached)) {
+        return array_slice($cached, 0, $limit);
+    }
+
+    $posts = get_posts([
+        'post_type'      => 'business',
+        'post_status'    => 'publish',
+        'posts_per_page' => $limit,
+        'orderby'        => 'title',
+        'order'          => 'ASC',
+        'no_found_rows'  => true,
+    ]);
+
+    if ($posts) {
+        $ids = wp_list_pluck($posts, 'ID');
+        update_object_term_cache($ids, 'business');
+        update_meta_cache('post', $ids);
+    }
+
+    $items = [];
+    foreach ($posts as $biz) {
+        $areas = get_the_terms($biz->ID, 'commercial_area');
+        $cats  = get_the_terms($biz->ID, 'business_category');
+        $area_slugs = ($areas && !is_wp_error($areas)) ? wp_list_pluck($areas, 'slug') : [];
+        $cat_slugs  = ($cats && !is_wp_error($cats)) ? wp_list_pluck($cats, 'slug') : [];
+        $area_name  = ($areas && !is_wp_error($areas)) ? $areas[0]->name : '';
+        $cat_name   = ($cats && !is_wp_error($cats)) ? $cats[0]->name : 'Business';
+        $hours      = trim((string) get_post_meta($biz->ID, '_bjdc_opening_hours', true));
+
+        $items[] = [
+            'id'         => $biz->ID,
+            'title'      => get_the_title($biz->ID),
+            'url'        => get_permalink($biz->ID),
+            'hub_slugs'  => implode(' ', $area_slugs),
+            'hub_name'   => $area_name,
+            'cat_slugs'  => implode(' ', $cat_slugs),
+            'cat_name'   => $cat_name,
+            'hours'      => $hours,
+        ];
+    }
+
+    set_transient($cache_key, $items, 30 * MINUTE_IN_SECONDS);
+    return $items;
+}
+
 function bjdc_flush_homepage_business_cache($post_id) {
     if (get_post_type($post_id) === 'business') {
         delete_transient('bjdc_home_business_ids');
+        delete_transient('bjdc_home_hub_businesses');
     }
 }
 add_action('save_post_business', 'bjdc_flush_homepage_business_cache');
