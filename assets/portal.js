@@ -103,4 +103,65 @@
 
   window.addEventListener('resize', updateAllRails);
   updateAllRails();
+
+  // Featured homepage carousel
+  var heroTrack = document.getElementById('bj-hero-track');
+  if (heroTrack && heroTrack.children.length > 1) {
+    var slides = Array.prototype.slice.call(heroTrack.children);
+    var markers = Array.prototype.slice.call(document.querySelectorAll('#bj-hero-markers [data-slide]'));
+    var statusEl = document.getElementById('bj-hero-status');
+    var currentSlide = 0;
+
+    function syncMarkers(idx, announce) {
+      currentSlide = idx;
+      markers.forEach(function (m, i) {
+        m.setAttribute('aria-current', i === idx ? 'true' : 'false');
+      });
+      if (announce && statusEl) {
+        statusEl.textContent = 'Showing highlight ' + (idx + 1) + ' of ' + slides.length;
+      }
+    }
+
+    function goToSlide(idx) {
+      var targetIdx = (idx + slides.length) % slides.length;
+      var target = slides[targetIdx];
+      if (!target) return;
+      heroTrack.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+      syncMarkers(targetIdx, true);
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-carousel-dir]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var dir = Number(btn.getAttribute('data-carousel-dir')) || 1;
+        goToSlide(currentSlide + dir);
+      });
+    });
+
+    markers.forEach(function (m) {
+      m.addEventListener('click', function () {
+        goToSlide(Number(m.getAttribute('data-slide')) || 0);
+      });
+    });
+
+    var scrollTimer;
+    heroTrack.addEventListener('scroll', function () {
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(function () {
+        var trackLeft = heroTrack.scrollLeft;
+        var closest = 0;
+        var minDist = Infinity;
+        slides.forEach(function (slide, i) {
+          var dist = Math.abs(slide.offsetLeft - trackLeft);
+          if (dist < minDist) {
+            minDist = dist;
+            closest = i;
+          }
+        });
+        if (closest !== currentSlide) {
+          syncMarkers(closest, true);
+        }
+      }, 90);
+    }, { passive: true });
+  }
 })();
+

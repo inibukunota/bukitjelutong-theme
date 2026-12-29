@@ -294,20 +294,22 @@ Do not create separate visual card systems for every content type unless the con
 
 ## 10. Homepage
 
-The homepage follows a **Modern Neighbourhood Portal** chapter structure:
+The homepage follows a clean **Modern Neighbourhood Portal** structure without numbered chapter eyebrows:
 
 ```text
-Hero (Your Guide to Bukit Jelutong + On the board today + What are you looking for?)
+Page Head (H1 "Your Guide to Bukit Jelutong" + concise lead)
   ↓
-01 / What's Happening  (warm paper #faf9f6 · featured story + events & stories rail)
+Featured Carousel (.bj-carousel · up to 3 featured stories/events)
   ↓
-02 / Local Offers      (grouped #f2f2f0 · horizontal rail of active/upcoming offers)
+Latest in Bukit Jelutong (.bj-feed-grid · 3-col desktop → 1+3 mobile rhythm)
   ↓
-03 / From the Community (noticeboard #f4efe4 · community notes or contribution invite)
+Browse by area (.bj-area-grid · 4-col desktop / 2-col mobile commercial area tiles + links)
   ↓
-04 / Discover Bukit Jelutong (white #ffffff · commercial area strip + business rail)
+Local offers (grouped/paper .bj-rail · horizontal rail of active/upcoming offers)
   ↓
-05 / Useful Bukit Jelutong (grouped #f2f2f0 · evergreen guides & local reference rail)
+Local businesses (white .bj-rail · horizontal rail of directory businesses)
+  ↓
+Community & Submit (.bj-cta-grid on #f4efe4 · Post a note & Submit a business CTAs)
 ```
 
 ### Header & navigation
@@ -321,25 +323,24 @@ Primary navigation is intentionally simple:
 
 Search sits as a secondary toggle button in the header (`site-search-toggle`) opening an expandable search drawer (`site-search-drawer`). On mobile (`760px` and below), the bottom tab bar (`hig-tabbar`) mirrors Home, Explore, Community, Businesses and Guides.
 
-### Chapter separators
+### Featured carousel (`.bj-carousel`)
 
-Major homepage chapters use `.bj-chapter` with alternating flat surface bands and `.bj-chapter-head` separators containing:
+Displays up to three recent stories or upcoming events in a full-width native scroll-snap track (`x mandatory`, `overscroll-behavior-x: contain`) with desktop prev/next buttons, slide markers, and a polite live status region powered by `assets/portal.js`.
 
-- Tabular chapter number (`01`–`05`) and uppercase label (`bj-chapter-id`)
-- H2 heading and concise subtitle
-- Right-aligned desktop rail controls (`bj-rail-controls`) and `View all →` action link
+### Latest in Bukit Jelutong (`.bj-feed-grid`)
 
-### Hero
+Displays up to six combined stories and upcoming events:
 
-The hero uses a compact two-column editorial layout on desktop (single-column on mobile):
+- Desktop: three-column `bj-card` grid (`3:2` thumbnails).
+- Mobile (`≤ 760px`): `1+3` rhythm — first card is a full-width `3:2` card, followed by compact horizontal thumbnail rows (`1fr 112px`).
 
-- Kicker + H1 ("Your Guide to Bukit Jelutong") + concise lead copy
-- Compact *"On the board today"* list dynamically showing the latest story, event and active offer count
-- *"What are you looking for?"* category chip row mapping real `business_category` taxonomy slugs
+### Browse by area (`.bj-area-grid`)
+
+Displays the top four `commercial_area` terms as clean white tiles with place counts (`4` columns on desktop, `2` columns on mobile), with text links below for the remaining areas.
 
 ### Horizontal content rails (`.bj-rail`)
 
-All five homepage chapters use `.bj-rail` for horizontal browsing on **both desktop and mobile** (with scroll-snap `x proximity`, peeking next card on the right edge, desktop prev/next buttons, drag-to-scroll and a live progress bar powered by `assets/portal.js`). Cards on the homepage use restrained editorial styling (`8px` radius, `1px` hairline borders, subtle alternating chapter backgrounds).
+Local offers and Local businesses use `.bj-rail` for horizontal browsing on both desktop and mobile (with scroll-snap `x proximity`, desktop prev/next buttons, drag-to-scroll and a live progress bar powered by `assets/portal.js`).
 
 ### Homepage sections
 
