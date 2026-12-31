@@ -55,11 +55,6 @@ $categories = get_terms([
 <div class="bj-dash">
   <div class="container bj-dash__wrap">
 
-    <header class="bj-home-header">
-      <h1><?php bloginfo('name'); ?></h1>
-      <p>Local offers, stories, and businesses around Bukit Jelutong (U8), Shah Alam.</p>
-    </header>
-
     <!-- 1. LATEST OFFER -->
     <?php if ($offers->have_posts()):
       $offer_business_ids = array_values(array_unique(array_filter(array_map(

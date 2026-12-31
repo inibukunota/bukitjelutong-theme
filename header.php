@@ -24,7 +24,11 @@
 <header class="site-header">
   <div class="container site-header-inner">
     <a class="site-title" href="<?php echo esc_url(home_url('/')); ?>">
-      <span class="site-title__name"><?php bloginfo('name'); ?></span>
+      <?php if (is_front_page()): ?>
+        <h1 class="site-title__name"><?php bloginfo('name'); ?></h1>
+      <?php else: ?>
+        <span class="site-title__name"><?php bloginfo('name'); ?></span>
+      <?php endif; ?>
       <span class="site-title__tag"><?php echo esc_html(get_theme_mod('bjdc_tagline', 'Bukit Jelutong local guide')); ?></span>
     </a>
     <div class="site-header__actions">
