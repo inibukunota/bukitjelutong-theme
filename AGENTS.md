@@ -16,6 +16,17 @@ Do not introduce or use `/blog/` as a content destination. The legacy `/blog/` r
 
 Do not introduce a new visual pattern when an existing pattern can satisfy the request.
 
+## Design system direction (Light Adaptation)
+
+The theme adapts selected **accessibility and clarity patterns** from `alphagov/govuk-frontend` **without** installing `govuk-frontend` as a CSS framework/build dependency and **without** copying UK government branding:
+
+- **Do not use** the GDS Transport typeface, GOV.UK crown/logotype, or government-service header/footer identity. Keep `Inter` + system fallbacks and Bukit Jelutong branding.
+- **Colour & focus tokens** live in `:root` of `style.css` (`--text: #0b0c0c`, `--muted: #484949`, `--accent: #0f7a52`, `--link: #005ea5`, `--background: #faf9f6`, `--focus: #ffdd00`, `--focus-ink: #0b0c0c`). Reuse these tokens instead of hardcoding new hex values in components.
+- **Accessibility patterns to preserve:** full-width yellow/ink `.skip-link`, yellow/ink `:focus-visible` highlight, `2px` dark ink input borders, underlined `.single-back-link` (`‹ Back to …`), `.inset-text` left-bordered callouts, Summary List rows inside `.details-panel`, and `>= 44px` touch targets.
+- **Typography scale (`16px` / `1rem` body base):** `H1 2rem`, `H2 1.625rem`, `H3 1.375rem`, `H4 1.25rem`, `H5 1.125rem`, `H6 1rem`. Keep semantic heading levels in order without skipping levels for visual size.
+- **Clean homepage heading structure:** `H1` Website name → `H2` Latest Offer → `H2` Latest Stories → `H2` Business Hubs.
+- **Mobile spacing & width rules (`<= 760px`):** `16px` horizontal gutter (`24px` desktop), edge-to-edge horizontal scrolling rails (`margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);`, `82vw` cards, `16px` gap), single-row scrollable area tabs inside `.bj-hubs-panel`, `16px` mobile panel padding, and `84×60` story row thumbnails.
+
 ## Implementation workflow
 
 For every UI or design change:

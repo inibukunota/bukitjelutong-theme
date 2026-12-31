@@ -14,6 +14,7 @@
     ?>
     <article class="business-profile">
       <header class="page-header">
+        <a class="single-back-link" href="<?php echo esc_url(home_url('/business/')); ?>">&lsaquo; Back to Businesses</a>
         <p class="eyebrow">Business</p>
         <h1><?php the_title(); ?></h1>
         <?php if ($cats || $areas): ?>

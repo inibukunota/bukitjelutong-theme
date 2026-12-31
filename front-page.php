@@ -57,74 +57,12 @@ $hub_businesses = function_exists('bjdc_get_homepage_hub_businesses') ? bjdc_get
 <div class="bj-dash">
   <div class="container bj-dash__wrap">
 
-    <!-- 1. LATEST STORIES -->
-    <?php if ($latest_stories->have_posts()):
-      $story_posts  = $latest_stories->posts;
-      $lead_story   = $story_posts[0];
-      $other_stories = array_slice($story_posts, 1);
-      $lead_cats    = get_the_category($lead_story->ID);
-      $lead_cat     = $lead_cats ? $lead_cats[0]->name : 'Story';
-      $lead_excerpt = has_excerpt($lead_story->ID)
-          ? get_the_excerpt($lead_story->ID)
-          : wp_trim_words(wp_strip_all_tags($lead_story->post_content), 20);
-    ?>
-      <section class="bj-dash-section" aria-labelledby="h-stories">
-        <div class="bj-dash-head">
-          <div>
-            <h1 id="h-stories">Latest Stories</h1>
-            <p class="bj-dash-sub">What&rsquo;s new around Bukit Jelutong</p>
-          </div>
-          <a class="bj-dash-link" href="<?php echo esc_url(home_url('/stories/')); ?>">All stories &rarr;</a>
-        </div>
+    <header class="bj-home-header">
+      <h1><?php bloginfo('name'); ?></h1>
+      <p>Local offers, stories, and businesses around Bukit Jelutong (U8), Shah Alam.</p>
+    </header>
 
-        <div class="bj-stories-bento">
-          <a class="bj-story-lead" href="<?php echo esc_url(get_permalink($lead_story->ID)); ?>">
-            <div class="bj-story-lead__media">
-              <?php if (has_post_thumbnail($lead_story->ID)): ?>
-                <?php echo get_the_post_thumbnail($lead_story->ID, 'large', ['loading' => 'eager', 'fetchpriority' => 'high']); ?>
-              <?php endif; ?>
-              <div class="bj-story-lead__scrim" aria-hidden="true"></div>
-              <div class="bj-story-lead__overlay">
-                <span class="bj-story-lead__tag"><?php echo esc_html($lead_cat . ' · ' . get_the_date('d M', $lead_story->ID)); ?></span>
-                <h2><?php echo esc_html(get_the_title($lead_story->ID)); ?></h2>
-              </div>
-            </div>
-            <div class="bj-story-lead__body">
-              <?php if ($lead_excerpt): ?>
-                <p><?php echo esc_html($lead_excerpt); ?></p>
-              <?php endif; ?>
-              <span class="bj-story-lead__cta">Read story &rarr;</span>
-            </div>
-          </a>
-
-          <?php if ($other_stories): ?>
-            <div class="bj-story-list">
-              <?php foreach ($other_stories as $idx => $sp):
-                $scats = get_the_category($sp->ID);
-                $scat  = $scats ? $scats[0]->name : 'Story';
-                $tone  = ['bj-tone--green', 'bj-tone--ochre', 'bj-tone--slate'][$idx % 3];
-              ?>
-                <a class="bj-story-row" href="<?php echo esc_url(get_permalink($sp->ID)); ?>">
-                  <div class="bj-story-row__thumb <?php echo esc_attr($tone); ?>">
-                    <?php if (has_post_thumbnail($sp->ID)): ?>
-                      <?php echo get_the_post_thumbnail($sp->ID, 'medium', ['loading' => 'lazy']); ?>
-                    <?php else: ?>
-                      <span><?php echo esc_html($scat); ?></span>
-                    <?php endif; ?>
-                  </div>
-                  <div class="bj-story-row__body">
-                    <span class="bj-story-row__meta"><?php echo esc_html($scat . ' · ' . get_the_date('d M', $sp->ID)); ?></span>
-                    <h3><?php echo esc_html(get_the_title($sp->ID)); ?></h3>
-                  </div>
-                </a>
-              <?php endforeach; ?>
-            </div>
-          <?php endif; ?>
-        </div>
-      </section>
-    <?php endif; ?>
-
-    <!-- 2. LATEST OFFERS -->
+    <!-- 1. LATEST OFFER -->
     <?php if ($offers->have_posts()):
       $offer_business_ids = array_values(array_unique(array_filter(array_map(
           static fn($post) => absint(get_post_meta($post->ID, '_bjdc_offer_business', true)),
@@ -136,10 +74,7 @@ $hub_businesses = function_exists('bjdc_get_homepage_hub_businesses') ? bjdc_get
     ?>
       <section class="bj-dash-section" aria-labelledby="h-offers">
         <div class="bj-dash-head">
-          <div>
-            <h2 id="h-offers">Latest Offers</h2>
-            <p class="bj-dash-sub">Neighbourhood deals from local shops in U8</p>
-          </div>
+          <h2 id="h-offers">Latest Offer</h2>
           <a class="bj-dash-link" href="<?php echo esc_url(home_url('/offer/')); ?>">All offers &rarr;</a>
         </div>
 
@@ -180,13 +115,74 @@ $hub_businesses = function_exists('bjdc_get_homepage_hub_businesses') ? bjdc_get
       </section>
     <?php endif; ?>
 
+    <!-- 2. LATEST STORIES -->
+    <?php if ($latest_stories->have_posts()):
+      $story_posts   = $latest_stories->posts;
+      $lead_story    = $story_posts[0];
+      $other_stories = array_slice($story_posts, 1);
+      $lead_cats     = get_the_category($lead_story->ID);
+      $lead_cat      = $lead_cats ? $lead_cats[0]->name : 'Story';
+      $lead_excerpt  = has_excerpt($lead_story->ID)
+          ? get_the_excerpt($lead_story->ID)
+          : wp_trim_words(wp_strip_all_tags($lead_story->post_content), 20);
+    ?>
+      <section class="bj-dash-section" aria-labelledby="h-stories">
+        <div class="bj-dash-head">
+          <h2 id="h-stories">Latest Stories</h2>
+          <a class="bj-dash-link" href="<?php echo esc_url(home_url('/stories/')); ?>">All stories &rarr;</a>
+        </div>
+
+        <div class="bj-stories-bento">
+          <a class="bj-story-lead" href="<?php echo esc_url(get_permalink($lead_story->ID)); ?>">
+            <div class="bj-story-lead__media">
+              <?php if (has_post_thumbnail($lead_story->ID)): ?>
+                <?php echo get_the_post_thumbnail($lead_story->ID, 'large', ['loading' => 'eager', 'fetchpriority' => 'high']); ?>
+              <?php endif; ?>
+              <div class="bj-story-lead__scrim" aria-hidden="true"></div>
+              <div class="bj-story-lead__overlay">
+                <span class="bj-story-lead__tag"><?php echo esc_html($lead_cat . ' · ' . get_the_date('d M', $lead_story->ID)); ?></span>
+                <h3><?php echo esc_html(get_the_title($lead_story->ID)); ?></h3>
+              </div>
+            </div>
+            <div class="bj-story-lead__body">
+              <?php if ($lead_excerpt): ?>
+                <p><?php echo esc_html($lead_excerpt); ?></p>
+              <?php endif; ?>
+              <span class="bj-story-lead__cta">Read story &rarr;</span>
+            </div>
+          </a>
+
+          <?php if ($other_stories): ?>
+            <div class="bj-story-list">
+              <?php foreach ($other_stories as $idx => $sp):
+                $scats = get_the_category($sp->ID);
+                $scat  = $scats ? $scats[0]->name : 'Story';
+                $tone  = ['bj-tone--green', 'bj-tone--ochre', 'bj-tone--slate'][$idx % 3];
+              ?>
+                <a class="bj-story-row" href="<?php echo esc_url(get_permalink($sp->ID)); ?>">
+                  <div class="bj-story-row__thumb <?php echo esc_attr($tone); ?>">
+                    <?php if (has_post_thumbnail($sp->ID)): ?>
+                      <?php echo get_the_post_thumbnail($sp->ID, 'medium', ['loading' => 'lazy']); ?>
+                    <?php else: ?>
+                      <span><?php echo esc_html($scat); ?></span>
+                    <?php endif; ?>
+                  </div>
+                  <div class="bj-story-row__body">
+                    <span class="bj-story-row__meta"><?php echo esc_html($scat . ' · ' . get_the_date('d M', $sp->ID)); ?></span>
+                    <h3><?php echo esc_html(get_the_title($sp->ID)); ?></h3>
+                  </div>
+                </a>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
+        </div>
+      </section>
+    <?php endif; ?>
+
     <!-- 3. BUSINESS HUBS -->
     <section class="bj-hubs-panel" aria-labelledby="h-hubs">
       <div class="bj-dash-head">
-        <div>
-          <h2 id="h-hubs">Business Hubs</h2>
-          <p class="bj-dash-sub" id="bj-hub-subtitle">Find shops, clinics, dining and daily services near you</p>
-        </div>
+        <h2 id="h-hubs">Business Hubs</h2>
         <span class="bj-hub-count" id="bj-hub-count">
           <?php echo esc_html(sprintf(_n('%d place', '%d places', count($hub_businesses), 'bjdc'), count($hub_businesses))); ?>
         </span>

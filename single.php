@@ -4,7 +4,7 @@
   <?php while (have_posts()): the_post(); ?>
     <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
       <header class="page-header">
-        <a class="single-back-link" href="<?php echo esc_url(home_url('/stories/')); ?>">&larr; Back to Stories</a>
+        <a class="single-back-link" href="<?php echo esc_url(home_url('/stories/')); ?>">&lsaquo; Back to Stories</a>
         <p class="eyebrow">Stories</p>
         <h1><?php the_title(); ?></h1>
         <p class="meta"><?php echo esc_html(get_the_date()); ?></p>

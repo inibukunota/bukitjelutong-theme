@@ -169,66 +169,58 @@ Rules:
 
 ## 5. Colour
 
-Current colour tokens (Modern Neighbourhood Portal palette):
+Current colour tokens (Light Adaptation palette — inspired by GOV.UK v6 accessibility & contrast, without UK government branding):
 
 | Token | Value | Purpose |
 |---|---|---|
-| --text | #141416 | Primary text (Ink) |
-| --muted | #5a5a60 | Supporting text |
-| --accent | #0066d6 | Actions, links and emphasis |
+| --text | #0b0c0c | Primary text (Ink) |
+| --muted | #484949 | Supporting text (high contrast) |
+| --accent | #0f7a52 | Primary accent & active states (GOV.UK v6 green) |
+| --accent-hover | #0b5c3d | Accent hover |
+| --link | #005ea5 | Action links & navigation emphasis |
+| --link-hover | #003078 | Link hover |
 | --surface | #ffffff | Cards and primary surfaces |
 | --surface-muted | #f2f2f0 | Secondary / grouped surfaces |
 | --background | #faf9f6 | Warm paper site ground |
 | --border | #d8d8d4 | Hairline separators |
-| --border-strong | #141416 | Section header & panel top rules |
-| --input-border | #d8d8d4 | Form controls |
-| --focus | #0066d6 | Keyboard focus |
-| --status-green | #1b6b33 | Active / success status |
+| --border-strong | #0b0c0c | Section header & panel top rules |
+| --input-border | #0b0c0c | 2px form controls |
+| --focus | #ffdd00 | Keyboard focus highlight |
+| --focus-ink | #0b0c0c | Keyboard focus text & underline |
+| --status-green | #0f7a52 | Active / success status |
 | --status-orange | #8c4d00 | Ending soon / warning status |
-| --status-red | #a8422d | Community notice / destructive accent |
+| --status-red | #ca3535 | Community notice / destructive accent |
 
 Rules:
 
-- Use the accent colour sparingly for actions, links and emphasis.
+- Use `--accent` (`#0f7a52`) and `--link` (`#005ea5`) sparingly for actions, links and emphasis.
 - Use flat white cards (`#ffffff`) with crisp `1px solid #d8d8d4` hairline borders instead of drop shadows.
-- Use `1.5px solid #141416` rules beneath page headers and section headings, and `2px solid #141416` top borders on details panels and filter tools.
-- Use the dark ink footer (`#141416`) consistently across all pages.
+- Use `1.5px solid #0b0c0c` rules beneath page headers and section headings, and `2px solid #0b0c0c` top borders on details panels and filter tools.
+- Use the high-contrast yellow (`#ffdd00`) + ink (`#0b0c0c`) focus state and full-width skip link.
+- Use the dark ink footer (`#0b0c0c`) consistently across all pages.
 - Do not introduce new colours for individual page sections without a system-level reason.
 
 ## 6. Typography
 
-The primary typeface remains Inter with system fallbacks:
+The primary typeface remains Inter with system fallbacks (do **not** use the restricted GDS Transport font or GOV.UK crown/branding):
 
 font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-Default body text is 17px / 22px.
+Default body text is `16px` (`1rem`) / `1.5`.
 
-### Desktop type scale
+### Type scale (Desktop & Mobile)
 
-| Element | Size / line height |
-|---|---|
-| H1 | 40px / 44px |
-| H2 | 28px / 34px |
-| H3 | 22px / 28px |
-| H4 | 20px / 26px |
-| H5 | 17px / 22px |
-| H6 | 14px / 20px |
-| Body | 17px / 22px |
-| Lead | 20px / 26px |
-| Supporting text | 15px / 20px |
-
-### Mobile type scale
-
-| Element | Size / line height |
-|---|---|
-| H1 | 32px / 35px |
-| H2 | 27px / 30px |
-| H3 | 21px / 25px |
-| H4 | 21px / 25px |
-| H5 | 19px / 25px |
-| H6 | 16px / 20px |
-| Body | 17px / 22px |
-| Lead | 21px / 25px |
+| Element | Size | Line height | Weight |
+|---|---:|---:|---:|
+| H1 | 2rem (32px) | 1.15 | 800 |
+| H2 | 1.625rem (26px) | 1.2 | 800 |
+| H3 | 1.375rem (22px) | 1.25 | 700 |
+| H4 | 1.25rem (20px) | 1.3 | 700 |
+| H5 | 1.125rem (18px) | 1.35 | 700 |
+| H6 | 1rem (16px) | 1.4 | 700 |
+| Body | 1rem (16px) | 1.5 | 400 |
+| Supporting / card title | 1.0625rem (17px) | 1.3 | 700 |
+| Meta / caption | 0.8125rem (13px) | 1.35 | 500 |
 
 Use sentence case. Do not create a new font size when an existing heading or body style can do the job.
 
@@ -294,14 +286,16 @@ Do not create separate visual card systems for every content type unless the con
 
 ## 10. Homepage
 
-The homepage uses a warm, multi-age **Neighbourhood Dashboard** layout on `#faf8f5` with `#1f5c3e` forest-green accents and three focused sections:
+The homepage uses a clean **Neighbourhood Dashboard** layout on `--background` (`#faf9f6`) with unified Light Adaptation tokens (`#0f7a52` accent, `#0b0c0c` ink) and strict heading order:
 
 ```text
-1. Latest Stories (.bj-stories-bento · 1 lead visual story + 3 supporting story rows)
+H1: Website name (Bukit Jelutong Digital Community)
   ↓
-2. Latest Offers (.bj-offers-grid · 4-col desktop / horizontal scroll-snap rail on mobile)
+H2: Latest Offer (.bj-offers-grid · 4-col desktop / edge-to-edge horizontal scroll rail on mobile)
   ↓
-3. Business Hubs (.bj-hubs-panel · instant client-side search, commercial area tabs, category pills, and 3-col / 1-col directory cards)
+H2: Latest Stories (.bj-stories-bento · 1 lead visual story + 3 supporting story rows)
+  ↓
+H2: Business Hubs (.bj-hubs-panel · instant client-side search, single-row mobile area tabs, and 3-col / 1-col directory cards)
 ```
 
 ### Header & navigation
