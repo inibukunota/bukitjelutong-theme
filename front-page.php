@@ -116,65 +116,35 @@ $hub_businesses = function_exists('bjdc_get_homepage_hub_businesses') ? bjdc_get
     <?php endif; ?>
 
     <!-- 2. LATEST STORIES -->
-    <?php if ($latest_stories->have_posts()):
-      $story_posts   = $latest_stories->posts;
-      $lead_story    = $story_posts[0];
-      $other_stories = array_slice($story_posts, 1);
-      $lead_cats     = get_the_category($lead_story->ID);
-      $lead_cat      = $lead_cats ? $lead_cats[0]->name : 'Story';
-      $lead_excerpt  = has_excerpt($lead_story->ID)
-          ? get_the_excerpt($lead_story->ID)
-          : wp_trim_words(wp_strip_all_tags($lead_story->post_content), 20);
-    ?>
+    <?php if ($latest_stories->have_posts()): ?>
       <section class="bj-dash-section" aria-labelledby="h-stories">
         <div class="bj-dash-head">
           <h2 id="h-stories">Latest Stories</h2>
           <a class="bj-dash-link" href="<?php echo esc_url(home_url('/stories/')); ?>">All stories &rarr;</a>
         </div>
 
-        <div class="bj-stories-bento">
-          <a class="bj-story-lead" href="<?php echo esc_url(get_permalink($lead_story->ID)); ?>">
-            <div class="bj-story-lead__media">
-              <?php if (has_post_thumbnail($lead_story->ID)): ?>
-                <?php echo get_the_post_thumbnail($lead_story->ID, 'large', ['loading' => 'eager', 'fetchpriority' => 'high']); ?>
-              <?php endif; ?>
-              <div class="bj-story-lead__scrim" aria-hidden="true"></div>
-              <div class="bj-story-lead__overlay">
-                <span class="bj-story-lead__tag"><?php echo esc_html($lead_cat . ' · ' . get_the_date('d M', $lead_story->ID)); ?></span>
-                <h3><?php echo esc_html(get_the_title($lead_story->ID)); ?></h3>
+        <div class="bj-offers-grid">
+          <?php while ($latest_stories->have_posts()): $latest_stories->the_post();
+            $story_cats = get_the_category();
+            $story_cat  = $story_cats ? $story_cats[0]->name : 'Story';
+            $excerpt    = has_excerpt()
+                ? get_the_excerpt()
+                : wp_trim_words(wp_strip_all_tags(get_the_content()), 14);
+          ?>
+            <a class="bj-offer-card" href="<?php the_permalink(); ?>">
+              <div class="bj-offer-card__top">
+                <span class="bj-offer-card__status"><?php echo esc_html(strtoupper($story_cat)); ?></span>
+                <span class="bj-offer-card__date"><?php echo esc_html(get_the_date('d M')); ?></span>
               </div>
-            </div>
-            <div class="bj-story-lead__body">
-              <?php if ($lead_excerpt): ?>
-                <p><?php echo esc_html($lead_excerpt); ?></p>
-              <?php endif; ?>
-              <span class="bj-story-lead__cta">Read story &rarr;</span>
-            </div>
-          </a>
-
-          <?php if ($other_stories): ?>
-            <div class="bj-story-list">
-              <?php foreach ($other_stories as $idx => $sp):
-                $scats = get_the_category($sp->ID);
-                $scat  = $scats ? $scats[0]->name : 'Story';
-                $tone  = ['bj-tone--green', 'bj-tone--ochre', 'bj-tone--slate'][$idx % 3];
-              ?>
-                <a class="bj-story-row" href="<?php echo esc_url(get_permalink($sp->ID)); ?>">
-                  <div class="bj-story-row__thumb <?php echo esc_attr($tone); ?>">
-                    <?php if (has_post_thumbnail($sp->ID)): ?>
-                      <?php echo get_the_post_thumbnail($sp->ID, 'medium', ['loading' => 'lazy']); ?>
-                    <?php else: ?>
-                      <span><?php echo esc_html($scat); ?></span>
-                    <?php endif; ?>
-                  </div>
-                  <div class="bj-story-row__body">
-                    <span class="bj-story-row__meta"><?php echo esc_html($scat . ' · ' . get_the_date('d M', $sp->ID)); ?></span>
-                    <h3><?php echo esc_html(get_the_title($sp->ID)); ?></h3>
-                  </div>
-                </a>
-              <?php endforeach; ?>
-            </div>
-          <?php endif; ?>
+              <div class="bj-offer-card__body">
+                <h3><?php the_title(); ?></h3>
+                <?php if ($excerpt): ?>
+                  <p class="bj-offer-card__biz"><?php echo esc_html($excerpt); ?></p>
+                <?php endif; ?>
+                <span class="bj-offer-card__cta">Read story &rarr;</span>
+              </div>
+            </a>
+          <?php endwhile; wp_reset_postdata(); ?>
         </div>
       </section>
     <?php endif; ?>

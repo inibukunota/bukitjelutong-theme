@@ -293,7 +293,7 @@ H1: Website name (Bukit Jelutong Digital Community)
   ↓
 H2: Latest Offer (.bj-offers-grid · 4-col desktop / edge-to-edge horizontal scroll rail on mobile)
   ↓
-H2: Latest Stories (.bj-stories-bento · 1 lead visual story + 3 supporting story rows)
+H2: Latest Stories (.bj-offers-grid · reuses .bj-offer-card design · 4-col desktop / edge-to-edge mobile rail)
   ↓
 H2: Business Hubs (.bj-hubs-panel · instant client-side search, single-row mobile area tabs, and 3-col / 1-col directory cards)
 ```
@@ -309,13 +309,13 @@ Primary navigation is intentionally simple:
 
 Search sits as a secondary toggle button in the header (`site-search-toggle`) opening an expandable search drawer (`site-search-drawer`). On mobile (`760px` and below), the bottom tab bar (`hig-tabbar`) mirrors Home, Explore, Community, Businesses and Guides.
 
-### Latest Stories (`.bj-stories-bento`)
+### Latest Stories (reuses `.bj-offers-grid` & `.bj-offer-card`)
 
-Displays the 4 most recent WordPress posts (`Stories`):
+Displays the 4 most recent WordPress posts (`Stories`) using the exact same card component, grid, and mobile horizontal rail as Latest Offer:
 
-- Left column (desktop): Lead visual card (`16:10` image with dark gradient scrim, category/date pill, H2 title, excerpt, and `Read story →` action).
-- Right column (desktop): 3 compact horizontal story rows with `108×76` thumbnails.
-- Mobile (`≤ 760px`): Stacks into 1 column.
+- Header band: category name (uppercase) and publish date (`d M`).
+- Card body: Story title (`<h3>`), short excerpt, and `Read story →` link.
+- 4-column grid on desktop, 2-column grid on tablet (`≤ 900px`), and edge-to-edge horizontal scroll-snap rail (`82vw` cards, `16px` gap) on mobile (`≤ 760px`).
 
 ### Latest Offers (`.bj-offers-grid`)
 
