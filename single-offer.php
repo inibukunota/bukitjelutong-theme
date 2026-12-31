@@ -26,6 +26,7 @@
     ?>
     <article class="business-profile">
       <header class="page-header">
+        <a class="single-back-link" href="<?php echo esc_url(home_url('/offer/')); ?>">&lsaquo; Back to Offers</a>
         <p class="eyebrow">Offer</p>
         <h1><?php the_title(); ?></h1>
         <div class="pill-row">

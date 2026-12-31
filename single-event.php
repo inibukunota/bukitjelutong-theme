@@ -13,6 +13,7 @@
     ?>
     <article class="business-profile">
       <header class="page-header">
+        <a class="single-back-link" href="<?php echo esc_url(home_url('/event/')); ?>">&lsaquo; Back to Events</a>
         <p class="eyebrow">Event</p>
         <h1><?php the_title(); ?></h1>
         <?php if ($date_range): ?>
