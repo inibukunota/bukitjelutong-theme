@@ -2134,13 +2134,74 @@ p { overflow-wrap: break-word; }
   font-size: 15px;
 }
 
+.bj-offer-card--empty {
+  border-style: dashed;
+}
+
+.bj-offer-card__top.is-empty {
+  background: var(--surface-muted);
+}
+
+.bj-offer-card__top.is-empty .bj-offer-card__status {
+  color: var(--muted);
+}
+
+.bj-hub-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bj-hub-group__title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bj-cat-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bj-cat-index__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.bj-cat-index__link:hover {
+  border-color: var(--border-strong);
+  color: var(--link);
+}
+
+.bj-cat-index__count {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .bj-hub-foot {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   padding-top: var(--space-3);
-  border-top: 1px solid #e5e0d8;
+  border-top: 1px solid var(--border);
 }
 
 @media (max-width: 900px) {

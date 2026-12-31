@@ -36,12 +36,12 @@ $offers = new WP_Query([
     ],
 ]);
 
-// 3. Business Hubs (cached directory + taxonomies)
+// 3. Business Hubs (all commercial areas + active categories)
 $areas = get_terms([
     'taxonomy'   => 'commercial_area',
-    'hide_empty' => true,
-    'orderby'    => 'count',
-    'order'      => 'DESC',
+    'hide_empty' => false,
+    'orderby'    => 'name',
+    'order'      => 'ASC',
 ]);
 
 $categories = get_terms([
@@ -50,8 +50,6 @@ $categories = get_terms([
     'orderby'    => 'count',
     'order'      => 'DESC',
 ]);
-
-$hub_businesses = function_exists('bjdc_get_homepage_hub_businesses') ? bjdc_get_homepage_hub_businesses(30) : [];
 ?>
 
 <div class="bj-dash">
@@ -150,72 +148,69 @@ $hub_businesses = function_exists('bjdc_get_homepage_hub_businesses') ? bjdc_get
     <?php endif; ?>
 
     <!-- 3. BUSINESS HUBS -->
-    <section class="bj-hubs-panel" aria-labelledby="h-hubs">
+    <section class="bj-dash-section" aria-labelledby="h-hubs">
       <div class="bj-dash-head">
         <h2 id="h-hubs">Business Hubs</h2>
-        <span class="bj-hub-count" id="bj-hub-count">
-          <?php echo esc_html(sprintf(_n('%d place', '%d places', count($hub_businesses), 'bjdc'), count($hub_businesses))); ?>
-        </span>
+        <a class="bj-dash-link" href="<?php echo esc_url(get_post_type_archive_link('business') ?: home_url('/business/')); ?>">All businesses &rarr;</a>
       </div>
 
-      <div class="bj-hub-search">
-        <label class="screen-reader-text" for="bj-hub-search-input">Search places in Bukit Jelutong</label>
-        <input id="bj-hub-search-input" type="search" placeholder="Search by shop name, clinic, food, or area..." autocomplete="off">
+      <form class="bj-hub-search" method="get" action="<?php echo esc_url(get_post_type_archive_link('business') ?: home_url('/business/')); ?>" role="search">
+        <label class="screen-reader-text" for="bj-hub-search-input">Search businesses in Bukit Jelutong</label>
+        <input id="bj-hub-search-input" type="search" name="s" placeholder="Search shops, clinics, dining, or area..." autocomplete="off">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      </div>
+      </form>
 
       <?php if (!is_wp_error($areas) && $areas): ?>
-        <div class="bj-hub-tabs" id="bj-hub-tabs" role="tablist" aria-label="Commercial areas">
-          <button type="button" class="bj-hub-tab is-active" data-hub="all" aria-selected="true">All of U8</button>
-          <?php foreach ($areas as $term): ?>
-            <button type="button"
-                    class="bj-hub-tab"
-                    data-hub="<?php echo esc_attr($term->slug); ?>"
-                    data-note="<?php echo esc_attr($term->name . ' — ' . sprintf(_n('%d listed place', '%d listed places', (int) $term->count, 'bjdc'), (int) $term->count)); ?>"
-                    aria-selected="false">
-              <?php echo esc_html($term->name); ?>
-            </button>
-          <?php endforeach; ?>
+        <div class="bj-hub-group">
+          <p class="bj-hub-group__title">Browse by area</p>
+          <div class="bj-offers-grid">
+            <?php foreach ($areas as $term):
+              $term_link  = get_term_link($term);
+              $count      = (int) $term->count;
+              $is_empty   = ($count === 0);
+              $count_text = $is_empty
+                  ? '0 listed'
+                  : sprintf(_n('%d place', '%d places', $count, 'bjdc'), $count);
+            ?>
+              <?php if (!is_wp_error($term_link)): ?>
+                <a class="bj-offer-card<?php echo $is_empty ? ' bj-offer-card--empty' : ''; ?>" href="<?php echo esc_url($term_link); ?>">
+                  <div class="bj-offer-card__top<?php echo $is_empty ? ' is-empty' : ''; ?>">
+                    <span class="bj-offer-card__status">AREA</span>
+                    <span class="bj-offer-card__date"><?php echo esc_html($count_text); ?></span>
+                  </div>
+                  <div class="bj-offer-card__body">
+                    <h3><?php echo esc_html($term->name); ?></h3>
+                    <span class="bj-offer-card__cta"><?php echo $is_empty ? 'View area &rarr;' : 'Browse area &rarr;'; ?></span>
+                  </div>
+                </a>
+              <?php endif; ?>
+            <?php endforeach; ?>
+          </div>
         </div>
       <?php endif; ?>
 
       <?php if (!is_wp_error($categories) && $categories): ?>
-        <div class="bj-hub-cats" id="bj-hub-cats" role="group" aria-label="Filter by category">
-          <button type="button" class="bj-hub-cat is-active" data-cat="all" aria-pressed="true">All Places</button>
-          <?php foreach (array_slice($categories, 0, 8) as $cat): ?>
-            <button type="button" class="bj-hub-cat" data-cat="<?php echo esc_attr($cat->slug); ?>" aria-pressed="false">
-              <?php echo esc_html($cat->name); ?>
-            </button>
-          <?php endforeach; ?>
+        <div class="bj-hub-group">
+          <p class="bj-hub-group__title">Browse by category</p>
+          <div class="bj-cat-index">
+            <?php foreach ($categories as $cat):
+              $cat_link = get_term_link($cat);
+              if (is_wp_error($cat_link)) {
+                  continue;
+              }
+            ?>
+              <a class="bj-cat-index__link" href="<?php echo esc_url($cat_link); ?>">
+                <span><?php echo esc_html($cat->name); ?></span>
+                <span class="bj-cat-index__count"><?php echo esc_html((string) (int) $cat->count); ?></span>
+              </a>
+            <?php endforeach; ?>
+          </div>
         </div>
       <?php endif; ?>
 
-      <div class="bj-hub-grid" id="bj-hub-grid">
-        <?php foreach ($hub_businesses as $biz): ?>
-          <a class="bj-hub-card"
-             href="<?php echo esc_url($biz['url']); ?>"
-             data-hub="<?php echo esc_attr($biz['hub_slugs']); ?>"
-             data-cat="<?php echo esc_attr($biz['cat_slugs']); ?>"
-             data-search="<?php echo esc_attr(strtolower($biz['title'] . ' ' . $biz['cat_name'] . ' ' . $biz['hub_name'])); ?>">
-            <div class="bj-hub-card__top">
-              <span class="bj-hub-card__cat"><?php echo esc_html($biz['cat_name']); ?></span>
-              <?php if ($biz['hub_name']): ?>
-                <span class="bj-hub-card__area"><?php echo esc_html($biz['hub_name']); ?></span>
-              <?php endif; ?>
-            </div>
-            <h3><?php echo esc_html($biz['title']); ?></h3>
-            <?php if ($biz['hours']): ?>
-              <p class="bj-hub-card__hours"><?php echo esc_html($biz['hours']); ?></p>
-            <?php endif; ?>
-          </a>
-        <?php endforeach; ?>
-      </div>
-
-      <p class="bj-hub-empty" id="bj-hub-empty" hidden>No places match that filter. Try another area or category.</p>
-
       <div class="bj-hub-foot">
-        <a class="bj-dash-link" href="<?php echo esc_url(home_url('/business/')); ?>">Browse full directory &rarr;</a>
-        <a class="bj-dash-link" href="<?php echo esc_url(home_url('/submit-business/')); ?>">List your business &rarr;</a>
+        <a class="bj-dash-link" href="<?php echo esc_url(get_post_type_archive_link('business') ?: home_url('/business/')); ?>">Browse full directory &rarr;</a>
+        <a class="button" href="<?php echo esc_url(home_url('/contribute/')); ?>">List your business &rarr;</a>
       </div>
     </section>
 

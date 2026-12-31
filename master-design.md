@@ -295,7 +295,7 @@ H2: Latest Offer (.bj-offers-grid · 4-col desktop / edge-to-edge horizontal scr
   ↓
 H2: Latest Stories (.bj-offers-grid · reuses .bj-offer-card design · 4-col desktop / edge-to-edge mobile rail)
   ↓
-H2: Business Hubs (.bj-hubs-panel · instant client-side search, single-row mobile area tabs, and 3-col / 1-col directory cards)
+H2: Business Hubs (.bj-dash-section · search, Browse by area reusing .bj-offers-grid/.bj-offer-card for all areas, Browse by category chips, and List your business → /contribute/)
 ```
 
 ### Header & navigation
@@ -321,14 +321,14 @@ Displays the 4 most recent WordPress posts (`Stories`) using the exact same card
 
 Displays up to 4 active or upcoming `offer` posts with status header bands (`#eef6f1` active / `#fef3e6` ending soon), offer title, business & commercial area, and validity date. Uses a 4-column grid on desktop, 2-column grid on tablet (`≤ 900px`), and a horizontal scroll-snap rail (`82vw` cards) on mobile (`≤ 760px`).
 
-### Business Hubs (`.bj-hubs-panel`)
+### Business Hubs (zero-shift directory index)
 
-Cached via transient (`bjdc_get_homepage_hub_businesses`, 30-minute TTL, flushed on business save/delete) and filtered instantaneously in `assets/portal.js` without AJAX round-trips:
+Follows the same `.bj-dash-section` and `.bj-offers-grid` / `.bj-offer-card` design as **Latest Offer** and **Latest Stories** (no shifting 30-card grid on the homepage):
 
-- Search input (`48px` height, `16px` text).
-- Commercial Area tabs (`44px` touch height): `All of U8` + active `commercial_area` terms.
-- Business Category pills (`40px` touch height).
-- 3-column desktop / 2-column tablet / 1-column mobile cards showing Category, Commercial Area, Business Name, and Opening Hours (`_bjdc_opening_hours`).
+- Search form (`48px` height, `2px` ink border, `16px` text) submitting directly to `/business/?s=...`.
+- **Browse by area:** Shows **all** `commercial_area` terms (`hide_empty => false`), including empty areas styled with dashed border and neutral header band (`0 listed`), linking straight to each area archive.
+- **Browse by category:** Shows populated `business_category` terms (`hide_empty => true`) as `44px`-tall index links with counts.
+- Footer actions: `Browse full directory →` (`/business/`) and **List your business** button linking to `/contribute/`.
 
 ### Homepage sections
 
