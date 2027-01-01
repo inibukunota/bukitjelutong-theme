@@ -43,9 +43,18 @@ function bjdc_assets() {
 add_action('wp_enqueue_scripts', 'bjdc_assets');
 
 function bjdc_register_rewrites() {
+    add_rewrite_rule('^stories/page/([0-9]+)/?$', 'index.php?bjdc_stories=1&paged=$matches[1]', 'top');
     add_rewrite_rule('^stories/?$', 'index.php?bjdc_stories=1', 'top');
 }
 add_action('init', 'bjdc_register_rewrites');
+
+function bjdc_stories_document_title($parts) {
+    if (get_query_var('bjdc_stories')) {
+        $parts['title'] = 'Stories';
+    }
+    return $parts;
+}
+add_filter('document_title_parts', 'bjdc_stories_document_title');
 
 function bjdc_query_vars($vars) {
     $vars[] = 'bjdc_stories';
@@ -89,67 +98,122 @@ function bjdc_flush_rewrites_on_theme_switch() {
 add_action('after_switch_theme', 'bjdc_flush_rewrites_on_theme_switch');
 
 function bjdc_seo_description() {
+    static $cache = [];
+
+    $paged = max(1, (int) (get_query_var('paged') ?: get_query_var('page')));
+    $cache_key = implode(':', [
+        is_front_page() ? 'home' : 'other',
+        is_singular() ? 's' . get_queried_object_id() : 'ns',
+        get_query_var('bjdc_stories') ? 'stories' : '',
+        is_post_type_archive() ? (string) get_query_var('post_type') : '',
+        is_tax() ? 't' . get_queried_object_id() : '',
+        $paged,
+    ]);
+
+    if (array_key_exists($cache_key, $cache)) {
+        return $cache[$cache_key];
+    }
+
+    $description = '';
+
     if (is_front_page()) {
-        return 'A local guide to businesses, events, offers and useful stories in Bukit Jelutong.';
+        $description = 'A local guide to businesses, events, offers and useful stories in Bukit Jelutong.';
+    } elseif (is_singular()) {
+        $post_id = get_queried_object_id();
+        $seo_description = get_post_meta($post_id, '_bjdc_seo_description', true);
+
+        if ($seo_description) {
+            $description = $seo_description;
+        } else {
+            $description = get_the_excerpt($post_id);
+
+            if (!$description) {
+                $content = get_post_field('post_content', $post_id);
+                $description = wp_trim_words(
+                    wp_strip_all_tags(strip_shortcodes((string) $content)),
+                    28,
+                    '...'
+                );
+            }
+        }
+    } elseif (is_post_type_archive('business')) {
+        $description = 'Find local businesses, services and places around Bukit Jelutong.';
+    } elseif (is_post_type_archive('event')) {
+        $description = 'Discover events and activities happening in Bukit Jelutong.';
+    } elseif (is_post_type_archive('offer')) {
+        $description = 'Discover deals and promotions from businesses in Bukit Jelutong.';
+    } elseif (get_query_var('bjdc_stories')) {
+        $description = 'Read local stories, useful guides and community updates from Bukit Jelutong.';
+    } elseif (is_tax()) {
+        $term_desc = term_description();
+
+        if ($term_desc) {
+            $description = wp_trim_words(wp_strip_all_tags($term_desc), 28, '...');
+        } else {
+            $term = get_queried_object();
+
+            if ($term && !empty($term->name)) {
+                $description = sprintf(
+                    'Browse businesses in Bukit Jelutong under %s.',
+                    $term->name
+                );
+            }
+        }
+    }
+
+    if (!$description) {
+        $description = 'A local guide to Bukit Jelutong businesses, events, offers and stories.';
+    }
+
+    $cache[$cache_key] = trim(preg_replace('/\s+/', ' ', wp_strip_all_tags($description)));
+
+    return $cache[$cache_key];
+}
+
+function bjdc_canonical_url() {
+    if (is_search() || is_404()) {
+        return '';
     }
 
     if (is_singular()) {
-        $seo_description = get_post_meta(get_queried_object_id(), '_bjdc_seo_description', true);
-
-        if ($seo_description) {
-            return $seo_description;
-        }
-
-        $description = get_the_excerpt();
-
-        if (!$description) {
-            $description = wp_trim_words(
-                wp_strip_all_tags(strip_shortcodes(get_the_content())),
-                28,
-                '...'
-            );
-        }
-
-        if ($description) {
-            return $description;
-        }
+        return wp_get_canonical_url(get_queried_object_id()) ?: get_permalink(get_queried_object_id());
     }
 
-    if (is_post_type_archive('business')) {
-        return 'Find local businesses, services and places around Bukit Jelutong.';
+    if (is_front_page()) {
+        return home_url('/');
     }
 
-    if (is_post_type_archive('event')) {
-        return 'Discover events and activities happening in Bukit Jelutong.';
-    }
-
-    if (is_post_type_archive('offer')) {
-        return 'Discover deals and promotions from businesses in Bukit Jelutong.';
-    }
+    $paged = max(1, (int) (get_query_var('paged') ?: get_query_var('page')));
+    $url = '';
 
     if (get_query_var('bjdc_stories')) {
-        return 'Read local stories, useful guides and community updates from Bukit Jelutong.';
+        $url = home_url('/stories/');
+    } elseif (is_post_type_archive()) {
+        $url = get_post_type_archive_link(get_query_var('post_type')) ?: '';
+    } elseif (is_tax() || is_category() || is_tag()) {
+        $term_link = get_term_link(get_queried_object());
+        $url = !is_wp_error($term_link) ? $term_link : '';
     }
 
-    if (is_tax()) {
-        $description = term_description();
-
-        if ($description) {
-            return wp_trim_words(wp_strip_all_tags($description), 28, '...');
-        }
-
-        $term = get_queried_object();
-
-        if ($term && !empty($term->name)) {
-            return sprintf(
-                'Browse businesses in Bukit Jelutong under %s.',
-                $term->name
-            );
-        }
+    if ($url && $paged > 1) {
+        $url = trailingslashit($url) . 'page/' . $paged . '/';
     }
 
-    return 'A local guide to Bukit Jelutong businesses, events, offers and stories.';
+    return $url;
 }
+
+function bjdc_output_canonical() {
+    if (is_singular() || is_search() || is_404()) {
+        return;
+    }
+
+    $url = bjdc_canonical_url();
+
+    if ($url) {
+        printf('<link rel="canonical" href="%s">' . PHP_EOL, esc_url($url));
+    }
+}
+add_action('wp_head', 'bjdc_output_canonical', 1);
 
 function bjdc_output_meta_description() {
     if (is_search() || is_404()) {
@@ -161,7 +225,7 @@ function bjdc_output_meta_description() {
     if ($description) {
         printf(
             '<meta name="description" content="%s">' . PHP_EOL,
-            esc_attr(wp_strip_all_tags($description))
+            esc_attr($description)
         );
     }
 }
