@@ -78,6 +78,11 @@ function bjdc_body_classes($classes) {
 }
 add_filter('body_class', 'bjdc_body_classes');
 
+function bjdc_remove_hentry($classes) {
+    return array_diff($classes, ['hentry']);
+}
+add_filter('post_class', 'bjdc_remove_hentry');
+
 function bjdc_redirect_blog_to_stories() {
     if (is_admin() || wp_doing_ajax()) {
         return;
