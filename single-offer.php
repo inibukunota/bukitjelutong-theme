@@ -39,10 +39,6 @@
 
       <div class="business-layout">
         <div class="business-main">
-          <?php if (has_post_thumbnail()): ?>
-            <figure class="business-featured-image"><?php the_post_thumbnail('large'); ?></figure>
-          <?php endif; ?>
-
           <?php if (get_the_content()): ?>
             <section class="content-section">
               <div class="entry-content"><?php the_content(); ?></div>
